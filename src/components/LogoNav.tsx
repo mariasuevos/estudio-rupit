@@ -43,7 +43,9 @@ const pct = (b: Box, frame: { w: number; h: number }) => ({
 });
 
 export default function LogoNav({ variant }: { variant: Variant }) {
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
+  // Arrived by tapping a mark on the home page: the new page's menu shows that section's name for a moment
+  const fromHomeMenu = variant === "vertical" && (state as { fromHomeMenu?: boolean } | null)?.fromHomeMenu;
   const siteSettings = useSiteSettings();
   const nav = (siteSettings.nav ?? []).slice(0, MARKS.length);
   const frame = variant === "hero" ? { w: SYMBOL.w, h: SYMBOL.h } : { w: SYMBOL.h, h: SYMBOL.w };
@@ -73,7 +75,8 @@ export default function LogoNav({ variant }: { variant: Variant }) {
               {item ? (
                 <Link
                   to={item.href}
-                  className={styles.link}
+                  state={variant === "hero" ? { fromHomeMenu: true } : undefined}
+                  className={`${styles.link} ${fromHomeMenu ? styles.arrived : ""}`}
                   aria-current={pathname === item.href || pathname.startsWith(item.href + "/") ? "page" : undefined}
                 >
                   {shape}

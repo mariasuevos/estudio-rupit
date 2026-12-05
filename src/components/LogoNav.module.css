@@ -106,10 +106,12 @@
 
 /*
  * Touch screens: after a tap the browser keeps the link "hovered", so the name would stay on screen.
- * There it appears and then fades out by itself.
+ * There it appears and then fades out by itself. Arriving from a tap on the home page (.arrived, see LogoNav),
+ * the current section's name does the same.
  */
 @media (hover: none) {
-  .nav .link:hover .label { animation: label-flash var(--label-flash-duration) var(--ease-out) forwards; }
+  .nav .link:hover .label,
+  .nav .arrived[aria-current="page"] .label { animation: label-flash var(--label-flash-duration) var(--ease-out) forwards; }
 }
 @keyframes label-flash {
   0% { opacity: 0; }
