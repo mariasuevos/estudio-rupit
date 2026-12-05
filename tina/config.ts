@@ -8,6 +8,12 @@ const branch =
   process.env.HEAD ||
   "main";
 
+/**
+ * Media folders: every image/video field uploads into its page's folder inside public/uploads
+ * (inicio/, sobre-rupit/, servicios/, proyectos/, paginas/), so the media library stays organised.
+ */
+const uploadTo = (folder: string) => () => folder;
+
 /** A list of photos with a caption, reused by every service option. */
 const photoListField = {
   type: "object" as const,
@@ -16,7 +22,7 @@ const photoListField = {
   list: true,
   ui: { itemProps: (item: { caption?: string }) => ({ label: item?.caption || "Foto" }) },
   fields: [
-    { type: "image" as const, name: "image", label: "Foto", required: true },
+    { type: "image" as const, name: "image", label: "Foto", required: true, uploadDir: uploadTo("servicios") },
     { type: "string" as const, name: "caption", label: "Pie de foto" },
     { type: "string" as const, name: "alt", label: "Descripción de la foto (accesibilidad)" },
   ],
@@ -124,11 +130,12 @@ export default defineConfig({
         match: { include: "home" },
         ui: { allowedActions: { create: false, delete: false } },
         fields: [
-          { type: "image", name: "heroImage", label: "Foto de portada" },
+          { type: "image", name: "heroImage", label: "Foto de portada", uploadDir: uploadTo("inicio") },
           { type: "string", name: "heroAlt", label: "Descripción de la foto (accesibilidad)" },
           {
             type: "image",
             name: "heroHoverImage",
+            uploadDir: uploadTo("inicio"),
             label: "Foto al pasar el ratón por el menú",
             description: "Sustituye a la foto de portada mientras el ratón está sobre la media luna o un punto del logo.",
           },
@@ -162,7 +169,7 @@ export default defineConfig({
             list: true,
             ui: { itemProps: (item) => ({ label: item?.alt || item?.image }) },
             fields: [
-              { type: "image", name: "image", label: "Foto", required: true },
+              { type: "image", name: "image", label: "Foto", required: true, uploadDir: uploadTo("sobre-rupit") },
               { type: "string", name: "alt", label: "Descripción de la foto (accesibilidad)" },
             ],
           },
@@ -191,7 +198,7 @@ export default defineConfig({
             list: true,
             ui: { itemProps: (item) => ({ label: item?.file?.split("/").pop() || "Vídeo o foto" }) },
             fields: [
-              { type: "image", name: "file", label: "Vídeo (.mp4) o foto", required: true },
+              { type: "image", name: "file", label: "Vídeo (.mp4) o foto", required: true, uploadDir: uploadTo("servicios") },
               { type: "string", name: "alt", label: "Descripción de la foto (accesibilidad)" },
             ],
           },
@@ -259,7 +266,7 @@ export default defineConfig({
                 list: true,
                 ui: { itemProps: (item) => ({ label: item?.alt || item?.image?.split("/").pop() }) },
                 fields: [
-                  { type: "image", name: "image", label: "Foto", required: true },
+                  { type: "image", name: "image", label: "Foto", required: true, uploadDir: uploadTo("proyectos") },
                   { type: "string", name: "alt", label: "Descripción de la foto (accesibilidad)" },
                 ],
               },
@@ -331,7 +338,7 @@ export default defineConfig({
             description: "Separa los párrafos con una línea en blanco.",
             ui: { component: "textarea" },
           },
-          { type: "image", name: "image", label: "Imagen" },
+          { type: "image", name: "image", label: "Imagen", uploadDir: uploadTo("paginas") },
           { type: "string", name: "imageAlt", label: "Descripción de la imagen (accesibilidad)" },
         ],
       },
