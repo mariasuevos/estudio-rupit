@@ -96,9 +96,10 @@
 
   /* ---- Proyectos (carousels) ---- */
   --carousel-height: clamp(13rem, 31vw, 34rem);   /* photo height */
-  --carousel-gap: clamp(0.75rem, 2.5vw, 2.5rem);  /* space between photos */
+  --carousel-gap: clamp(0.375rem, 0.8vw, 0.875rem);  /* space between photos */
   --carousel-row-gap: clamp(3rem, 9vw, 9rem);     /* space between projects */
   --carousel-speed: 40;                           /* pixels per second */
+  --projects-footer-gap: clamp(4rem, 8vw, 8rem);  /* last project title → footer */
   /* Full-screen photo */
   --lightbox-pad-y: clamp(0.5rem, 1.4vh, 1.25rem);  /* space above/below the photo */
   --lightbox-pad-x: clamp(3.5rem, 6vw, 6rem);       /* space at the sides (arrows) */

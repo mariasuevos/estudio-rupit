@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import { useProjects } from "../content";
 import PageIntro from "../components/PageIntro";
@@ -12,6 +12,7 @@ import styles from "./ProjectsPage.module.css";
  * "proyectos": one endless carousel per project; clicking a photo opens it full screen.
  * Phones: no intro; title under each carousel. Sizes come from the chosen layout
  * (./projectLayouts: "opción 1", "opción 2"…), switched with ?opcion= and the button at the top.
+ * Every photo is downloaded as soon as the page opens, so none appears half-loaded later (carousels, full screen).
  */
 export default function ProjectsPage() {
   const projects = useProjects();
@@ -19,6 +20,17 @@ export default function ProjectsPage() {
   const [open, setOpen] = useState<{ project: number; photo: number } | null>(null);
   const [params] = useSearchParams();
   const layout = projectLayout(params.get("opcion"));
+
+  useEffect(() => {
+    // Preload and decode every photo; the Image objects are kept until the page closes
+    const images = list.flatMap((project) => project.photos ?? []).map((photo) => {
+      const img = new Image();
+      img.src = photo.image;
+      img.decode().catch(() => {});
+      return img;
+    });
+    return () => images.forEach((img) => (img.src = ""));
+  }, [list]);
 
   return (
     <article className={`${styles.page} ${layout.className}`}>

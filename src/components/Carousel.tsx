@@ -62,7 +62,7 @@ export default function Carousel({
                 tabIndex={copy > 0 ? -1 : undefined}
                 aria-label={`Ver foto ${i + 1} a pantalla completa`}
               >
-                <img src={p.image} alt={copy > 0 ? "" : (p.alt ?? "")} loading={copy === 0 ? "eager" : "lazy"} draggable={false} />
+                <img src={p.image} alt={copy > 0 ? "" : (p.alt ?? "")} draggable={false} />
               </button>
             ))}
           </div>

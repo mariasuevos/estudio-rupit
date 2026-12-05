@@ -1,10 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Photo } from "../content";
 import styles from "./Lightbox.module.css";
 
 /**
  * Full-screen view of one photo, with previous/next within the same set.
  * Round grey buttons: X (top-right) to close, arrows at the sides. Also Esc, ← → and a click outside the photo.
+ * When changing photo, the current one stays until the next is fully loaded and decoded (never shown half-loaded);
+ * the photos on each side are loaded in advance.
  */
 export default function Lightbox({
   photos,
@@ -21,6 +23,24 @@ export default function Lightbox({
   const count = photos.length;
   const prev = () => onChange((index - 1 + count) % count);
   const next = () => onChange((index + 1) % count);
+  const [shown, setShown] = useState(index);
+
+  useEffect(() => {
+    let alive = true;
+    const ready = (i: number) => {
+      const img = new Image();
+      img.src = photos[i]?.image ?? "";
+      return img.decode().catch(() => {});
+    };
+    ready(index).then(() => alive && setShown(index));
+    if (count > 1) {
+      ready((index + 1) % count);
+      ready((index - 1 + count) % count);
+    }
+    return () => {
+      alive = false;
+    };
+  }, [index, photos, count]);
 
   useEffect(() => {
     const dialog = ref.current;
@@ -33,7 +53,7 @@ export default function Lightbox({
     };
   }, []);
 
-  const photo = photos[index];
+  const photo = photos[shown];
   if (!photo) return null;
 
   return (

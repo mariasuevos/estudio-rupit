@@ -1,4 +1,4 @@
-.page { padding-top: var(--page-top); }
+.page { padding: var(--page-top) 0 var(--projects-footer-gap); }
 
 .projects {
   display: flex;
