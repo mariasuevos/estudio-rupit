@@ -1,7 +1,7 @@
-import { Fragment } from "react";
 import { Link } from "react-router";
 import { asset, useSiteSettings } from "../content";
-import { LogoSymbol } from "./LogoNav";
+import HorizontalLogo from "./HorizontalLogo";
+import LegalLinks from "./LegalLinks";
 import styles from "./Footer.module.css";
 
 /**
@@ -14,7 +14,6 @@ export default function Footer({ compactOnPhones = false }: { compactOnPhones?: 
   const siteSettings = useSiteSettings();
   const f = siteSettings.footer ?? {};
   const handle = f.instagram?.replace(/^@/, "");
-  const wordmarkSrc = asset("/brand/logo-texto-blanco.png"); // used as a mask, painted in the text colour
 
   return (
     <footer className={`${styles.footer} ${compactOnPhones ? styles.compact : ""}`}>
@@ -39,24 +38,9 @@ export default function Footer({ compactOnPhones = false }: { compactOnPhones?: 
       </div>
 
       {/* Phones only: horizontal logo, the way home */}
-      <Link to="/" className={styles.logoRow} aria-label={`${siteSettings.title} — inicio`}>
-        <span
-          className={styles.logoWord}
-          style={{ maskImage: `url(${wordmarkSrc})`, WebkitMaskImage: `url(${wordmarkSrc})` }}
-        />
-        <LogoSymbol className={styles.logoSymbol} />
-      </Link>
+      <HorizontalLogo className={styles.logoRow} />
 
-      {f.legalLinks && f.legalLinks.length > 0 && (
-        <nav aria-label="Legal" className={`${styles.legal} t-legal`}>
-          {f.legalLinks.map((l, i) => (
-            <Fragment key={l.href}>
-              {i > 0 && <span aria-hidden="true"> · </span>}
-              <Link to={l.href}>{l.label}</Link>
-            </Fragment>
-          ))}
-        </nav>
-      )}
+      <LegalLinks className={styles.legal} />
     </footer>
   );
 }

@@ -121,6 +121,15 @@
   --contact-text-width: 40vw;
   --text-form: clamp(0.875rem, 0.4rem + 0.6vw, 1.125rem);
 
+  /* ---- Legal pages (content/pages): plum, logo and links at the top ---- */
+  --legal-top: clamp(3rem, 9vw, 8rem);              /* page top → logo */
+  --legal-logo-width: clamp(8rem, 24vw, 16rem);     /* "estudio rupit" in the logo */
+  --legal-logo-gap: clamp(1.5rem, 4vw, 3.5rem);     /* logo → links */
+  --legal-content-top: clamp(2.5rem, 5vw, 4.5rem);  /* links → title */
+  --legal-side: 7.2vw;                              /* left/right margin of the text */
+  --legal-text-width: 62rem;
+  --text-legal-body: clamp(0.8125rem, 0.7rem + 0.35vw, 1rem);
+
   /* ---- Footer ---- */
   --footer-top: var(--space-6);    /* space between the page and the footer */
   --footer-left: 3.8vw;
@@ -185,6 +194,7 @@
     --text-about-name-mobile: 1.375rem;      /* MAR DE LUNA / JIMENA SIERRA */
     /* Photo takes what the text leaves free (~32rem), so the page fits one screen; never wider than 5:3 */
     --about-photo-height-mobile: clamp(8rem, calc(100svh - 32rem), 60vw);
+    --contact-side-mobile: 18vw;             /* contacto: margin at each side of the form and its text */
     --services-mobile-pivot: 52%;            /* vertical line the categories zigzag around */
     --text-services-mobile-title: 0.8125rem;
     --text-services-mobile-option: 0.8125rem;

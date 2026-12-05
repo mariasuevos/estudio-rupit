@@ -65,7 +65,7 @@ export const focusField = ({ image, fallback, previews }: Options): SchemaCompon
         </p>
         <div
           onClick={pick}
-          style={{ position: "relative", cursor: "crosshair", lineHeight: 0, borderRadius: 4, overflow: "hidden" }}
+          style={{ position: "relative", cursor: "crosshair", lineHeight: 0, borderRadius: 4, overflow: "hidden", maxWidth: 420 }}
         >
           <img src={mediaUrl(src)} alt="" style={{ width: "100%", height: "auto", display: "block" }} draggable={false} />
           <span

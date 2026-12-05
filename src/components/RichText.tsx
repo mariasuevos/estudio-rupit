@@ -1,9 +1,9 @@
 import { Fragment, type ReactNode } from "react";
-import { SIZES, toRichRoot, type RichInline, type RichTextValue } from "../lib/richText";
+import { SIZES, toRichRoot, type RichBlock, type RichInline, type RichTextValue } from "../lib/richText";
 
 /**
  * Formatted text from TinaCMS (see lib/richText.ts). Every block is a <p> (a "size" is only a class:
- * rich-lg / rich-md / rich-sm, styled in typography.css); bold → <strong>, italic → <em>.
+ * rich-lg / rich-md / rich-sm, styled in typography.css) or a bulleted list; bold → <strong>, italic → <em>.
  * `blockClassName(i)` adds a class to the i-th paragraph (used by layouts that place paragraphs one by one).
  */
 export default function RichText({
@@ -16,10 +16,21 @@ export default function RichText({
   return (
     <>
       {toRichRoot(value).children.map((block, i) => {
+        if (block.type === "ul" || block.type === "ol") {
+          return (
+            <ul key={i} className={["rich", "rich-list", blockClassName?.(i)].filter(Boolean).join(" ")}>
+              {(block.children as RichBlock[]).map((item, j) => (
+                <li key={j}>
+                  <Inline nodes={listItemInline(item)} />
+                </li>
+              ))}
+            </ul>
+          );
+        }
         const classes = ["rich", SIZES[block.type] && `rich-${SIZES[block.type]}`, blockClassName?.(i)];
         return (
           <p key={i} className={classes.filter(Boolean).join(" ")}>
-            <Inline nodes={block.children ?? []} />
+            <Inline nodes={(block.children ?? []) as RichInline[]} />
           </p>
         );
       })}
@@ -31,7 +42,8 @@ function Inline({ nodes }: { nodes: RichInline[] }) {
   return (
     <>
       {nodes.map((node, i) => {
-        if (node.type === "break") return <br key={i} />;
+        // The space before each line break lets a layout hide the breaks (br { display: none }) and keep words apart
+        if (node.type === "break") return <Fragment key={i}> <br /></Fragment>;
         if (node.type === "a") {
           return (
             <a key={i} href={node.url}>
@@ -47,7 +59,12 @@ function Inline({ nodes }: { nodes: RichInline[] }) {
         // A plain new line typed inside the text (Shift+Enter in the editor) is a line break too
         let content: ReactNode = node.text.split("\n").map((part, j) => (
           <Fragment key={j}>
-            {j > 0 && <br />}
+            {j > 0 && (
+              <>
+                {" "}
+                <br />
+              </>
+            )}
             {part}
           </Fragment>
         ));
@@ -57,4 +74,16 @@ function Inline({ nodes }: { nodes: RichInline[] }) {
       })}
     </>
   );
+}
+
+/** The text of a list item: Tina wraps it in "lic" ("list item content"); a nested list is shown as more lines. */
+function listItemInline(item: RichBlock): RichInline[] {
+  return (item.children ?? []).flatMap((child, k): RichInline[] => {
+    const node = child as RichBlock;
+    if (node.type === "lic") return (node.children ?? []) as RichInline[];
+    if (node.type === "ul" || node.type === "ol") {
+      return (node.children as RichBlock[]).flatMap((sub) => [{ type: "break" } as RichInline, ...listItemInline(sub)]);
+    }
+    return k === 0 ? [child as RichInline] : [];
+  });
 }

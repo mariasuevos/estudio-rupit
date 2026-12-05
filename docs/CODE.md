@@ -98,7 +98,7 @@ Defined in [`src/App.tsx`](../src/App.tsx). Every page except the home page is w
 | `/servicios`, `/servicios/:category`, `/servicios/:category/:sub` | [`ServicesPage`](../src/pages/ServicesPage.tsx) | `content/servicios.json` |
 | `/proyectos` | [`ProjectsPage`](../src/pages/ProjectsPage.tsx) | `content/proyectos.json` |
 | `/contacto` | [`ContactPage`](../src/pages/ContactPage.tsx) | `content/contacto.json` |
-| `/:slug` (e.g. `/aviso-legal`) | [`ContentPage`](../src/pages/ContentPage.tsx) | `content/pages/<slug>.json` |
+| `/:slug` (e.g. `/aviso-legal`) | [`ContentPage`](../src/pages/ContentPage.tsx) — legal pages: plum, logo + legal links at the top, no menu or footer (outside `Layout`) | `content/pages/<slug>.json` |
 
 Menu and footer texts for every page come from `content/site.json`.
 
@@ -135,6 +135,8 @@ always stay visible by clicking on the photo ([`tina/FocusField.tsx`](../tina/Fo
 |---|---|
 | `LogoNav` | **The logo is the menu.** Each mark (moon + 3 dots) is a link. `variant="hero"`: horizontal, white, with wordmark (home). `variant="vertical"`: symbol rotated, plum, current section solid and the rest faded (inner pages). Mark positions are measured in pixels of the original logo file. |
 | `Layout` | Shell of the inner pages: vertical menu + page + footer. On phones the way home is the horizontal logo in the footer; the footer keeps only that logo and the legal links, except on contacto (beige), where the contact details are shown too. Pages listed in `BEIGE_PAGES` get a beige background; pages in `FIT_PAGES` (sobre rupit, contacto) fit one screen with their footer: on computers the footer is laid over the empty bottom-left corner, and the page keeps clear of it with `--fit-footer-clear` / `--fit-legal-clear`. |
+| `HorizontalLogo` | "estudio rupit" + moon and dots, a link home (footer on phones, top of the legal pages). Size: `--logo-width`. |
+| `LegalLinks` | The legal pages in one line (footer, top of the legal pages). |
 | `Footer` | Computers: vertical wordmark, contact and legal links. Phones: centred horizontal logo (link home) and legal links, plus the contact details on contacto. Not on the home page. |
 | `PageIntro` | Italic intro text at the top-right (servicios, proyectos). |
 | `Slideshow` | Photos that cross-fade one after another (sobre rupit). |

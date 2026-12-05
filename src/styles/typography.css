@@ -94,3 +94,9 @@
 .rich-lg { font-size: 1.35em; }
 .rich-md { font-size: 1.15em; }
 .rich-sm { font-size: 0.85em; }
+.rich-list {
+  list-style: none;
+  padding: 0;
+}
+.rich-list li { padding-left: 1.1em; text-indent: -0.75em; }
+.rich-list li::before { content: "•"; display: inline-block; width: 0.75em; text-indent: 0; }

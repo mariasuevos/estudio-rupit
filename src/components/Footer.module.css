@@ -44,14 +44,14 @@
 
 
 /* Horizontal logo: phones only */
-.logoRow { display: none; }
+.footer .logoRow { display: none; }
 
 /* ---- Phones: everything centred; the horizontal logo is the link home ---- */
 @media (max-width: 47.99rem) {
   .footer {
     align-items: center;
     text-align: center;
-    padding: var(--space-9) var(--content-right) calc(var(--mobile-gap-m) + env(safe-area-inset-bottom));
+    padding: var(--mobile-gap-m) var(--content-right) calc(var(--mobile-gap-m) + env(safe-area-inset-bottom));
   }
   .wordmarkLink { display: none; }
   .contact {
@@ -60,26 +60,14 @@
     font-size: var(--text-mobile-small);
     line-height: 1.15;
   }
-  .tagline { margin-top: 0.8em; }
+  .tagline { margin-top: 0.5em; }
 
-  .logoRow {
+  .footer .logoRow {
     display: flex;
-    align-items: center;
-    gap: calc(var(--footer-logo-width) * 0.12);
-    margin-top: var(--space-6);
+    --logo-width: var(--footer-logo-width);
+    margin-top: var(--mobile-gap-l);
     color: var(--color-text);
   }
-  .logoWord {
-    display: block;
-    width: var(--footer-logo-width);
-    aspect-ratio: 800 / 117; /* logo-texto-blanco.png */
-    background: currentColor;
-    mask-size: contain;
-    mask-repeat: no-repeat;
-    -webkit-mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-  }
-  .logoSymbol { width: calc(var(--footer-logo-width) * 0.88); }
 
   .legal {
     margin-top: var(--space-3);

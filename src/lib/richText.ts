@@ -9,7 +9,8 @@
 
 export type RichLeaf = { type: "text"; text: string; bold?: boolean; italic?: boolean };
 export type RichInline = RichLeaf | { type: "break" } | { type: "a"; url: string; children: RichInline[] };
-export type RichBlock = { type: string; children?: RichInline[] };
+/** A paragraph ("p", or "h2"–"h4" for the sizes), or a bulleted list ("ul" → "li" → "lic" → inline). */
+export type RichBlock = { type: string; children?: (RichInline | RichBlock)[] };
 export type RichRoot = { type: "root"; children: RichBlock[] };
 /** A rich-text field: Markdown (saved file) or the editor's tree (live editing). */
 export type RichTextValue = string | RichRoot;
@@ -17,7 +18,7 @@ export type RichTextValue = string | RichRoot;
 /** Paragraph sizes offered in Tina ("Heading 2/3/4" in its block menu) → CSS class suffix. */
 export const SIZES: Record<string, string> = { h2: "lg", h3: "md", h4: "sm" };
 
-/** Markdown → tree. Blocks: paragraphs (blank line between them) and "## / ### / ####" sizes. */
+/** Markdown → tree. Blocks: paragraphs (blank line between them), "## / ### / ####" sizes and "- " lists. */
 export function parseMarkdown(markdown: string): RichRoot {
   const blocks = markdown
     .replace(/\r\n?/g, "\n")
@@ -25,6 +26,14 @@ export function parseMarkdown(markdown: string): RichRoot {
     .map((b) => b.replace(/(\\|\s)+$/, "").trim()) // a line break at the very end of a paragraph shows nothing
     .filter(Boolean)
     .map((block): RichBlock => {
+      const lines = block.split("\n");
+      if (lines.every((l) => /^[-*+]\s+/.test(l))) {
+        const items = lines.map((l) => ({
+          type: "li",
+          children: [{ type: "lic", children: parseInline(l.replace(/^[-*+]\s+/, "")) }],
+        }));
+        return { type: "ul", children: items };
+      }
       const heading = /^(#{2,4})\s+([\s\S]*)$/.exec(block);
       return heading
         ? { type: `h${heading[1].length}`, children: parseInline(heading[2]) }

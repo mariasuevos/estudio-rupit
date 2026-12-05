@@ -18,8 +18,9 @@ export default function App() {
         <Route path="servicios/:category/:sub" element={<ServicesPage />} />
         <Route path="proyectos" element={<ProjectsPage />} />
         <Route path="contacto" element={<ContactPage />} />
-        <Route path=":slug" element={<ContentPage />} />
       </Route>
+      {/* Legal pages (content/pages): their own plum layout, without the menu and the footer */}
+      <Route path=":slug" element={<ContentPage />} />
     </Routes>
   );
 }

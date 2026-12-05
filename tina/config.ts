@@ -41,13 +41,13 @@ const photoListField = {
  */
 const RICH_HELP =
   "Selecciona palabras para ponerlas en negrita (B), cursiva (I) o convertirlas en enlace. Tamaño de un párrafo: en el menú de bloques, «Heading 2» = grande, «Heading 3» = mediana, «Heading 4» = pequeña («Paragraph» = normal). Intro = párrafo nuevo; Mayús + Intro = salto de línea.";
-const richText = (name: string, label: string, description?: string) => ({
+const richText = (name: string, label: string, description?: string, { lists = false } = {}) => ({
   type: "rich-text" as const,
   name,
   label,
   description: description ? `${description} ${RICH_HELP}` : RICH_HELP,
   overrides: {
-    toolbar: ["heading" as const, "bold" as const, "italic" as const, "link" as const],
+    toolbar: ["heading" as const, "bold" as const, "italic" as const, "link" as const, ...(lists ? ["ul" as const] : [])],
     headingLevels: ["h2" as const, "h3" as const, "h4" as const],
   },
 });
@@ -352,7 +352,7 @@ export default defineConfig({
         fields: [
           { type: "string", name: "title", label: "Título (nombre)", isTitle: true, required: true },
           { type: "string", name: "subtitle", label: "Subtítulo (cursiva)" },
-          richText("body", "Texto"),
+          richText("body", "Texto", "Lista con viñetas: botón de lista, o empieza la línea con «- ».", { lists: true }),
           { type: "image", name: "image", label: "Imagen", uploadDir: uploadTo("paginas") },
           { type: "string", name: "imageAlt", label: "Descripción de la imagen (accesibilidad)" },
         ],

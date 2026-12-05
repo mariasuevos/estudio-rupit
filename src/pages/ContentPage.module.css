@@ -1,32 +1,53 @@
+/*
+ * Legal pages: plum background, white text. Top: the horizontal logo (link home) and the legal links, centred.
+ * Then the title and the text, left-aligned in a wide column.
+ */
 .page {
-  padding: var(--page-top) var(--content-right) var(--space-9) var(--content-left);
+  min-height: 100svh;
+  padding: var(--legal-top) var(--legal-side) var(--space-9);
+  background: var(--color-text);
+  color: var(--color-inverse-text);
 }
+/* The whole window plum too (also behind the phone's browser bars) */
+:global(html):has(.page),
+:global(body):has(.page) { background: var(--color-text); }
 
-.grid {
-  display: grid;
-  gap: var(--space-6);
-  align-items: start;
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--legal-logo-gap);
+  text-align: center;
 }
-@media (min-width: 60rem) {
-  .page {
-  padding: var(--page-top) var(--content-right) var(--space-9) var(--content-left);
+.logo { --logo-width: var(--legal-logo-width); }
+.links a { color: inherit; text-decoration: none; }
+.links a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.links a[aria-current="page"] { font-weight: var(--weight-semibold); }
+
+.content {
+  max-width: var(--legal-text-width);
+  margin-top: var(--legal-content-top);
+  font-family: var(--font-nav);
+  font-weight: var(--weight-regular);
+  font-size: var(--text-legal-body);
+  line-height: 1.5;
 }
-
-.grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--space-8); }
+.title {
+  font: inherit;
+  font-size: 1.3em;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
+.subtitle { margin-top: 0.4em; }
+.body { margin-top: 0.4em; }
+.body :global(.rich + .rich) { margin-top: 1.5em; }
+.body :global(.rich + .rich-list) { margin-top: 0; } /* a list right under its paragraph, as in the design */
 
-.intro { margin-bottom: var(--space-6); }
-.subtitle { margin-top: var(--space-5); }
-
+.media { margin-top: var(--space-7); max-width: 40rem; }
 .media img { width: 100%; height: auto; }
-@media (min-width: 60rem) {
-  .media { margin-top: var(--space-8); }
-}
 
-/* Phones: below the menu and the contact details at the top-right */
 @media (max-width: 47.99rem) {
-  .page { padding-top: var(--mobile-content-top); }
+  .page { padding: var(--legal-top) var(--content-right) var(--space-8); }
+  .links { line-height: 2; }
 }
-
-/* Line breaks typed in the CMS are kept (e.g. the owner details in the legal pages) */
-.body p { white-space: pre-line; }
