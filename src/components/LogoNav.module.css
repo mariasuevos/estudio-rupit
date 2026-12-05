@@ -58,6 +58,17 @@
   color: var(--mark-color);
   text-decoration: none;
 }
+/*
+ * Bigger click/hover area than the mark itself (invisible). 60% of the mark on each side: the two closest
+ * dots are 1.3 marks apart, so neighbouring areas never overlap.
+ */
+.link::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+}
+/* Vertical menu: the marks are stacked, so the area can also reach further to the right (towards the label) */
+.vertical .link::before { right: -250%; }
 
 .moon,
 .dot {
