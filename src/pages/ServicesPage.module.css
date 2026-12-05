@@ -125,6 +125,14 @@
 /* ---- Phones ---- */
 @media (max-width: 47.99rem) {
   .page { padding-top: var(--mobile-content-top); }
+  /* The list is centred vertically in the screen above the footer (it starts on the right, clear of the menu) */
+  .listView {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--page-top) 0 var(--mobile-gap-m);
+  }
 
   /* List pages: only the list of every category and option (beige, see Layout) */
   .listView .grid { display: none; }

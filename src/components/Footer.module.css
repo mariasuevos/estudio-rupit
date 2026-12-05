@@ -75,6 +75,11 @@
     letter-spacing: 0.06em;
   }
 
+  /* Short phones (contacto): the tagline goes, so the page still fits one screen */
+  @media (max-height: 43.75rem) {
+    .tagline { display: none; }
+  }
+
   /* Compact (every page but contacto): only the logo and the legal links */
   .compact { padding-top: var(--mobile-gap-l); }
   .compact .contact { display: none; }

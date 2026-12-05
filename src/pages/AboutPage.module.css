@@ -52,11 +52,15 @@
   .about {
     display: flex;
     flex-direction: column;
+    flex: 1; /* fills <main>, which fills the screen above the footer (Layout) */
     padding: var(--mobile-content-top) 0 0;
   }
+  /* The photo takes exactly the height the text leaves free, so the page fits one screen (never taller than 5:3) */
   .photo {
     order: -1;
-    height: var(--about-photo-height-mobile); /* 5:3 on tall screens, lower on short ones */
+    flex: 1 1 0;
+    min-height: 5rem;
+    max-height: 60vw;
   }
 
   /*

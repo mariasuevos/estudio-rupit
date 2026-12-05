@@ -48,10 +48,11 @@
 
 /* ---- Phones ---- */
 @media (max-width: 47.99rem) {
-  /* contacto: <main> fills the screen above the footer, so the page can centre its form in it */
-  .beige > .main { display: flex; flex-direction: column; }
+  /* sobre rupit, contacto: <main> fills the screen above the footer, so the page can share that height out */
+  .fit > .main { display: flex; flex-direction: column; }
 
-  /* The services list is beige on phones */
+  /* The services list is beige on phones; its <main> fills the screen above the footer (the list is centred in it) */
+  .beigeMobile > .main { display: flex; flex-direction: column; }
   .beigeMobile {
     --color-bg: var(--color-accent);
     background: var(--color-bg);

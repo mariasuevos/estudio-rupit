@@ -9,9 +9,16 @@
   body { overscroll-behavior: none; }
 }
 
-/* A page that fits on one screen does not scroll at all (set by lib/useFitScreen) */
+/*
+ * A page that fits on one screen does not scroll at all (class set by lib/useFitScreen).
+ * overflow: hidden alone still lets iPhone Safari drag the page, so the body is also pinned in place.
+ */
 html.fits-screen,
 html.fits-screen body { overflow: hidden; }
+html.fits-screen body {
+  position: fixed;
+  inset: 0;
+}
 
 body {
   font-family: var(--font-body);

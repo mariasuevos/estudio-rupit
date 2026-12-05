@@ -171,5 +171,6 @@
     font-size: var(--text-mobile-small);
   }
   /* The column is narrow: the text flows instead of keeping its line breaks (they left single words alone) */
+  .text { font-size: 0.625rem; line-height: 1.2; }
   .text br { display: none; }
 }
