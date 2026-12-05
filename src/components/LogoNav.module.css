@@ -104,6 +104,20 @@
 .nav:has(.link:hover, .link:focus-visible) :is(.moon, .dot, .wordmark) { opacity: var(--fade); }
 .nav .link:is(:hover, :focus-visible) :is(.moon, .dot, .label) { opacity: 1; }
 
+/*
+ * Touch screens: after a tap the browser keeps the link "hovered", so the name would stay on screen.
+ * There it appears and then fades out by itself.
+ */
+@media (hover: none) {
+  .nav .link:hover .label { animation: label-flash var(--label-flash-duration) var(--ease-out) forwards; }
+}
+@keyframes label-flash {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  65% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 /* ---- Phones (home): no wordmark, wider symbol ---- */
 @media (max-width: 47.99rem) {
   .hero .wordmark { display: none; }

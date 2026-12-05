@@ -163,6 +163,7 @@
   --duration-base: 220ms;
   --duration-gallery: 1000ms; /* cross-fade between slideshow photos */
   --duration-hero-fade: 600ms; /* home: other marks + wordmark fading out on hover */
+  --label-flash-duration: 2s;  /* touch screens: a tapped menu mark shows its name for a moment */
   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -173,6 +174,7 @@
     --duration-base: 0ms;
     --duration-gallery: 0ms;
     --duration-hero-fade: 0ms;
+    --label-flash-duration: 1.2s; /* still shown, just without fading */
   }
 }
 
