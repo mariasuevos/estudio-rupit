@@ -82,12 +82,15 @@
 
   /* ---- Servicios ---- */
   --services-grid-top: clamp(2rem, 3.5vw, 4rem); /* intro/menu → columns */
-  --services-sub-left: 28vw;                /* Papelería sub-options column */
-  /* photo list column (to the right edge), the same on every services page: just right of the longest
-     options (Escenografía) plus a margin */
-  --services-photos-left: calc(var(--services-sub-left) + 17.5vw + clamp(1.75rem, 2.5vw, 3.5rem));
+  --services-wordmark-width: 9.5vw;              /* "estudio rupit", top-right */
+  /* Columns: categories (as wide as the longest name) | gap | options | gap | photos to the right edge.
+     The photos therefore start at the same place, and have the same size, on every services page */
+  --services-columns-gap: 7vw;                                   /* categories → options */
+  --services-sub-width: 17.5vw;                                  /* options column (longest: Escenografía) */
+  --services-photos-gap: clamp(1.75rem, 2.5vw, 3.5rem);          /* options → photos */
   --services-category-gap: clamp(0.75rem, 1.6vw, 1.75rem);
   --services-sub-gap: clamp(0.75rem, 1.3vw, 1.5rem);
+  --services-selected-line-gap: clamp(0.3rem, 0.6vw, 0.6rem); /* selected category/option → its line */
   --photo-caption-gap: clamp(1rem, 1.9vw, 1.75rem);  /* photo → caption */
   --photo-list-gap: clamp(1.5rem, 2.3vw, 2.5rem);    /* caption → next photo */
 

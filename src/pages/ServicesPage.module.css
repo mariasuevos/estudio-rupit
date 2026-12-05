@@ -1,5 +1,7 @@
 /*
  * Three columns: categories | sub-options (Papelería, Escenografía) | photo list flush with the right edge.
+ * The categories column is only as wide as the longest name, so the line under the selected one stays short
+ * and there is free space before the options.
  * Categories, sub-options and photos start below the vertical menu; the general videos/photos start at the top.
  */
 .page { padding-top: var(--page-top); }
@@ -13,20 +15,47 @@
 .grid {
   display: grid;
   grid-template-columns:
-    calc(var(--services-sub-left) - var(--page-left))
-    calc(var(--services-photos-left) - var(--services-sub-left))
+    max-content
+    calc(var(--services-columns-gap) + var(--services-sub-width) + var(--services-photos-gap))
     minmax(0, 1fr);
   align-items: start;
   padding-left: var(--page-left);
 }
 
-/* Below the vertical menu (menu height = dot size × 3518/262) */
-.categories,
-.subcategories,
-.photos {
-  margin-top: calc(var(--nav-vertical-width) * 13.43 + var(--services-grid-top));
+/*
+ * Top-right: "estudio rupit" (the white logo file used as a mask, painted in the text colour) and the
+ * category's text. At least as tall as the vertical menu, so the columns below start just under the menu
+ * (menu height = dot size × 3518/262); a long text pushes them down.
+ */
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-6);
+  min-height: calc(var(--nav-vertical-width) * 13.43 + var(--services-grid-top));
+  padding: 0 var(--intro-right) var(--services-grid-top) 0;
 }
-.photos.hasMedia { margin-top: 0; }
+.wordmark {
+  display: block;
+  width: var(--services-wordmark-width);
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+.wordmark:hover { opacity: 0.7; }
+.wordmark span {
+  display: block;
+  aspect-ratio: 800 / 117; /* logo-texto-blanco.png */
+  background: var(--color-text);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+}
+.intro {
+  width: var(--intro-width);
+  text-align: right;
+  white-space: pre-line; /* line breaks typed in Tina are kept */
+}
+.intro p + p { margin-top: 1em; }
 
 .categories ul,
 .subcategories ul {
@@ -47,9 +76,26 @@
 .categories a:hover,
 .subcategories a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 
-/* The selected category and sub-option are bold */
-.categories a[aria-current],
-.subLink[aria-current="page"] { font-weight: var(--weight-semibold); }
+/*
+ * The selected category and sub-option are underlined with a thin line that sticks out a little on both sides of
+ * the list: each list is only as wide as its longest name, so the line is that wide, with free space after it
+ */
+.categories,
+.subcategories { justify-self: start; }
+.subcategories { margin-left: var(--services-columns-gap); }
+.categories li,
+.subcategories li { position: relative; }
+.categories a[aria-current]::after,
+.subLink[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: -1.2em;
+  right: -1.2em;
+  top: calc(100% + var(--services-selected-line-gap));
+  border-top: 1px solid currentColor;
+}
+.categories a[aria-current]:hover,
+.subLink[aria-current="page"]:hover { text-decoration: none; }
 
 /* General page: looping videos and photos, as wide as the photo column */
 .media { display: block; }
@@ -74,7 +120,7 @@
     display: block;
     padding: 0;
   }
-  .photos { margin-top: 0; }
+  .head { display: none; }
   .mobileOnly { display: block; }
   .desktopOnly,
   .media { display: none; }
@@ -91,6 +137,7 @@
     letter-spacing: 0.02em;
     text-transform: uppercase;
   }
+  .description p { white-space: pre-line; }
   .description p + p { margin-top: 0.6em; }
   .photos > :global(.t-lead) { padding: 0 var(--content-right) 0 var(--page-left); }
 

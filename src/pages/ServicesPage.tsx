@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router";
-import { useServices } from "../content";
+import { asset, useServices } from "../content";
 import { slugify, paragraphs } from "../lib/text";
 import { resolveService } from "../lib/services";
 import PhotoList from "../components/PhotoList";
@@ -14,9 +14,10 @@ import styles from "./ServicesPage.module.css";
  * Every category and sub-option has its own independent photo list (edited in TinaCMS → Servicios).
  * A category whose options are only informative (Escenografía, "Opciones solo informativas" in Tina) is a single
  * page with its own photos; its options are listed beside it as plain text, not links.
- * The general videos/photos start at the very top of the page (repeated until they reach the bottom of the
- * screen); categories and photo lists start below the menu. Computers: the page is always at least one
- * screen tall, so the footer is only seen after scrolling (and does not jump when a category unfolds).
+ * Computers: "estudio rupit" at the top-right with the chosen category's text under it; below, level with the end
+ * of the vertical menu (or lower, if the text is long), the categories, options and photos (the general
+ * videos/photos repeat until they reach the bottom of the screen). The page is always at least one screen tall,
+ * so the footer is only seen after scrolling (and does not jump when a category unfolds).
  *
  * Phones: /servicios shows every category with all its options (beige page, see Layout); a category
  * with options is only a heading there (its options are the links);
@@ -36,6 +37,9 @@ export default function ServicesPage() {
   // A sub-option's photos, or the category's (if it has no sub-options); with nothing selected, the general videos/photos
   const items = notFound ? [] : (selected?.items ?? []);
   const media = !notFound && !selected ? (services.media ?? []) : [];
+  // Text at the top-right: the option's, else its category's, else the general one
+  const text = notFound ? undefined : sub?.description || category?.description || services.intro;
+  const wordmark = `url(${asset("/brand/logo-texto-blanco.png")})`;
 
   return (
     <article className={`${styles.page} ${view === "list" ? styles.listView : styles.detailView}`}>
@@ -73,6 +77,20 @@ export default function ServicesPage() {
           ))}
         </ul>
       </nav>
+
+      {/* Computers only: wordmark + the category's text, top-right */}
+      <header className={styles.head}>
+        <Link to="/" className={styles.wordmark} aria-label="estudio rupit — inicio">
+          <span style={{ maskImage: wordmark, WebkitMaskImage: wordmark }} />
+        </Link>
+        {text && (
+          <div className={`t-lead ${styles.intro}`}>
+            {paragraphs(text).map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        )}
+      </header>
 
       <div className={styles.grid}>
         <nav aria-label="Servicios" className={styles.categories}>
@@ -122,7 +140,7 @@ export default function ServicesPage() {
           </div>
         )}
 
-        <div className={`${styles.photos} ${media.length ? styles.hasMedia : ""} ${mobileSource && !selected ? styles.desktopOnly : ""}`}>
+        <div className={`${styles.photos} ${mobileSource && !selected ? styles.desktopOnly : ""}`}>
           <Description text={selected?.description} />
           {notFound ? (
             <p className="t-lead">No encontrado.</p>

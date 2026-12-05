@@ -32,8 +32,9 @@ const photoListField = {
 const serviceDescriptionField = {
   type: "string" as const,
   name: "description",
-  label: "Texto (se ve en móvil, encima de las fotos)",
-  description: "En mayúsculas y cursiva. Separa los párrafos con una línea en blanco.",
+  label: "Texto",
+  description:
+    "En ordenador, arriba a la derecha bajo «estudio rupit»; en móvil, encima de las fotos (en mayúsculas). Los saltos de línea se respetan; separa los párrafos con una línea en blanco. Puede quedar vacío.",
   ui: { component: "textarea" as const },
 };
 
@@ -186,7 +187,7 @@ export default defineConfig({
           {
             type: "string",
             name: "intro",
-            label: "Texto de entrada (cursiva, arriba a la derecha)",
+            label: "Texto de la página general (arriba a la derecha, antes de elegir categoría)",
             ui: { component: "textarea" },
           },
           {
