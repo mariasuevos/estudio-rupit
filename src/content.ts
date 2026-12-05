@@ -54,7 +54,7 @@ export type SiteSettings = {
   title: string;
   description?: string;
   nav?: NavItem[];
-  footer?: { instagram?: string; email?: string; tagline?: string; legalLinks?: NavItem[]; homeLabel?: string };
+  footer?: { instagram?: string; email?: string; tagline?: string; legalLinks?: NavItem[] };
 };
 export type Page = { title: string; subtitle?: string; body?: string; image?: string; imageAlt?: string };
 

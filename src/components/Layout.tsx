@@ -1,5 +1,4 @@
-import { Link, Outlet, useLocation } from "react-router";
-import { useSiteSettings } from "../content";
+import { Outlet, useLocation } from "react-router";
 import { serviceViewFromPath } from "../lib/services";
 import { useFitScreen } from "../lib/useFitScreen";
 import LogoNav from "./LogoNav";
@@ -17,7 +16,7 @@ const FIT_PAGES = ["/sobre-rupit", "/contacto"];
 
 /**
  * Layout for inner pages: vertical menu + page + footer (the home page has none of them).
- * Phones: the contact details move from the footer to the top-right (with a link home).
+ * Phones: the way home is the logo in the footer; contacto (beige) keeps the contact details in its footer.
  * The services list is beige on phones.
  */
 export default function Layout() {
@@ -26,8 +25,6 @@ export default function Layout() {
   const beige = BEIGE_PAGES.includes(path);
   const fit = FIT_PAGES.includes(path);
   const beigeOnPhones = serviceViewFromPath(path) === "list";
-  const f = useSiteSettings().footer ?? {};
-  const handle = f.instagram?.replace(/^@/, "");
   useFitScreen(pathname);
 
   return (
@@ -38,23 +35,10 @@ export default function Layout() {
         <LogoNav variant="vertical" />
       </header>
 
-      <div className={`${styles.mobileInfo} t-contact`}>
-        <Link to="/" className={`t-name ${styles.home}`}>
-          {f.homeLabel || "Inicio"}
-        </Link>
-        {handle && (
-          <a href={`https://www.instagram.com/${handle}/`} target="_blank" rel="noreferrer">
-            @{handle}
-          </a>
-        )}
-        {f.email && <a href={`mailto:${f.email}`}>{f.email}</a>}
-        {f.tagline && <p className={styles.tagline}>{f.tagline}</p>}
-      </div>
-
       <main className={styles.main}>
         <Outlet />
       </main>
-      <Footer compactOnPhones />
+      <Footer compactOnPhones={!beige} />
     </div>
   );
 }

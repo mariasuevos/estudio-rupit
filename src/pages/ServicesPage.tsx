@@ -20,7 +20,7 @@ import styles from "./ServicesPage.module.css";
  * so the footer is only seen after scrolling (and does not jump when a category unfolds).
  *
  * Phones: /servicios shows every category with all its options (beige page, see Layout); a category
- * with options is only a heading there (its options are the links);
+ * with options is only a heading there (its options are the links; informative ones all go to the category);
  * any other page shows only that category's or option's text and photos — also a category with
  * sub-options, which on desktop unfolds them instead.
  */
@@ -51,7 +51,7 @@ export default function ServicesPage() {
           {categories.map((c) => (
             <li key={c.title} className={styles.mobileCategory}>
               {(c.subcategories?.length ?? 0) > 0 && !c.optionsInfoOnly ? (
-                // With options: just a heading; its options are the links
+                // With options: just a heading; its options are the links (informative options all link to the category)
                 <h2 className={`t-name ${styles.mobileTitle}`}>{c.title}</h2>
               ) : (
                 <Link to={catPath(c.title)} className={`t-name ${styles.mobileTitle}`}>
@@ -62,13 +62,12 @@ export default function ServicesPage() {
                 <ul role="list" className={styles.mobileSubs}>
                   {c.subcategories!.map((s) => (
                     <li key={s.title}>
-                      {c.optionsInfoOnly ? (
-                        <span className="t-lead">{s.title}</span>
-                      ) : (
-                        <Link to={`${catPath(c.title)}/${slugify(s.title)}`} className="t-lead">
-                          {s.title}
-                        </Link>
-                      )}
+                      <Link
+                        to={c.optionsInfoOnly ? catPath(c.title) : `${catPath(c.title)}/${slugify(s.title)}`}
+                        className="t-lead"
+                      >
+                        {s.title}
+                      </Link>
                     </li>
                   ))}
                 </ul>

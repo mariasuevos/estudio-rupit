@@ -89,3 +89,21 @@ export default function LogoNav({ variant }: { variant: Variant }) {
     </nav>
   );
 }
+
+/** The moon and the three dots, horizontal, in the current text colour (no links). Footer on phones. */
+export function LogoSymbol({ className }: { className?: string }) {
+  const frame = { w: SYMBOL.w, h: SYMBOL.h };
+  const moonMask = `url(${moon})`;
+  return (
+    <span className={`${styles.symbol} ${styles.static} ${className ?? ""}`} style={{ aspectRatio: `${frame.w} / ${frame.h}` }} aria-hidden="true">
+      {MARKS.map((mark, i) => (
+        <span key={i} className={styles.mark} style={pct(markBox(mark, "hero"), frame)}>
+          <span
+            className={styles[mark.shape]}
+            style={mark.shape === "moon" ? { maskImage: moonMask, WebkitMaskImage: moonMask } : undefined}
+          />
+        </span>
+      ))}
+    </span>
+  );
+}

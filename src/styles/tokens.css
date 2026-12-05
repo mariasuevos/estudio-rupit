@@ -124,6 +124,7 @@
   /* ---- Footer ---- */
   --footer-top: var(--space-6);    /* space between the page and the footer */
   --footer-left: 3.8vw;
+  --footer-logo-width: 4.25rem;       /* phones: "estudio rupit" in the horizontal footer logo */
   --footer-wordmark-height: clamp(7rem, 9.5vw, 12rem); /* vertical "estudio rupit" */
   --footer-gap-wordmark: var(--space-5); /* wordmark → contact */
   --footer-gap-legal: var(--space-6);    /* contact → legal links */
@@ -180,7 +181,7 @@
     --text-mobile-home: 0.875rem;            /* "INICIO", top-right */
     --text-mobile-legal: 0.5rem;             /* footer legal links (one line) */
     --hero-symbol-width-mobile: 74vw;        /* home: moon + 3 dots */
-    --hero-logo-top-mobile: 41%;
+    --hero-logo-top-mobile: 50%;             /* home: moon + dots centred */
     --text-about-name-mobile: 1.375rem;      /* MAR DE LUNA / JIMENA SIERRA */
     /* Photo takes what the text leaves free (~32rem), so the page fits one screen; never wider than 5:3 */
     --about-photo-height-mobile: clamp(8rem, calc(100svh - 32rem), 60vw);

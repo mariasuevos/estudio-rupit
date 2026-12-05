@@ -91,12 +91,6 @@ export default defineConfig({
               { type: "string", name: "email", label: "Email" },
               {
                 type: "string",
-                name: "homeLabel",
-                label: "Texto del enlace a inicio (móvil, arriba a la derecha)",
-                description: "P. ej. Inicio",
-              },
-              {
-                type: "string",
                 name: "tagline",
                 label: "Descripción",
                 description: "Los saltos de línea se respetan.",

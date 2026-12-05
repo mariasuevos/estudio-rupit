@@ -46,49 +46,13 @@
 :global(html):has(.beige),
 :global(body):has(.beige) { background: var(--color-accent); }
 
-/* ---- Phones: link home + contact details at the top-right ---- */
-.mobileInfo { display: none; }
-
+/* ---- Phones ---- */
 @media (max-width: 47.99rem) {
-  .mobileInfo {
-    position: absolute;
-    top: var(--page-top);
-    right: var(--content-right);
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    text-align: right;
-    font-size: var(--text-mobile-small);
-    line-height: 1.1;
-  }
-  .mobileInfo a { color: inherit; text-decoration: none; }
-  .mobileInfo .home {
-    margin-bottom: var(--space-3);
-    font-weight: var(--weight-semibold);
-    font-style: normal;
-    font-size: var(--text-mobile-home);
-    color: var(--color-accent);
-  }
-  /* contacto: the details take their own strip at the top, so the form can start right below them */
-  .beige .mobileInfo {
-    position: static;
-    padding: var(--page-top) var(--content-right) 0 0;
-  }
-  .beige > footer { padding-top: var(--mobile-gap-m); }
-  /* On beige, the beige "INICIO" would disappear: plum instead */
-  .beige .mobileInfo .home { color: var(--color-text); }
-  .tagline {
-    margin-top: var(--space-3);
-    white-space: pre-line;
-  }
-
+  /* The services list is beige on phones */
   .beigeMobile {
     --color-bg: var(--color-accent);
     background: var(--color-bg);
   }
   :global(html):has(.beigeMobile),
   :global(body):has(.beigeMobile) { background: var(--color-accent); }
-  /* On beige, the beige "INICIO" would disappear: plum instead */
-  .beigeMobile .mobileInfo .home { color: var(--color-text); }
 }

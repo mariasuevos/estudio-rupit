@@ -129,8 +129,8 @@ splits them.
 | Component | Purpose |
 |---|---|
 | `LogoNav` | **The logo is the menu.** Each mark (moon + 3 dots) is a link. `variant="hero"`: horizontal, white, with wordmark (home). `variant="vertical"`: symbol rotated, plum, current section solid and the rest faded (inner pages). Mark positions are measured in pixels of the original logo file. |
-| `Layout` | Shell of the inner pages: vertical menu + page + footer. On phones it moves the contact details to the top-right and the footer keeps only the legal links. Pages listed in `BEIGE_PAGES` get a beige background; pages in `FIT_PAGES` (sobre rupit, contacto) fit one screen with their footer: on computers the footer is laid over the empty bottom-left corner, and the page keeps clear of it with `--fit-footer-clear` / `--fit-legal-clear`. |
-| `Footer` | Vertical wordmark, contact and legal links (not on the home page). |
+| `Layout` | Shell of the inner pages: vertical menu + page + footer. On phones the way home is the horizontal logo in the footer; the footer keeps only that logo and the legal links, except on contacto (beige), where the contact details are shown too. Pages listed in `BEIGE_PAGES` get a beige background; pages in `FIT_PAGES` (sobre rupit, contacto) fit one screen with their footer: on computers the footer is laid over the empty bottom-left corner, and the page keeps clear of it with `--fit-footer-clear` / `--fit-legal-clear`. |
+| `Footer` | Computers: vertical wordmark, contact and legal links. Phones: centred horizontal logo (link home) and legal links, plus the contact details on contacto. Not on the home page. |
 | `PageIntro` | Italic intro text at the top-right (servicios, proyectos). |
 | `Slideshow` | Photos that cross-fade one after another (sobre rupit). |
 | `PhotoList` | Vertical list of photos with captions (servicios). |

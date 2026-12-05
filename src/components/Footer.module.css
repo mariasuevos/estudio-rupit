@@ -43,17 +43,52 @@
 .legal a:hover { text-decoration: underline; }
 
 
-/* ---- Phones ---- */
-@media (max-width: 47.99rem) {
-  .footer { padding-top: var(--space-9); }
-  .legal { font-size: var(--text-mobile-legal); letter-spacing: 0.06em; }
+/* Horizontal logo: phones only */
+.logoRow { display: none; }
 
-  /* Compact: only the legal links, centred */
-  .compact {
+/* ---- Phones: everything centred; the horizontal logo is the link home ---- */
+@media (max-width: 47.99rem) {
+  .footer {
     align-items: center;
-    padding: var(--mobile-gap-l) var(--space-4) calc(var(--mobile-gap-m) + env(safe-area-inset-bottom));
+    text-align: center;
+    padding: var(--space-9) var(--content-right) calc(var(--mobile-gap-m) + env(safe-area-inset-bottom));
   }
-  .compact .wordmarkLink,
+  .wordmarkLink { display: none; }
+  .contact {
+    align-items: center;
+    margin-top: 0;
+    font-size: var(--text-mobile-small);
+    line-height: 1.15;
+  }
+  .tagline { margin-top: 0.8em; }
+
+  .logoRow {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--footer-logo-width) * 0.12);
+    margin-top: var(--space-6);
+    color: var(--color-text);
+  }
+  .logoWord {
+    display: block;
+    width: var(--footer-logo-width);
+    aspect-ratio: 800 / 117; /* logo-texto-blanco.png */
+    background: currentColor;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+  }
+  .logoSymbol { width: calc(var(--footer-logo-width) * 0.88); }
+
+  .legal {
+    margin-top: var(--space-3);
+    font-size: var(--text-mobile-legal);
+    letter-spacing: 0.06em;
+  }
+
+  /* Compact (every page but contacto): only the logo and the legal links */
+  .compact { padding-top: var(--mobile-gap-l); }
   .compact .contact { display: none; }
-  .compact .legal { margin-top: 0; text-align: center; }
+  .compact .logoRow { margin-top: 0; }
 }

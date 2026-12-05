@@ -110,7 +110,6 @@
   .hero .symbol { width: var(--hero-symbol-width-mobile); }
 }
 
-/* Phones (inner pages): all four marks solid, as in the mobile design (the faded moon was easy to miss) */
-@media (max-width: 47.99rem) {
-  .vertical:has(.link[aria-current="page"]) :is(.moon, .dot) { opacity: 1; }
-}
+/* LogoSymbol (footer on phones): the marks in the surrounding text colour */
+.static { display: block; color: inherit; }
+.static :is(.moon, .dot) { background: currentColor; }

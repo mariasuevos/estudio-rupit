@@ -146,6 +146,7 @@
   .description {
     display: block;
     margin: 0 var(--content-right) var(--space-6) var(--page-left);
+    text-align: right;
     font-family: var(--font-accent);
     font-style: italic;
     font-weight: var(--weight-light);
@@ -188,7 +189,7 @@
     font-size: var(--text-services-mobile-option);
     line-height: 1.15;
   }
-  .mobileSubs :is(a, span) { font-size: inherit; }
+  .mobileSubs a { font-size: inherit; }
   .mobileList a {
     color: var(--color-text);
     text-decoration: none;

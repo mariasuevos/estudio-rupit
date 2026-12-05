@@ -130,12 +130,12 @@
 
 /* ---- Phones: the form centred and large, the text below on the left ---- */
 /*
- * Phones: compact, so the whole page fits one screen. The contact details at the top-right take their
- * own strip (see Layout) and the form starts just below them, to the right of the vertical menu.
+ * Phones: compact; the form starts at the top, to the right of the vertical menu, and the text below
+ * is aligned with it. The footer keeps the contact details (see Layout).
  */
 @media (max-width: 47.99rem) {
   .page { display: block; padding: 0; }
-  .form { margin: var(--mobile-gap-m) var(--content-right) 0 var(--content-left); }
+  .form { margin: var(--page-top) var(--content-right) 0 var(--content-left); }
   .field { padding-top: var(--mobile-gap-s); gap: 0.125rem; }
   .field:first-child { padding-top: 0; }
   .input {
@@ -153,7 +153,7 @@
   .status { font-size: var(--text-mobile-body); }
   .submit { margin-top: var(--mobile-gap-s); height: 2.5rem; }
   .text {
-    margin: var(--mobile-gap-s) var(--content-right) 0 var(--page-left);
+    margin: var(--mobile-gap-l) var(--content-right) 0 var(--content-left);
     width: auto;
     font-size: var(--text-mobile-body);
   }
