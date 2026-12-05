@@ -1,6 +1,8 @@
 import { Link, useParams } from "react-router";
 import { asset, useServices } from "../content";
-import { slugify, paragraphs } from "../lib/text";
+import { slugify } from "../lib/text";
+import { firstRich, isEmptyRich, type RichTextValue } from "../lib/richText";
+import RichText from "../components/RichText";
 import { resolveService } from "../lib/services";
 import PhotoList from "../components/PhotoList";
 import MediaLoop from "../components/MediaLoop";
@@ -38,7 +40,7 @@ export default function ServicesPage() {
   const items = notFound ? [] : (selected?.items ?? []);
   const media = !notFound && !selected ? (services.media ?? []) : [];
   // Text at the top-right: the option's, else its category's, else the general one
-  const text = notFound ? undefined : sub?.description || category?.description || services.intro;
+  const text = notFound ? undefined : firstRich(sub?.description, category?.description, services.intro);
   const wordmark = `url(${asset("/brand/logo-texto-blanco.png")})`;
 
   return (
@@ -84,9 +86,7 @@ export default function ServicesPage() {
         </Link>
         {text && (
           <div className={`t-lead ${styles.intro}`}>
-            {paragraphs(text).map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
+            <RichText value={text} />
           </div>
         )}
       </header>
@@ -159,13 +159,11 @@ export default function ServicesPage() {
 }
 
 /** Uppercase italic text above the photos (phones only). */
-function Description({ text }: { text?: string }) {
-  if (!text) return null;
+function Description({ text }: { text?: RichTextValue }) {
+  if (isEmptyRich(text)) return null;
   return (
     <div className={styles.description}>
-      {paragraphs(text).map((p, i) => (
-        <p key={i}>{p}</p>
-      ))}
+      <RichText value={text} />
     </div>
   );
 }

@@ -30,6 +30,7 @@
 .closing {
   font-family: var(--font-accent);
   font-style: italic;
+  --rich-em: normal;
   font-weight: var(--weight-regular);
   font-size: var(--text-about);
 }

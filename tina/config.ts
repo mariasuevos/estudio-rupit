@@ -1,4 +1,5 @@
 import { defineConfig } from "tinacms";
+import { focusField } from "./FocusField";
 
 // Set by Tina Cloud in production; local mode needs none of them.
 const branch =
@@ -14,6 +15,12 @@ const branch =
  */
 const uploadTo = (folder: string) => () => folder;
 
+/** How the home photos are cropped: full screen on a computer and on a phone. */
+const HERO_PREVIEWS = [
+  { label: "Ordenador", ratio: "16 / 10" },
+  { label: "Móvil", ratio: "9 / 19" },
+];
+
 /** A list of photos with a caption, reused by every service option. */
 const photoListField = {
   type: "object" as const,
@@ -28,15 +35,29 @@ const photoListField = {
   ],
 };
 
-/** Text shown above a service option's photos on phones. */
-const serviceDescriptionField = {
-  type: "string" as const,
-  name: "description",
-  label: "Texto",
-  description:
-    "En ordenador, arriba a la derecha bajo «estudio rupit»; en móvil, encima de las fotos (en mayúsculas). Los saltos de línea se respetan; separa los párrafos con una línea en blanco. Puede quedar vacío.",
-  ui: { component: "textarea" as const },
-};
+/**
+ * Formatted text: bold, italic, links and a size per paragraph (the editor's "Heading 2/3/4" are shown on the site
+ * as large / medium / small text, never as titles). Saved as Markdown; the site renders it (src/lib/richText.ts).
+ */
+const RICH_HELP =
+  "Selecciona palabras para ponerlas en negrita (B), cursiva (I) o convertirlas en enlace. Tamaño de un párrafo: en el menú de bloques, «Heading 2» = grande, «Heading 3» = mediana, «Heading 4» = pequeña («Paragraph» = normal). Intro = párrafo nuevo; Mayús + Intro = salto de línea.";
+const richText = (name: string, label: string, description?: string) => ({
+  type: "rich-text" as const,
+  name,
+  label,
+  description: description ? `${description} ${RICH_HELP}` : RICH_HELP,
+  overrides: {
+    toolbar: ["heading" as const, "bold" as const, "italic" as const, "link" as const],
+    headingLevels: ["h2" as const, "h3" as const, "h4" as const],
+  },
+});
+
+/** Text of a service category or option. */
+const serviceDescriptionField = richText(
+  "description",
+  "Texto",
+  "En ordenador, arriba a la derecha bajo «estudio rupit»; en móvil, encima de las fotos (en mayúsculas). Puede quedar vacío.",
+);
 
 export default defineConfig({
   branch,
@@ -126,6 +147,12 @@ export default defineConfig({
         ui: { allowedActions: { create: false, delete: false } },
         fields: [
           { type: "image", name: "heroImage", label: "Foto de portada", uploadDir: uploadTo("inicio") },
+          {
+            type: "string",
+            name: "heroFocus",
+            label: "Encuadre de la foto de portada",
+            ui: { component: focusField({ image: "heroImage", fallback: "50% 0%", previews: HERO_PREVIEWS }) },
+          },
           { type: "string", name: "heroAlt", label: "Descripción de la foto (accesibilidad)" },
           {
             type: "image",
@@ -133,6 +160,12 @@ export default defineConfig({
             uploadDir: uploadTo("inicio"),
             label: "Foto al pasar el ratón por el menú",
             description: "Sustituye a la foto de portada mientras el ratón está sobre la media luna o un punto del logo.",
+          },
+          {
+            type: "string",
+            name: "heroHoverFocus",
+            label: "Encuadre de la foto al pasar el ratón",
+            ui: { component: focusField({ image: "heroHoverImage", fallback: "50% 0%", previews: HERO_PREVIEWS }) },
           },
           { type: "string", name: "heroHoverAlt", label: "Descripción de la foto al pasar el ratón (accesibilidad)" },
         ],
@@ -146,14 +179,8 @@ export default defineConfig({
         ui: { allowedActions: { create: false, delete: false }, router: () => "sobre-rupit" },
         fields: [
           { type: "string", name: "heading", label: "Titular (cursiva, en mayúsculas)", ui: { component: "textarea" } },
-          {
-            type: "string",
-            name: "intro",
-            label: "Texto (cursiva)",
-            description: "Separa los párrafos con una línea en blanco.",
-            ui: { component: "textarea" },
-          },
-          { type: "string", name: "closing", label: "Frase final (sobre los nombres)" },
+          richText("intro", "Texto (cursiva)"),
+          richText("closing", "Frase final (sobre los nombres)"),
           { type: "string", name: "nameLeft", label: "Nombre izquierda" },
           { type: "string", name: "nameRight", label: "Nombre derecha" },
           {
@@ -165,6 +192,21 @@ export default defineConfig({
             ui: { itemProps: (item) => ({ label: item?.alt || item?.image }) },
             fields: [
               { type: "image", name: "image", label: "Foto", required: true, uploadDir: uploadTo("sobre-rupit") },
+              {
+                type: "string",
+                name: "focus",
+                label: "Encuadre",
+                ui: {
+                  component: focusField({
+                    image: "image",
+                    fallback: "50% 50%",
+                    previews: [
+                      { label: "Ordenador", ratio: "1 / 1" },
+                      { label: "Móvil", ratio: "5 / 3" },
+                    ],
+                  }),
+                },
+              },
               { type: "string", name: "alt", label: "Descripción de la foto (accesibilidad)" },
             ],
           },
@@ -178,12 +220,7 @@ export default defineConfig({
         match: { include: "servicios" },
         ui: { allowedActions: { create: false, delete: false }, router: () => "servicios" },
         fields: [
-          {
-            type: "string",
-            name: "intro",
-            label: "Texto de la página general (arriba a la derecha, antes de elegir categoría)",
-            ui: { component: "textarea" },
-          },
+          richText("intro", "Texto de la página general (arriba a la derecha, antes de elegir categoría)"),
           {
             type: "object",
             name: "media",
@@ -240,12 +277,7 @@ export default defineConfig({
         match: { include: "proyectos" },
         ui: { allowedActions: { create: false, delete: false }, router: () => "proyectos" },
         fields: [
-          {
-            type: "string",
-            name: "intro",
-            label: "Texto de entrada (cursiva, arriba a la derecha)",
-            ui: { component: "textarea" },
-          },
+          richText("intro", "Texto de entrada (cursiva, arriba a la derecha)", "Puede quedar vacío."),
           {
             type: "object",
             name: "projects",
@@ -277,13 +309,7 @@ export default defineConfig({
         match: { include: "contacto" },
         ui: { allowedActions: { create: false, delete: false }, router: () => "contacto" },
         fields: [
-          {
-            type: "string",
-            name: "text",
-            label: "Texto (abajo a la izquierda, mayúsculas en cursiva)",
-            description: "Separa los párrafos con una línea en blanco.",
-            ui: { component: "textarea" },
-          },
+          richText("text", "Texto (debajo del formulario, mayúsculas en cursiva)"),
           { type: "string", name: "submitLabel", label: "Texto del botón" },
           { type: "string", name: "successMessage", label: "Mensaje al enviar correctamente" },
           { type: "string", name: "duplicateMessage", label: "Mensaje si se envía otra vez lo mismo" },
@@ -326,13 +352,7 @@ export default defineConfig({
         fields: [
           { type: "string", name: "title", label: "Título (nombre)", isTitle: true, required: true },
           { type: "string", name: "subtitle", label: "Subtítulo (cursiva)" },
-          {
-            type: "string",
-            name: "body",
-            label: "Texto",
-            description: "Separa los párrafos con una línea en blanco.",
-            ui: { component: "textarea" },
-          },
+          richText("body", "Texto"),
           { type: "image", name: "image", label: "Imagen", uploadDir: uploadTo("paginas") },
           { type: "string", name: "imageAlt", label: "Descripción de la imagen (accesibilidad)" },
         ],

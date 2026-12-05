@@ -36,6 +36,7 @@ export default function Slideshow({
           alt={i === current ? (img.alt ?? "") : ""}
           aria-hidden={i === current ? undefined : true}
           className={i === current ? styles.active : undefined}
+          style={{ objectPosition: img.focus || undefined }}
         />
       ))}
     </div>

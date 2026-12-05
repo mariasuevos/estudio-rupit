@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { useContact, type Contact } from "../content";
-import { paragraphs } from "../lib/text";
+import { isEmptyRich } from "../lib/richText";
+import RichText from "../components/RichText";
 import { sendContactEmail, type ContactMessage } from "../lib/email";
 import Recaptcha, { RECAPTCHA_SITE_KEY } from "../components/Recaptcha";
 import styles from "./ContactPage.module.css";
@@ -110,8 +111,6 @@ export default function ContactPage() {
     }
   }
 
-  const text = paragraphs(contact.text);
-
   return (
     <article className={styles.page}>
       <h1 className="visually-hidden">contacto</h1>
@@ -178,11 +177,9 @@ export default function ContactPage() {
         </button>
       </form>
 
-      {text.length > 0 && (
+      {!isEmptyRich(contact.text) && (
         <div className={`t-contact ${styles.text}`}>
-          {text.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
+          <RichText value={contact.text} />
         </div>
       )}
     </article>

@@ -164,7 +164,7 @@
     },
     {
       "title": "Diseño gráfico",
-      "description": "Diversos diseños visuales\npara marcas, empresas y eventos\n[público y privado]",
+      "description": "Diversos diseños visuales\\\npara marcas, empresas y eventos\\\n[público y privado]",
       "items": []
     }
   ]

@@ -149,6 +149,7 @@
     text-align: right;
     font-family: var(--font-accent);
     font-style: italic;
+    --rich-em: normal;
     font-weight: var(--weight-light);
     font-size: var(--text-mobile-small);
     line-height: 1.15;

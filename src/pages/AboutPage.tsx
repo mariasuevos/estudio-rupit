@@ -1,6 +1,7 @@
 import { useAbout } from "../content";
 import Slideshow from "../components/Slideshow";
-import { paragraphs } from "../lib/text";
+import { isEmptyRich } from "../lib/richText";
+import RichText from "../components/RichText";
 import styles from "./AboutPage.module.css";
 
 /**
@@ -18,16 +19,15 @@ export default function AboutPage() {
       <div className={styles.text}>
         <div className={`t-lead ${styles.intro}`}>
           {about.heading && <h2 className={styles.heading}>{about.heading}</h2>}
-          {paragraphs(about.intro).map((p, i) => (
-            // Phones: the 1st and 2nd paragraphs go under the left and right names
-            <p key={i} className={i === 0 ? styles.underLeft : i === 1 ? styles.underRight : undefined}>
-              {p}
-            </p>
-          ))}
+          {/* Phones: the 1st and 2nd paragraphs go under the left and right names */}
+          <RichText
+            value={about.intro}
+            blockClassName={(i) => (i === 0 ? styles.underLeft : i === 1 ? styles.underRight : undefined)}
+          />
         </div>
 
         <div className={styles.bottom}>
-          {about.closing && <p className={styles.closing}>{about.closing}</p>}
+          {!isEmptyRich(about.closing) && <RichText value={about.closing} blockClassName={() => styles.closing} />}
           {(about.nameLeft || about.nameRight) && (
             <div className={styles.names}>
               {about.nameLeft && <p className={`t-name ${styles.name} ${styles.nameLeft}`}>{about.nameLeft}</p>}

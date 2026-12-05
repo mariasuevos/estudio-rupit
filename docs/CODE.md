@@ -121,8 +121,13 @@ the JSON directly. It also rewrites media paths for the sub-folder (see [Base pa
 Service URLs are generated from the names with `slugify` ([`src/lib/text.ts`](../src/lib/text.ts)):
 "Detalles para invitados" → `/servicios/detalles-para-invitados`. Renaming a category in the CMS changes its URL.
 
-Text fields that allow several paragraphs separate them with a blank line; `paragraphs()` in the same file
-splits them.
+Long texts are **rich-text** fields (bold, italic, links and three paragraph sizes, offered in Tina as "Heading 2/3/4").
+Tina saves them as Markdown; inside the visual editor it hands them over already parsed. `src/lib/richText.ts` turns
+the Markdown into the same tree (only the subset the editor produces) and `RichText` renders both.
+
+Photos that the site crops (home hero, sobre rupit slideshow) have a **focus** field: an editor picks the point that must
+always stay visible by clicking on the photo ([`tina/FocusField.tsx`](../tina/FocusField.tsx)); it is applied as
+`object-position`.
 
 ### Components (`src/components/`)
 
@@ -137,13 +142,15 @@ splits them.
 | `MediaLoop` | Vertical list of looping videos and photos (servicios, general page), repeated until it reaches the bottom of the screen. |
 | `Carousel` | Endless row of photos drifting left (proyectos). |
 | `Lightbox` | Full-screen photo viewer with previous/next, Esc and arrow keys. |
+| `RichText` | Renders a rich-text field (see `lib/richText.ts`). |
 | `Recaptcha` | Google reCAPTCHA v2 checkbox. Renders nothing if no site key is set. |
 
 ### Logic (`src/lib/`)
 
 | File | Purpose |
 |---|---|
-| `text.ts` | `slugify()` (names → URLs) and `paragraphs()` |
+| `text.ts` | `slugify()` (names → URLs) |
+| `richText.ts` | Formatted text from Tina: Markdown → tree, `isEmptyRich()`, `firstRich()` |
 | `services.ts` | `resolveService()`: works out what `/servicios/...` shows on desktop and on phones (selected option, list vs. detail view, not found) |
 | `email.ts` | Sends the contact form through EmailJS; picks the template with or without copy to the sender |
 | `useFitScreen.ts` | Pages that fit on one screen get exactly the visible height and no scrolling at all (fixes Chrome on Android drawing under the navigation bar). Sets `--app-height` and the `html.fits-screen` class. |

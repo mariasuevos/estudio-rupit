@@ -17,6 +17,7 @@ import {
   ServicesDocument,
   SettingsDocument,
 } from "../tina/__generated__/types";
+import type { RichTextValue } from "./lib/richText";
 import siteData from "../content/site.json";
 import homeData from "../content/home.json";
 import aboutData from "../content/sobre-rupit.json";
@@ -44,11 +45,12 @@ const withBase = <T,>(data: T): T => {
 export const asset = (path: string) => import.meta.env.BASE_URL + path.replace(/^\//, "");
 
 export type NavItem = { label: string; href: string };
-export type Photo = { image: string; alt?: string };
+/** focus: the point of the photo that always stays visible where it is cropped (CSS object-position, "x% y%") */
+export type Photo = { image: string; alt?: string; focus?: string };
 export type PhotoItem = Partial<Photo> & { caption?: string };
 /** A video (.mp4) or a photo. */
 export type MediaItem = { file?: string; alt?: string };
-export type ServiceOption = { title: string; description?: string; items?: PhotoItem[] };
+export type ServiceOption = { title: string; description?: RichTextValue; items?: PhotoItem[] };
 
 export type SiteSettings = {
   title: string;
@@ -56,26 +58,33 @@ export type SiteSettings = {
   nav?: NavItem[];
   footer?: { instagram?: string; email?: string; tagline?: string; legalLinks?: NavItem[] };
 };
-export type Page = { title: string; subtitle?: string; body?: string; image?: string; imageAlt?: string };
+export type Page = { title: string; subtitle?: string; body?: RichTextValue; image?: string; imageAlt?: string };
 
-export type Home = { heroImage?: string; heroAlt?: string; heroHoverImage?: string; heroHoverAlt?: string };
+export type Home = {
+  heroImage?: string;
+  heroAlt?: string;
+  heroFocus?: string;
+  heroHoverImage?: string;
+  heroHoverAlt?: string;
+  heroHoverFocus?: string;
+};
 export type About = {
   heading?: string;
-  intro?: string;
-  closing?: string;
+  intro?: RichTextValue;
+  closing?: RichTextValue;
   nameLeft?: string;
   nameRight?: string;
   gallery?: Photo[];
 };
 export type Services = {
-  intro?: string;
+  intro?: RichTextValue;
   media?: MediaItem[]; // general page (/servicios, nothing selected): videos and photos, one under another
   /** optionsInfoOnly: its options are only a list of what it includes (no links, no pages of their own) */
   categories?: (ServiceOption & { subcategories?: ServiceOption[]; optionsInfoOnly?: boolean })[];
 };
-export type Projects = { intro?: string; projects?: { title?: string; photos?: Photo[] }[] };
+export type Projects = { intro?: RichTextValue; projects?: { title?: string; photos?: Photo[] }[] };
 export type Contact = {
-  text?: string;
+  text?: RichTextValue;
   submitLabel?: string;
   successMessage?: string;
   duplicateMessage?: string;

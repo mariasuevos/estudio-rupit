@@ -8,6 +8,3 @@ export function slugify(text: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
-
-/** Splits CMS text into paragraphs (separated by a blank line). */
-export const paragraphs = (text?: string) => (text ?? "").split(/\n\s*\n/).filter(Boolean);

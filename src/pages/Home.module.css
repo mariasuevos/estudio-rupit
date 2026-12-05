@@ -1,7 +1,7 @@
 /*
  * The photo always fills the screen exactly (no scroll).
- * It is anchored to the top, so any excess is cut from the bottom
- * (and equally from both sides on narrow/portrait screens).
+ * By default it is anchored to the top, so any excess is cut from the bottom (and equally from both sides on
+ * narrow/portrait screens); the "Encuadre" chosen in Tina overrides it (inline object-position).
  */
 .hero {
   position: fixed; /* the home page never scrolls */

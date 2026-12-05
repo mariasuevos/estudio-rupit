@@ -75,3 +75,22 @@
   line-height: 1.6;
   text-transform: uppercase;
 }
+
+/*
+ * Formatted text from TinaCMS (components/RichText.tsx): bold, italic, links and three paragraph sizes.
+ * In texts that are already italic, "italic" sets the words upright instead, so it still stands out.
+ */
+.rich strong { font-weight: var(--weight-semibold); }
+.rich em { font-style: var(--rich-em, italic); }
+.t-accent,
+.t-lead,
+.t-contact { --rich-em: normal; }
+.rich a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+.rich-lg { font-size: 1.35em; }
+.rich-md { font-size: 1.15em; }
+.rich-sm { font-size: 0.85em; }

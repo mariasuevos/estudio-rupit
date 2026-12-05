@@ -1,6 +1,6 @@
 import { useParams } from "react-router";
 import { usePage } from "../content";
-import { paragraphs } from "../lib/text";
+import RichText from "../components/RichText";
 import styles from "./ContentPage.module.css";
 
 /** Generic page for every file in content/pages (route = file name). */
@@ -24,9 +24,7 @@ export default function ContentPage() {
           {page.subtitle && <p className={`t-accent ${styles.subtitle}`}>{page.subtitle}</p>}
         </header>
         <div className={`t-body ${styles.body}`}>
-          {paragraphs(page.body).map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
+          <RichText value={page.body} />
         </div>
       </div>
 
