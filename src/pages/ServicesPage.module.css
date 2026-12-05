@@ -4,6 +4,12 @@
  */
 .page { padding-top: var(--page-top); }
 
+/* Computers: always at least one screen tall, so the footer only appears when scrolling
+   (and does not jump down when a category's options unfold) */
+@media (min-width: 48rem) {
+  .page { min-height: var(--app-height, 100svh); }
+}
+
 .grid {
   display: grid;
   grid-template-columns:
@@ -45,12 +51,8 @@
 .categories a[aria-current],
 .subLink[aria-current="page"] { font-weight: var(--weight-semibold); }
 
-/* General page: looping video, as wide as the photo column */
-.video {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+/* General page: looping videos and photos, as wide as the photo column */
+.video { display: block; }
 
 /* Phones only */
 .mobileList,
@@ -122,7 +124,7 @@
     font-size: var(--text-services-mobile-option);
     line-height: 1.15;
   }
-  .mobileSubs a { font-size: inherit; }
+  .mobileSubs :is(a, span) { font-size: inherit; }
   .mobileList a {
     color: var(--color-text);
     text-decoration: none;

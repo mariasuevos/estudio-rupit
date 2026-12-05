@@ -4,6 +4,9 @@ import { BrowserRouter } from "react-router";
 import "./styles/global.css";
 import App from "./App";
 import { SiteSettingsProvider } from "./content";
+import { loadAnalytics } from "./lib/analytics";
+
+loadAnalytics();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

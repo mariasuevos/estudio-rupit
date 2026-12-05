@@ -64,11 +64,14 @@
   --content-right: 4.2vw;                   /* right margin of photos, text and footer block */
 
   /* ---- Sobre rupit ---- */
-  --about-top: 13vw;                        /* page top → text and photo */
+  /* Text and photo as low as the design (13vw), but up as far as needed to clear the footer;
+     on short screens the square photo also shrinks (sobre rupit fits one screen with its footer) */
+  --about-bottom: calc(var(--fit-footer-clear) + 3vh);  /* names → footer: free space under the text and photo */
+  --about-photo-width: min(30.6vw, calc(var(--app-height, 100svh) - var(--page-top) - var(--about-bottom)));
+  --about-top: clamp(var(--page-top), calc(var(--app-height, 100svh) - var(--about-bottom) - var(--about-photo-width)), 13vw);
   --about-text-left: 20.6vw;                /* text column */
   --about-text-width: 31vw;
   --about-photo-left: 58.2vw;               /* square photo */
-  --about-photo-width: 30.6vw;
   --about-names-gap: clamp(1.25rem, 2.3vw, 2.5rem); /* MAR DE LUNA ↔ JIMENA SIERRA */
   --text-about: clamp(0.875rem, 0.3rem + 0.8vw, 1.1875rem); /* italic text */
   --text-about-name: clamp(1rem, 0.4rem + 0.95vw, 1.5rem);
@@ -80,7 +83,9 @@
   /* ---- Servicios ---- */
   --services-grid-top: clamp(2rem, 3.5vw, 4rem); /* intro/menu → columns */
   --services-sub-left: 28vw;                /* Papelería sub-options column */
-  --services-photos-left: 46.7vw;           /* photo list column (to the right edge) */
+  /* photo list column (to the right edge), the same on every services page: just right of the longest
+     options (Escenografía) plus a margin */
+  --services-photos-left: calc(var(--services-sub-left) + 17.5vw + clamp(1.75rem, 2.5vw, 3.5rem));
   --services-category-gap: clamp(0.75rem, 1.6vw, 1.75rem);
   --services-sub-gap: clamp(0.75rem, 1.3vw, 1.5rem);
   --photo-caption-gap: clamp(1rem, 1.9vw, 1.75rem);  /* photo → caption */
@@ -100,15 +105,15 @@
   --lightbox-button-bg-hover: color-mix(in srgb, var(--brand-plum) 50%, white);
 
   /* ---- Contacto ---- */
-  --contact-form-top: clamp(3rem, 12.5vw, 11rem);  /* page top → first field */
+  /* The form starts level with the menu and its spacing follows the screen height, so it fits one screen */
   --contact-form-left: 52.1vw;                     /* form occupies the right half */
-  --contact-field-gap: clamp(1.25rem, 2vw, 2rem);  /* line → next label */
-  --contact-label-gap: clamp(0.5rem, 1vw, 0.9rem); /* label → input → line */
+  --contact-field-gap: clamp(0.75rem, 1.8svh, 2rem);    /* line → next label */
+  --contact-label-gap: clamp(0.3rem, 0.85svh, 0.9rem);  /* label → input → line */
   --contact-input-indent: clamp(0.5rem, 1.1vw, 1rem);
   --contact-line: color-mix(in srgb, var(--brand-plum) 14%, var(--brand-beige));
-  --contact-submit-top: clamp(1.5rem, 3vw, 3rem);
-  --contact-submit-height: clamp(2.75rem, 4.7vw, 4.25rem);
-  --contact-text-top: clamp(2rem, 3vw, 3rem);      /* form → text on the left */
+  --contact-submit-top: clamp(0.75rem, 2.2svh, 3rem);
+  --contact-submit-height: clamp(2.5rem, 5.2svh, 4.25rem);
+  --contact-text-top: var(--space-7);              /* menu → text on the left */
   --contact-text-width: 40vw;
   --text-form: clamp(0.875rem, 0.4rem + 0.6vw, 1.125rem);
 
@@ -119,8 +124,12 @@
   --footer-gap-wordmark: var(--space-5); /* wordmark → contact */
   --footer-gap-legal: var(--space-6);    /* contact → legal links */
   --footer-bottom: 7.2svh;         /* space under the legal links */
+  /* Pages that fit one screen (Layout .fit): the footer lies over their bottom-left corner.
+     Space their content leaves free at the bottom: above the contact block / above the legal links */
+  --fit-footer-clear: calc(var(--footer-bottom) + 8.5rem + var(--space-5));
+  --fit-legal-clear: calc(var(--footer-bottom) + 1.75rem + var(--space-3));
   --text-contact: clamp(0.75rem, 0.55rem + 0.35vw, 0.875rem);
-  --text-footer-legal: clamp(0.625rem, 0.5rem + 0.4vw, 0.9375rem);
+  --text-footer-legal: clamp(0.5625rem, 0.45rem + 0.3vw, 0.75rem);
   --text-legal: clamp(0.625rem, 0.55rem + 0.2vw, 0.8125rem);
 
   /* ---- Logo menu ---- */
@@ -130,7 +139,6 @@
   --hero-wordmark-width: max(8.5rem, 20vw); /* "estudio rupit" */
   --hero-symbol-width: max(11rem, 25.6vw);  /* moon + 3 dots */
   --hero-logo-gap: 6.7vw;                     /* space between them */
-  --hero-logo-left: 12.8vw;
   --hero-logo-top: 53%;                     /* vertical position: 50% = centred, higher % = lower */
   --hero-label-size: clamp(0.8125rem, 0.6rem + 0.45vw, 1rem); /* section name under a mark */
   --nav-fade-opacity: 0.5;      /* other marks, inner pages */
@@ -140,6 +148,8 @@
   --duration-fast: 120ms;
   --duration-base: 220ms;
   --duration-gallery: 1000ms; /* cross-fade between slideshow photos */
+  --duration-hero-fade: 600ms; /* home: other marks + wordmark fading out on hover */
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -148,6 +158,7 @@
     --duration-fast: 0ms;
     --duration-base: 0ms;
     --duration-gallery: 0ms;
+    --duration-hero-fade: 0ms;
   }
 }
 

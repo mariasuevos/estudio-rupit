@@ -20,7 +20,8 @@
 
 .logo {
   position: absolute;
-  left: var(--hero-logo-left);
+  /* The symbol (moon + dots = the menu) is centred on screen; the wordmark sits to its left */
+  left: calc(50% - var(--hero-symbol-width) / 2 - var(--hero-logo-gap) - var(--hero-wordmark-width));
   top: var(--hero-logo-top);
   translate: 0 -50%;
 }

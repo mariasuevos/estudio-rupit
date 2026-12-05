@@ -23,7 +23,7 @@ export default function ContentPage() {
           <h1 className="t-name">{page.title}</h1>
           {page.subtitle && <p className={`t-accent ${styles.subtitle}`}>{page.subtitle}</p>}
         </header>
-        <div className="t-body">
+        <div className={`t-body ${styles.body}`}>
           {paragraphs(page.body).map((p, i) => (
             <p key={i}>{p}</p>
           ))}

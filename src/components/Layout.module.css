@@ -19,6 +19,24 @@
   min-height: calc(var(--page-top) + var(--nav-vertical-width) * 13.43 + var(--space-8));
 }
 
+/*
+ * Pages that fit one screen with their footer (sobre rupit, contacto), on computers:
+ * the page is exactly one screen tall and the footer sits over its empty bottom-left corner,
+ * under the menu, instead of below the content. The pages keep their content clear of it
+ * (--fit-footer-clear). Very short windows keep the normal layout and scroll.
+ */
+@media (min-width: 48rem) and (min-height: 34rem) {
+  .fit { height: var(--app-height, 100svh); min-height: 0; }
+  .fit > .main { min-height: 0; }
+  .fit > footer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    pointer-events: none; /* its empty box must not block the form next to it */
+  }
+  .fit > footer > * { pointer-events: auto; }
+}
+
 /* Beige page (contacto): beige background everywhere; the plum menu marks stay as they are */
 .beige {
   --color-bg: var(--color-accent);
@@ -52,6 +70,14 @@
     font-size: var(--text-mobile-home);
     color: var(--color-accent);
   }
+  /* contacto: the details take their own strip at the top, so the form can start right below them */
+  .beige .mobileInfo {
+    position: static;
+    padding: var(--page-top) var(--content-right) 0 0;
+  }
+  .beige > footer { padding-top: var(--mobile-gap-m); }
+  /* On beige, the beige "INICIO" would disappear: plum instead */
+  .beige .mobileInfo .home { color: var(--color-text); }
   .tagline {
     margin-top: var(--space-3);
     white-space: pre-line;

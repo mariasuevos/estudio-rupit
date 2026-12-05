@@ -46,6 +46,8 @@ export const asset = (path: string) => import.meta.env.BASE_URL + path.replace(/
 export type NavItem = { label: string; href: string };
 export type Photo = { image: string; alt?: string };
 export type PhotoItem = Partial<Photo> & { caption?: string };
+/** A video (.mp4) or a photo. */
+export type MediaItem = { file?: string; alt?: string };
 export type ServiceOption = { title: string; description?: string; items?: PhotoItem[] };
 
 export type SiteSettings = {
@@ -67,8 +69,9 @@ export type About = {
 };
 export type Services = {
   intro?: string;
-  video?: string; // general page (/servicios, nothing selected)
-  categories?: (ServiceOption & { subcategories?: ServiceOption[] })[];
+  media?: MediaItem[]; // general page (/servicios, nothing selected): videos and photos, one under another
+  /** optionsInfoOnly: its options are only a list of what it includes (no links, no pages of their own) */
+  categories?: (ServiceOption & { subcategories?: ServiceOption[]; optionsInfoOnly?: boolean })[];
 };
 export type Projects = { intro?: string; projects?: { title?: string; photos?: Photo[] }[] };
 export type Contact = {

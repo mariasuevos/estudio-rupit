@@ -1,5 +1,12 @@
 {
-  "video": "/uploads/servicios/default-view.mp4",
+  "media": [
+    {
+      "file": "/uploads/servicios/servicios-1.png"
+    },
+    {
+      "file": "/uploads/servicios/servicios-2.png"
+    }
+  ],
   "categories": [
     {
       "title": "Papelería",
@@ -99,6 +106,7 @@
     },
     {
       "title": "Escenografía",
+      "optionsInfoOnly": true,
       "items": [
         {
           "image": "/uploads/servicios/mar-de-luna-3-18.jpg",

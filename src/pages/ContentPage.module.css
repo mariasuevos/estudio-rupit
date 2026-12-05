@@ -27,3 +27,6 @@
 @media (max-width: 47.99rem) {
   .page { padding-top: var(--mobile-content-top); }
 }
+
+/* Line breaks typed in the CMS are kept (e.g. the owner details in the legal pages) */
+.body p { white-space: pre-line; }

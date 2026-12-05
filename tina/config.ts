@@ -183,23 +183,37 @@ export default defineConfig({
             ui: { component: "textarea" },
           },
           {
-            type: "image",
-            name: "video",
-            label: "Vídeo de la página general",
-            description: "Se ve al entrar en servicios, antes de elegir ninguna categoría (archivo .mp4).",
+            type: "object",
+            name: "media",
+            label: "Vídeos y fotos de la página general",
+            description:
+              "Se ven al entrar en servicios, antes de elegir ninguna categoría, uno debajo de otro a la derecha del menú. Si no llegan al final de la pantalla, se repiten.",
+            list: true,
+            ui: { itemProps: (item) => ({ label: item?.file?.split("/").pop() || "Vídeo o foto" }) },
+            fields: [
+              { type: "image", name: "file", label: "Vídeo (.mp4) o foto", required: true },
+              { type: "string", name: "alt", label: "Descripción de la foto (accesibilidad)" },
+            ],
           },
           {
             type: "object",
             name: "categories",
             label: "Categorías (menú de la izquierda)",
             description:
-              "Cada categoría tiene su propia lista de fotos. Si tiene opciones desplegables, al pulsarla se despliegan a su derecha y se sigue viendo el vídeo de la página general hasta elegir una opción.",
+              "Cada categoría tiene su propia lista de fotos. Si tiene opciones desplegables, al pulsarla se despliegan a su derecha y se siguen viendo los vídeos y fotos de la página general hasta elegir una opción.",
             list: true,
             ui: { itemProps: (item) => ({ label: item?.title }) },
             fields: [
               { type: "string", name: "title", label: "Nombre", required: true },
               serviceDescriptionField,
               photoListField,
+              {
+                type: "boolean",
+                name: "optionsInfoOnly",
+                label: "Opciones solo informativas",
+                description:
+                  "Activado: las opciones se ven en el lateral como lista, pero no se pueden pulsar. La categoría es una sola página con sus propias fotos (las de las opciones no se usan).",
+              },
               {
                 type: "object",
                 name: "subcategories",

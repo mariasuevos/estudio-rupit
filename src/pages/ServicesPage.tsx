@@ -3,15 +3,20 @@ import { useServices } from "../content";
 import { slugify, paragraphs } from "../lib/text";
 import { resolveService } from "../lib/services";
 import PhotoList from "../components/PhotoList";
+import MediaLoop from "../components/MediaLoop";
 import styles from "./ServicesPage.module.css";
 
 /*
- * /servicios                         → general page: nothing selected, the general video
+ * /servicios                         → general page: nothing selected, the general videos/photos
  * /servicios/:category               → that category's photos; if it has sub-options (Papelería, Escenografía),
- *                                      they unfold but none is selected and the general video stays
+ *                                      they unfold but none is selected and the general videos/photos stay
  * /servicios/:category/:sub          → a sub-option
  * Every category and sub-option has its own independent photo list (edited in TinaCMS → Servicios).
- * The general video starts at the very top of the page; categories and photo lists start below the menu.
+ * A category whose options are only informative (Escenografía, "Opciones solo informativas" in Tina) is a single
+ * page with its own photos; its options are listed beside it as plain text, not links.
+ * The general videos/photos start at the very top of the page (repeated until they reach the bottom of the
+ * screen); categories and photo lists start below the menu. Computers: the page is always at least one
+ * screen tall, so the footer is only seen after scrolling (and does not jump when a category unfolds).
  *
  * Phones: /servicios shows every category with all its options (beige page, see Layout); a category
  * with options is only a heading there (its options are the links);
@@ -28,9 +33,9 @@ export default function ServicesPage() {
   );
 
   const catPath = (title: string) => `/servicios/${slugify(title)}`;
-  // A sub-option's photos, or the category's (if it has no sub-options); with nothing selected, the general video
+  // A sub-option's photos, or the category's (if it has no sub-options); with nothing selected, the general videos/photos
   const items = notFound ? [] : (selected?.items ?? []);
-  const video = !notFound && !selected ? services.video : undefined;
+  const media = !notFound && !selected ? (services.media ?? []) : [];
 
   return (
     <article className={`${styles.page} ${view === "list" ? styles.listView : styles.detailView}`}>
@@ -41,7 +46,7 @@ export default function ServicesPage() {
         <ul role="list">
           {categories.map((c) => (
             <li key={c.title} className={styles.mobileCategory}>
-              {(c.subcategories?.length ?? 0) > 0 ? (
+              {(c.subcategories?.length ?? 0) > 0 && !c.optionsInfoOnly ? (
                 // With options: just a heading; its options are the links
                 <h2 className={`t-name ${styles.mobileTitle}`}>{c.title}</h2>
               ) : (
@@ -53,9 +58,13 @@ export default function ServicesPage() {
                 <ul role="list" className={styles.mobileSubs}>
                   {c.subcategories!.map((s) => (
                     <li key={s.title}>
-                      <Link to={`${catPath(c.title)}/${slugify(s.title)}`} className="t-lead">
-                        {s.title}
-                      </Link>
+                      {c.optionsInfoOnly ? (
+                        <span className="t-lead">{s.title}</span>
+                      ) : (
+                        <Link to={`${catPath(c.title)}/${slugify(s.title)}`} className="t-lead">
+                          {s.title}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -87,20 +96,25 @@ export default function ServicesPage() {
             <ul role="list">
               {subs.map((s) => (
                 <li key={s.title}>
-                  <Link
-                    to={`${catPath(category.title)}/${slugify(s.title)}`}
-                    className={`t-lead ${styles.subLink}`}
-                    aria-current={s === sub ? "page" : undefined}
-                  >
-                    {s.title}
-                  </Link>
+                  {category.optionsInfoOnly ? (
+                    // Only informative: what the category includes, not a link
+                    <span className={`t-lead ${styles.subLink}`}>{s.title}</span>
+                  ) : (
+                    <Link
+                      to={`${catPath(category.title)}/${slugify(s.title)}`}
+                      className={`t-lead ${styles.subLink}`}
+                      aria-current={s === sub ? "page" : undefined}
+                    >
+                      {s.title}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
           )}
         </nav>
 
-        {/* Phones: a category with sub-options shows its own text and photos (desktop: the general video) */}
+        {/* Phones: a category with sub-options shows its own text and photos (desktop: the general videos/photos) */}
         {!notFound && !selected && mobileSource && (
           <div className={`${styles.photos} ${styles.mobileOnly}`}>
             <Description text={mobileSource.description} />
@@ -108,12 +122,14 @@ export default function ServicesPage() {
           </div>
         )}
 
-        <div className={`${styles.photos} ${video ? styles.hasVideo : ""} ${mobileSource && !selected ? styles.desktopOnly : ""}`}>
+        <div className={`${styles.photos} ${media.length ? styles.hasVideo : ""} ${mobileSource && !selected ? styles.desktopOnly : ""}`}>
           <Description text={selected?.description} />
           {notFound ? (
             <p className="t-lead">No encontrado.</p>
-          ) : video ? (
-            <video className={styles.video} src={video} autoPlay muted loop playsInline aria-hidden="true" />
+          ) : media.length ? (
+            <div className={styles.video}>
+              <MediaLoop items={media} />
+            </div>
           ) : (
             <PhotoList key={params.category + "/" + params.sub} items={items} />
           )}

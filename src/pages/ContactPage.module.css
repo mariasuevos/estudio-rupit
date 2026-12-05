@@ -1,8 +1,19 @@
-/* Figma "contacto": form in the right half, uppercase italic text below on the left. Beige page (see Layout). */
-.page { padding-top: var(--page-top); }
+/*
+ * Figma "contacto": form in the right half, from the top of the page down to just above the footer's
+ * legal links; uppercase italic text on the left, under the menu (the footer sits below it, see Layout .fit).
+ * Beige page (see Layout).
+ */
+.page {
+  display: grid;
+  grid-template-columns: var(--contact-form-left) 1fr;
+  align-items: start;
+  padding: var(--page-top) 0 var(--fit-legal-clear);
+}
 
 .form {
-  margin: var(--contact-form-top) var(--content-right) 0 var(--contact-form-left);
+  grid-column: 2;
+  grid-row: 1;
+  margin-right: var(--content-right);
   display: flex;
   flex-direction: column;
 }
@@ -71,8 +82,15 @@
  * - grayscale: the blue/grey Google logo becomes neutral
  * - the 1px grey frame is clipped off (the widget is 304 × 78; we show 296 × 72 of it)
  */
-.captcha {
+.verify {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-5);
   margin-top: var(--contact-submit-top);
+}
+.captcha {
+  flex: none;
   width: 296px;
   height: 72px;
   overflow: hidden;
@@ -83,7 +101,6 @@
   margin: -3px 0 0 -3px;
   filter: grayscale(1) brightness(1.03); /* its #f9f9f9 box → white → page colour */
 }
-.captcha + .submit { margin-top: var(--space-5); }
 
 .submit {
   margin-top: var(--contact-submit-top);
@@ -97,24 +114,46 @@
 .submit:disabled { opacity: 0.6; cursor: progress; }
 
 .status {
-  min-height: 1.5em;
-  margin-top: var(--space-4);
+  flex: 1 1 12rem;
+  font-size: var(--text-form);
 }
+.status:empty { display: none; }
 
 .text {
-  margin: var(--contact-text-top) 0 0 var(--page-left);
+  grid-column: 1;
+  grid-row: 1;
+  /* just under the menu (menu height = dot size × 3518/262) */
+  margin: calc(var(--nav-vertical-width) * 13.43 + var(--contact-text-top)) 0 0 var(--page-left);
   width: var(--contact-text-width);
 }
 .text p + p { margin-top: 1.05em; }
 
 /* ---- Phones: the form centred and large, the text below on the left ---- */
+/*
+ * Phones: compact, so the whole page fits one screen. The contact details at the top-right take their
+ * own strip (see Layout) and the form starts just below them, to the right of the vertical menu.
+ */
 @media (max-width: 47.99rem) {
-  .form { margin: var(--mobile-content-top) var(--contact-form-side-mobile) 0; }
-  .input { font-size: 1rem; } /* 16px or more: iPhone does not zoom in when typing */
-  .label { font-size: var(--text-mobile-home); }
-  .captcha { align-self: center; }
+  .page { display: block; padding: 0; }
+  .form { margin: var(--mobile-gap-m) var(--content-right) 0 var(--content-left); }
+  .field { padding-top: var(--mobile-gap-s); gap: 0.125rem; }
+  .field:first-child { padding-top: 0; }
+  .input {
+    font-size: 1rem; /* 16px or more: iPhone does not zoom in when typing */
+    line-height: 1.2;
+    padding-bottom: 0.125rem;
+  }
+  textarea.input { height: calc(2lh + 0.125rem); } /* 2 lines (it can still be stretched) */
+  .label { font-size: var(--text-mobile-small); line-height: 1.2; }
+  .counter { top: calc(100% + 0.2em); font-size: 0.5625rem; }
+  .verify { margin-top: var(--mobile-gap-m); row-gap: var(--space-2); }
+  /* reCAPTCHA a little smaller (296 × 72 → 252 × 61) */
+  .captcha { width: 252px; height: 61px; }
+  .captcha :global(iframe) { transform: scale(0.85); transform-origin: 0 0; }
+  .status { font-size: var(--text-mobile-body); }
+  .submit { margin-top: var(--mobile-gap-s); height: 2.5rem; }
   .text {
-    margin: var(--space-9) var(--content-right) 0 var(--page-left);
+    margin: var(--mobile-gap-s) var(--content-right) 0 var(--page-left);
     width: auto;
     font-size: var(--text-mobile-body);
   }

@@ -12,6 +12,10 @@
   gap: var(--hero-logo-gap);
 }
 .hero .symbol { width: var(--hero-symbol-width); flex: none; }
+/* Softer, slower fade than the inner pages */
+.hero :is(.moon, .dot, .label, .wordmark) {
+  transition: opacity var(--duration-hero-fade) var(--ease-in-out);
+}
 .hero .label {
   top: calc(100% + 0.5em);
   left: 50%;

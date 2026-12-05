@@ -20,8 +20,8 @@ const FIELDS: Field[] = [
   { name: "email", type: "email", autoComplete: "email", required: true, maxLength: 120 },
   { name: "fecha", maxLength: 80 },
   { name: "lugar", maxLength: 150 },
-  { name: "necesidad", rows: 4, maxLength: 3000 },
-  { name: "dudas", rows: 3, maxLength: 3000 },
+  { name: "necesidad", rows: 3, maxLength: 3000 },
+  { name: "dudas", rows: 2, maxLength: 3000 },
 ];
 
 type Status = "idle" | "sending" | "sent" | "duplicate" | "captcha" | "error";
@@ -61,7 +61,7 @@ const messages = (contact: Contact): Partial<Record<Status, string>> => ({
   error: contact.errorMessage || "No se ha podido enviar. Inténtalo de nuevo o escríbenos directamente por e-mail.",
 });
 
-/** "contacto": form on the right (sent by e-mail via EmailJS), text below on the left. */
+/** "contacto": form on the right (sent by e-mail via EmailJS), text on the left under the menu. */
 export default function ContactPage() {
   const contact = useContact();
   const [status, setStatus] = useState<Status>("idle");
@@ -158,22 +158,24 @@ export default function ContactPage() {
         {/* Honeypot: hidden from people, bots fill it in */}
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className={styles.honeypot} />
 
-        <Recaptcha
-          className={styles.captcha}
-          resetKey={captchaReset}
-          onChange={(token) => {
-            setCaptchaToken(token);
-            if (token) setStatus((s) => (s === "captcha" ? "idle" : s));
-          }}
-        />
+        {/* The result message goes next to the "No soy un robot" box, so it needs no extra height */}
+        <div className={styles.verify}>
+          <Recaptcha
+            className={styles.captcha}
+            resetKey={captchaReset}
+            onChange={(token) => {
+              setCaptchaToken(token);
+              if (token) setStatus((s) => (s === "captcha" ? "idle" : s));
+            }}
+          />
+          <p className={`t-lead ${styles.status}`} role="status" aria-live="polite">
+            {messages(contact)[status]}
+          </p>
+        </div>
 
         <button type="submit" className={`t-nav ${styles.submit}`} disabled={status === "sending"}>
           {status === "sending" ? "Enviando…" : contact.submitLabel || "Enviar"}
         </button>
-
-        <p className={`t-lead ${styles.status}`} role="status" aria-live="polite">
-          {messages(contact)[status]}
-        </p>
       </form>
 
       {text.length > 0 && (
