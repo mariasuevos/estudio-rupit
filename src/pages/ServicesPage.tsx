@@ -122,12 +122,12 @@ export default function ServicesPage() {
           </div>
         )}
 
-        <div className={`${styles.photos} ${media.length ? styles.hasVideo : ""} ${mobileSource && !selected ? styles.desktopOnly : ""}`}>
+        <div className={`${styles.photos} ${media.length ? styles.hasMedia : ""} ${mobileSource && !selected ? styles.desktopOnly : ""}`}>
           <Description text={selected?.description} />
           {notFound ? (
             <p className="t-lead">No encontrado.</p>
           ) : media.length ? (
-            <div className={styles.video}>
+            <div className={styles.media}>
               <MediaLoop items={media} />
             </div>
           ) : (

@@ -65,7 +65,8 @@ BASE_PATH=/estudio-rupit/ npm run build:site && npm run preview
 content/                       Editable content (JSON), managed by TinaCMS
 public/
   brand/                       Web-sized logos used by the site
-  uploads/                     Images and video managed by TinaCMS (the media library)
+  uploads/                     Photos and videos managed by TinaCMS (the media library), one folder per page:
+                               inicio/, sobre-rupit/, servicios/, proyectos/proyecto-N/ (N = order on the page)
   admin/                       Generated Tina admin (git-ignored, do not edit)
 src/
   main.tsx                     Entry point: mounts <App /> inside the router
@@ -108,7 +109,7 @@ Menu and footer texts for every page come from `content/site.json`.
 | `site.json` | Site title and description, the 4 menu links (moon, dot, dot, dot), footer (Instagram, e-mail, tagline, legal links) |
 | `home.json` | Home hero photo and the photo shown while hovering the menu |
 | `sobre-rupit.json` | Heading, intro text, closing line, the two names, the slideshow photos |
-| `servicios.json` | Intro text, general video, categories → optional sub-options → photo lists |
+| `servicios.json` | Intro text, general videos/photos, categories → optional sub-options → photo lists (or, with "Opciones solo informativas", options that are just text) |
 | `proyectos.json` | Intro text and one carousel per project (title, photos) |
 | `contacto.json` | Page text, button text, form messages, and each form field's label / hint / placeholder |
 | `pages/*.json` | Generic pages (legal texts). **The file name is the URL**: `pages/aviso-legal.json` → `/aviso-legal` |
@@ -128,11 +129,12 @@ splits them.
 | Component | Purpose |
 |---|---|
 | `LogoNav` | **The logo is the menu.** Each mark (moon + 3 dots) is a link. `variant="hero"`: horizontal, white, with wordmark (home). `variant="vertical"`: symbol rotated, plum, current section solid and the rest faded (inner pages). Mark positions are measured in pixels of the original logo file. |
-| `Layout` | Shell of the inner pages: vertical menu + page + footer. On phones it moves the contact details to the top-right. Pages listed in `BEIGE_PAGES` get a beige background. |
-| `Footer` | Full-screen footer with vertical wordmark, contact and legal links (not on the home page). |
+| `Layout` | Shell of the inner pages: vertical menu + page + footer. On phones it moves the contact details to the top-right and the footer keeps only the legal links. Pages listed in `BEIGE_PAGES` get a beige background; pages in `FIT_PAGES` (sobre rupit, contacto) fit one screen with their footer: on computers the footer is laid over the empty bottom-left corner, and the page keeps clear of it with `--fit-footer-clear` / `--fit-legal-clear`. |
+| `Footer` | Vertical wordmark, contact and legal links (not on the home page). |
 | `PageIntro` | Italic intro text at the top-right (servicios, proyectos). |
 | `Slideshow` | Photos that cross-fade one after another (sobre rupit). |
 | `PhotoList` | Vertical list of photos with captions (servicios). |
+| `MediaLoop` | Vertical list of looping videos and photos (servicios, general page), repeated until it reaches the bottom of the screen. |
 | `Carousel` | Endless row of photos drifting left (proyectos). |
 | `Lightbox` | Full-screen photo viewer with previous/next, Esc and arrow keys. |
 | `Recaptcha` | Google reCAPTCHA v2 checkbox. Renders nothing if no site key is set. |
@@ -150,8 +152,10 @@ splits them.
 
 Each page has a `.tsx` file and a `.module.css` file next to it. Some notes:
 
-- **ServicesPage**: on desktop, categories with sub-options unfold them and keep showing the general video until
-  one is picked. On phones `/servicios` is a beige list of every category and option, and each other URL shows only
+- **ServicesPage**: on desktop the page is at least one screen tall, so the footer only appears when scrolling.
+  Categories with sub-options unfold them and keep showing the general videos/photos until one is picked; a
+  category marked "Opciones solo informativas" (Escenografía) is a single page with its own photos, and its options
+  are listed as plain text. On phones `/servicios` is a beige list of every category and option, and each other URL shows only
   that option's text and photos. The comment at the top of the file describes every case.
 - **ProjectsPage / `projectLayouts/`**: there are two phone layouts being compared (`option1`, `option2`). The first
   is the default; `/proyectos?opcion=2` shows the other, and a button switches between them. To keep only one,

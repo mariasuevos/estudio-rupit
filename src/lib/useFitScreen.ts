@@ -6,7 +6,7 @@ import { useLayoutEffect } from "react";
  * - --app-height: the height actually visible (window.innerHeight). CSS units like 100svh are not exact
  *   on some phones (e.g. Pixel with Chrome draws under the navigation bar), so the page is sized with this.
  * - html.fits-screen: added while the page's content fits in that height; it locks scrolling (global.css).
- *   Pages that don't fit (proyectos, contacto, very small phones) scroll normally.
+ *   Pages that don't fit (proyectos, servicios on computers, contacto on small phones) scroll normally.
  *
  * Re-checked when the page changes (`key`), the window resizes (rotation, browser bars) or content changes size.
  */

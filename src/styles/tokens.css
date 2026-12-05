@@ -180,8 +180,7 @@
     --text-about-name-mobile: 1.375rem;      /* MAR DE LUNA / JIMENA SIERRA */
     /* Photo takes what the text leaves free (~32rem), so the page fits one screen; never wider than 5:3 */
     --about-photo-height-mobile: clamp(8rem, calc(100svh - 32rem), 60vw);
-    --services-mobile-pivot: 52%;
-    --contact-form-side-mobile: 8vw;         /* contacto: space at each side of the form */            /* vertical line the categories zigzag around */
+    --services-mobile-pivot: 52%;            /* vertical line the categories zigzag around */
     --text-services-mobile-title: 0.8125rem;
     --text-services-mobile-option: 0.8125rem;
     --page-left: 1.5rem;

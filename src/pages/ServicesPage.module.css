@@ -1,6 +1,6 @@
 /*
  * Three columns: categories | sub-options (Papelería, Escenografía) | photo list flush with the right edge.
- * Categories, sub-options and photos start below the vertical menu; the general video starts at the top.
+ * Categories, sub-options and photos start below the vertical menu; the general videos/photos start at the top.
  */
 .page { padding-top: var(--page-top); }
 
@@ -26,7 +26,7 @@
 .photos {
   margin-top: calc(var(--nav-vertical-width) * 13.43 + var(--services-grid-top));
 }
-.photos.hasVideo { margin-top: 0; }
+.photos.hasMedia { margin-top: 0; }
 
 .categories ul,
 .subcategories ul {
@@ -52,7 +52,7 @@
 .subLink[aria-current="page"] { font-weight: var(--weight-semibold); }
 
 /* General page: looping videos and photos, as wide as the photo column */
-.video { display: block; }
+.media { display: block; }
 
 /* Phones only */
 .mobileList,
@@ -77,7 +77,7 @@
   .photos { margin-top: 0; }
   .mobileOnly { display: block; }
   .desktopOnly,
-  .video { display: none; }
+  .media { display: none; }
   /* Captions under the edge-to-edge photos, aligned with the text above */
   .photos :global(figcaption) { padding: 0 var(--content-right) 0 var(--page-left); }
   .description {

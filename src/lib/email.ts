@@ -15,7 +15,7 @@ const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
  *   false          → VITE_EMAILJS_TEMPLATE_ID_NO_COPY  (only you: 1 e-mail, handy for testing)
  * Both templates keep reCAPTCHA, so neither can be abused to e-mail arbitrary addresses.
  */
-export const sendCopy = (import.meta.env.VITE_EMAILJS_SEND_COPY ?? "true").trim().toLowerCase() !== "false";
+const sendCopy = (import.meta.env.VITE_EMAILJS_SEND_COPY ?? "true").trim().toLowerCase() !== "false";
 const TEMPLATE_WITH_COPY = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const TEMPLATE_NO_COPY = import.meta.env.VITE_EMAILJS_TEMPLATE_ID_NO_COPY;
 const TEMPLATE_ID = sendCopy ? TEMPLATE_WITH_COPY : TEMPLATE_NO_COPY;
@@ -24,7 +24,7 @@ if (!sendCopy && !TEMPLATE_NO_COPY) {
   console.warn("VITE_EMAILJS_SEND_COPY=false pero falta VITE_EMAILJS_TEMPLATE_ID_NO_COPY: el formulario no enviará.");
 }
 
-export const emailConfigured = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY);
+const emailConfigured = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY);
 
 /** Variables available in the EmailJS template: {{nombres}}, {{email}}, {{fecha}}, {{lugar}}, {{necesidad}}, {{dudas}} */
 export type ContactMessage = {

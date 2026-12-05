@@ -5,7 +5,7 @@ import { slugify } from "./text";
  * What /servicios[/:category[/:sub]] shows.
  *   selected     → desktop: the option whose photos are shown (a sub-option, a category without any, or a
  *                  category whose options are only informative: Escenografía);
- *                  undefined = the general video/photos (also while a category's sub-options are unfolded).
+ *                  undefined = the general videos/photos (also while a category's sub-options are unfolded).
  *   mobileSource → phones: the category or sub-option whose text and photos are shown.
  *   view         → phones: "list" (/servicios: beige page listing every category and option) or "detail".
  */
