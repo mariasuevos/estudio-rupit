@@ -73,8 +73,25 @@
   color: var(--color-text);
   text-decoration: none;
 }
+/*
+ * Hover: bold. Each link already reserves the width of its bold version (hidden ::before with the same text),
+ * so the columns don't shift when the weight changes
+ */
+.categories a,
+.subcategories a {
+  display: inline-flex;
+  flex-direction: column;
+}
+.categories a::before,
+.subcategories a::before {
+  content: attr(data-label);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: var(--weight-semibold);
+}
 .categories a:hover,
-.subcategories a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.subcategories a:hover { font-weight: var(--weight-semibold); }
 
 /*
  * The selected category and sub-option are underlined with a thin line that sticks out a little on both sides of
@@ -94,8 +111,7 @@
   top: calc(100% + var(--services-selected-line-gap));
   border-top: 1px solid currentColor;
 }
-.categories a[aria-current]:hover,
-.subLink[aria-current="page"]:hover { text-decoration: none; }
+
 
 /* General page: looping videos and photos, as wide as the photo column */
 .media { display: block; }

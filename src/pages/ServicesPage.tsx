@@ -100,6 +100,7 @@ export default function ServicesPage() {
                 <Link
                   to={catPath(c.title)}
                   className="t-name"
+                  data-label={c.title}
                   aria-current={c === category ? "true" : undefined}
                 >
                   {c.title}
@@ -121,6 +122,7 @@ export default function ServicesPage() {
                     <Link
                       to={`${catPath(category.title)}/${slugify(s.title)}`}
                       className={`t-lead ${styles.subLink}`}
+                      data-label={s.title}
                       aria-current={s === sub ? "page" : undefined}
                     >
                       {s.title}
