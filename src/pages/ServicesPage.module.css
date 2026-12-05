@@ -79,8 +79,9 @@
  */
 .categories a,
 .subcategories a {
-  display: inline-flex;
+  display: flex; /* block-level: no extra line-box space, so the list keeps its spacing */
   flex-direction: column;
+  width: fit-content;
 }
 .categories a::before,
 .subcategories a::before {
