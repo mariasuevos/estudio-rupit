@@ -185,7 +185,8 @@
       "description": "Diversos diseños visuales\\\npara marcas, empresas y eventos\\\n\\[público y privado]\n",
       "items": [
         {
-          "image": "/uploads/servicios/diseño-menú.jpg"
+          "image": "/uploads/servicios/diseño-menú.jpg",
+          "caption": "diseño gráfico menú semanal"
         }
       ]
     }
