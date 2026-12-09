@@ -1,7 +1,9 @@
 {
+  "intro": "",
   "media": [
     {
-      "file": "/uploads/servicios/servicios-1.png"
+      "file": "/uploads/servicios/servicios-1.png",
+      "alt": ""
     },
     {
       "file": "/uploads/servicios/servicios-2.png"
@@ -14,6 +16,7 @@
       "subcategories": [
         {
           "title": "Save the Date",
+          "description": "",
           "items": [
             {
               "image": "/uploads/servicios/mar-de-luna-3-22.jpg",
@@ -27,6 +30,7 @@
         },
         {
           "title": "Invitaciones",
+          "description": "",
           "items": [
             {
               "image": "/uploads/servicios/mar-de-luna-3-18.jpg",
@@ -40,6 +44,7 @@
         },
         {
           "title": "Misales",
+          "description": "",
           "items": [
             {
               "image": "/uploads/servicios/mar-de-luna-1-23.jpg",
@@ -53,6 +58,7 @@
         },
         {
           "title": "Seating Plan",
+          "description": "",
           "items": [
             {
               "image": "/uploads/servicios/mar-de-luna-3-22.jpg",
@@ -66,6 +72,7 @@
         },
         {
           "title": "Meseros",
+          "description": "",
           "items": [
             {
               "image": "/uploads/servicios/mar-de-luna-3-18.jpg",
@@ -79,6 +86,7 @@
         },
         {
           "title": "Minutas",
+          "description": "",
           "items": [
             {
               "image": "/uploads/servicios/mar-de-luna-1-23.jpg",
@@ -92,6 +100,7 @@
         },
         {
           "title": "Marcasitios",
+          "description": "",
           "items": [
             {
               "image": "/uploads/servicios/mar-de-luna-3-22.jpg",
@@ -107,8 +116,7 @@
     },
     {
       "title": "Escenografía",
-      "description": "La escenografía o “set design” implica la creación de una atmósfera coherente y cuidada a través de la combinación de diversos elementos [mobiliario, iluminación, flores, textiles, etc.]",
-      "optionsInfoOnly": true,
+      "description": "La escenografía o “set design” implica la creación de una atmósfera coherente y cuidada a través de la combinación de diversos elementos \\[mobiliario, iluminación, flores, textiles, etc.]\n",
       "items": [
         {
           "image": "/uploads/servicios/mar-de-luna-3-18.jpg",
@@ -123,30 +131,37 @@
           "caption": "Escenografía"
         }
       ],
+      "optionsInfoOnly": true,
       "subcategories": [
         {
-          "title": "Diseño de mesas y banquete"
+          "title": "Diseño de mesas y banquete",
+          "description": ""
         },
         {
-          "title": "Escenografía de ceremonia"
+          "title": "Escenografía de ceremonia",
+          "description": ""
         },
         {
-          "title": "Photocalls y fondos"
+          "title": "Photocalls y fondos",
+          "description": ""
         },
         {
-          "title": "Seating plan"
+          "title": "Seating plan",
+          "description": ""
         },
         {
-          "title": "Diseño de entradas y espacios"
+          "title": "Diseño de entradas y espacios",
+          "description": ""
         },
         {
-          "title": "Draping y decoración textil"
+          "title": "Draping y decoración textil",
+          "description": ""
         }
       ]
     },
     {
       "title": "Dirección de arte",
-      "description": "La guía de todo proyecto creativo.\n\nLa dirección artística permite diseñar propuestas coherentes tanto narrativa como visualmente, donde todos los elementos están relacionados entre sí con el fin de compartir un mensaje o historia.",
+      "description": "La guía de todo proyecto creativo.\n\nLa dirección artística permite diseñar propuestas coherentes tanto narrativa como visualmente, donde todos los elementos están relacionados entre sí con el fin de compartir un mensaje o historia.\n",
       "items": [
         {
           "image": "/uploads/servicios/mar-de-luna-3-22.jpg",
@@ -164,7 +179,7 @@
     },
     {
       "title": "Diseño gráfico",
-      "description": "Diversos diseños visuales\\\npara marcas, empresas y eventos\\\n[público y privado]",
+      "description": "Diversos diseños visuales\\\npara marcas, empresas y eventos\\\n\\[público y privado]\n",
       "items": []
     }
   ]
