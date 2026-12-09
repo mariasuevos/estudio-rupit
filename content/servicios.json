@@ -183,7 +183,11 @@
     {
       "title": "Diseño gráfico",
       "description": "Diversos diseños visuales\\\npara marcas, empresas y eventos\\\n\\[público y privado]\n",
-      "items": []
+      "items": [
+        {
+          "image": "/uploads/servicios/diseño-menú.jpg"
+        }
+      ]
     }
   ]
 }
