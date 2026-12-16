@@ -93,19 +93,18 @@
       "title": "J&S [abril 2026 - Menorca] · RURAL · RÚSTICO · TRADICIONAL  dirección de arte · diseño escénico y display de mesa, seatingplan y photocall · minutas · meseros · marcasitios · fotografía propias",
       "photos": [
         {
+          "image": "/uploads/proyectos/mockup-prueba.png"
+        },
+        {
           "image": "/uploads/proyectos/proyecto-3/mar-de-luna-3-18.jpg",
           "alt": ""
         },
         {
-          "image": "/uploads/proyectos/proyecto-3/mar-de-luna-3-22.jpg",
+          "image": "/uploads/proyectos/proyecto-3/mar-de-luna-3-24.jpg",
           "alt": ""
         },
         {
           "image": "/uploads/proyectos/proyecto-3/mar-de-luna-3-23.jpg",
-          "alt": ""
-        },
-        {
-          "image": "/uploads/proyectos/proyecto-3/mar-de-luna-3-24.jpg",
           "alt": ""
         },
         {
@@ -117,14 +116,11 @@
           "alt": ""
         },
         {
-          "image": "/uploads/proyectos/mallorca_campo_0650.jpg",
-          "alt": ""
-        },
-        {
           "image": "/uploads/proyectos/mallorca_campo_0817_almendra.jpg"
         },
         {
-          "image": "/uploads/proyectos/mockup-prueba.png"
+          "image": "/uploads/proyectos/mallorca_campo_0650.jpg",
+          "alt": ""
         }
       ]
     },
