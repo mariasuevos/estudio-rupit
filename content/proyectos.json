@@ -112,11 +112,10 @@
           "alt": ""
         },
         {
-          "image": "/uploads/proyectos/mallorca_campo_0817_almendra.jpg"
+          "image": "/uploads/proyectos/estudiorupit_bodacampo-4.JPG"
         },
         {
-          "image": "/uploads/proyectos/mallorca_campo_0650.jpg",
-          "alt": ""
+          "image": "/uploads/proyectos/estudiorupit_bodacampo.JPG"
         },
         {
           "image": "/uploads/proyectos/estudiorupit_bodacampo-2.JPG"
@@ -125,13 +124,14 @@
           "image": "/uploads/proyectos/estudiorupit_bodacampo-3.JPG"
         },
         {
-          "image": "/uploads/proyectos/estudiorupit_bodacampo-4.JPG"
+          "image": "/uploads/proyectos/mallorca_campo_0817_almendra.jpg"
         },
         {
           "image": "/uploads/proyectos/estudiorupit_bodacampo-5.JPG"
         },
         {
-          "image": "/uploads/proyectos/estudiorupit_bodacampo.JPG"
+          "image": "/uploads/proyectos/mallorca_campo_0650.jpg",
+          "alt": ""
         }
       ]
     },
