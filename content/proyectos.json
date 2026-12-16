@@ -115,9 +115,6 @@
           "image": "/uploads/proyectos/estudiorupit_bodacampo-4.JPG"
         },
         {
-          "image": "/uploads/proyectos/estudiorupit_bodacampo.JPG"
-        },
-        {
           "image": "/uploads/proyectos/estudiorupit_bodacampo-2.JPG"
         },
         {
@@ -157,7 +154,13 @@
         {
           "image": "/uploads/proyectos/proyecto-4/mar-de-luna-2-6.jpg",
           "alt": ""
-        }
+        },
+        {
+          "image": "/uploads/proyectos/estudiorupit_mockupGranada-7.JPG"
+        },
+        {},
+        {},
+        {}
       ]
     },
     {
