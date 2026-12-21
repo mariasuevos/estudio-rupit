@@ -119,9 +119,11 @@ How content reaches the page ([`src/content.ts`](../src/content.ts), [`src/lib/s
 Service URLs are generated from the names with `slugify` ([`src/lib/text.ts`](../src/lib/text.ts)):
 "Detalles para invitados" → `/servicios/detalles-para-invitados`. Renaming a category changes its URL.
 
-Every text shown on the site is a **rich-text** field: bold, italic, underline, links, lists (legal pages) and three
-sizes for any selected words (the editor's *Style* menu, which applies the classes `rich-lg` / `rich-md` / `rich-sm`
-from `typography.css`). Short texts (menu names, titles, buttons, captions…) are rendered with `<RichText inline>`.
+Every text shown on the site is a **rich-text** field: bold, italic, underline, links, lists (legal pages) and a font
+size in numbers for any selected words (the editor's *Style* menu, which applies the classes `rich-size-8` …
+`rich-size-72` from `typography.css`: pixels on a computer, ×0.75 on phones; the list is `FONT_SIZES` in
+`src/lib/richText.ts` and `scripts/storyblok/schema.mjs`). **No CSS changes upper/lower case**: texts show exactly as
+written in Storyblok (what looks like capitals is typed in capitals). Short texts (menu names, titles, buttons, captions…) are rendered with `<RichText inline>`.
 Plain-text fields left: links, Instagram, e-mail, form placeholders, the site name/description and the service names
 (their URLs come from them). [`src/lib/richText.ts`](../src/lib/richText.ts) turns Storyblok's JSON (or Markdown, the
 old format, used by the migration) into one tree that `RichText` renders.
@@ -191,7 +193,7 @@ or sizes. Component styles use CSS Modules (`styles.xxx`), so class names never 
 ### Brand rules
 
 - Colors: plum `#4d4045` (text) and beige `#e8debc` (accents) on white.
-- Josefin Sans regular → navigation and names (uppercase, tracking 60 = `0.06em`).
+- Josefin Sans regular → navigation and names (names typed in capitals, tracking 60 = `0.06em`).
 - Agenda One italic → subtitles; Agenda One light → body text. Until the Agenda One files are added, Josefin Sans
   italic / light is used ("plan b"). See the steps at the top of `src/styles/fonts.css`.
 

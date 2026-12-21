@@ -23,7 +23,7 @@ export default function ContentPage() {
       </header>
 
       <main className={styles.content} {...sb(page)}>
-        <h1 className={styles.title}>{page ? <RichText inline value={page.title} /> : "Página no encontrada"}</h1>
+        <h1 className={styles.title}>{page ? <RichText inline value={page.title} /> : "PÁGINA NO ENCONTRADA"}</h1>
         {page && !isEmptyRich(page.subtitle) && (
           <p className={styles.subtitle}>
             <RichText inline value={page.subtitle} />

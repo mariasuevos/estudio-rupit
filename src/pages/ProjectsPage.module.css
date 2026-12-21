@@ -32,6 +32,5 @@
     margin-top: var(--projects-title-gap);
     font-weight: var(--projects-title-weight);
     letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
+    }
 }

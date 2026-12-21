@@ -58,7 +58,7 @@ opens (see [CODE.md → Content](CODE.md#content-storyblok)). *Save* alone keeps
   rupit*, *Servicios*, *Proyectos*, *Contacto*, and one *Página* story per legal page (its slug is the URL).
 - **Blocks and fields**: [`scripts/storyblok/schema.mjs`](../scripts/storyblok/schema.mjs), applied with
   `npm run storyblok:setup`. Field names and help texts are in Spanish for the editors. Rich-text fields have a
-  reduced toolbar and a *Style* menu with the three text sizes.
+  reduced toolbar and a *Style* menu with font sizes in numbers. Texts show exactly as typed (capitals included).
 - **Photos**: in Storyblok's media library. The alt text and the focus point (what never gets cropped) are set on
   each photo when choosing it. Free plan: up to 2,000 files.
 - **Visual editor**: Space → Settings → *Visual Editor* → preview URL `https://mariasuevos.github.io/estudio-rupit/`

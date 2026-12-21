@@ -3,8 +3,8 @@ import { SIZES, toRichRoot, type RichBlock, type RichInline, type RichTextValue 
 
 /**
  * Formatted text from Storyblok (see lib/richText.ts). Every block is a <p> or a bulleted list; bold → <strong>,
- * italic → <em>. A size (Storyblok's Style menu, for any words, or a whole paragraph) is only a class:
- * rich-lg / rich-md / rich-sm, styled in typography.css.
+ * italic → <em>. A size is only a class, styled in typography.css: rich-size-14… (Storyblok's Style menu, for
+ * any words) or rich-lg / rich-md / rich-sm (a whole paragraph).
  * `blockClassName(i)` adds a class to the i-th paragraph (used by layouts that place paragraphs one by one).
  * `inline`: for short texts inside a heading, a button, a link…: no paragraphs, just the formatted words
  * (several paragraphs are joined with line breaks; a paragraph's size still applies).

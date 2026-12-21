@@ -7,15 +7,15 @@
  * Nestable blocks (inside lists): nav_link, photo, service_category, service_option, project.
  */
 
-/** Text sizes for any selected words (the "Style" menu of the rich-text toolbar) → CSS class (typography.css). */
-const STYLE_OPTIONS = [
-  { _uid: "size-lg", name: "Tamaño grande", value: "rich-lg" },
-  { _uid: "size-md", name: "Tamaño mediano", value: "rich-md" },
-  { _uid: "size-sm", name: "Tamaño pequeño", value: "rich-sm" },
-];
+/**
+ * Font sizes for any selected words (the "Style" menu of the rich-text toolbar) → CSS class "rich-size-N"
+ * (typography.css). Same list as FONT_SIZES in src/lib/richText.ts.
+ */
+const FONT_SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 60, 72];
+const STYLE_OPTIONS = FONT_SIZES.map((n) => ({ _uid: `size-${n}`, name: String(n), value: `rich-size-${n}` }));
 
 const RICH_HELP =
-  "Selecciona palabras para ponerlas en negrita, cursiva, subrayado o enlace. Tamaño: selecciona las palabras y elige en el menú de estilos (grande, mediano o pequeño). Intro = párrafo nuevo; Mayús + Intro = salto de línea.";
+  "Se ve tal cual lo escribes: mayúsculas y minúsculas incluidas. Selecciona palabras para ponerlas en negrita, cursiva, subrayado o enlace. Tamaño de letra: selecciona las palabras y elige el número en el menú de estilos (sin elegir nada, el tamaño de siempre). Intro = párrafo nuevo; Mayús + Intro = salto de línea.";
 
 const rich = (display_name, description = "", { lists = false } = {}) => ({
   type: "richtext",
@@ -63,7 +63,7 @@ const fields = (schema) =>
 
 const serviceFields = {
   title: text("Nombre", "Aparece en el menú de servicios y forma la dirección de su página.", { required: true }),
-  description: rich("Texto", "En ordenador, arriba a la derecha bajo «estudio rupit»; en móvil, encima de las fotos (en mayúsculas). Puede quedar vacío."),
+  description: rich("Texto", "En ordenador, arriba a la derecha bajo «estudio rupit»; en móvil, encima de las fotos. Puede quedar vacío."),
   description_on_phones: checkbox("Mostrar el texto también en móvil", "Marcado: el texto se ve en ordenador y en móvil. Sin marcar: solo en ordenador.", true),
   photos: list("Fotos", ["photo"], "Cada foto con su pie de foto."),
 };
@@ -173,7 +173,7 @@ export const components = [
     is_root: true,
     is_nestable: false,
     schema: fields({
-      heading: rich("Titular (cursiva, en mayúsculas)"),
+      heading: rich("Titular (cursiva)"),
       intro: rich("Texto (cursiva)"),
       closing: rich("Frase final (sobre los nombres)"),
       name_left: rich("Nombre izquierda"),
@@ -211,7 +211,7 @@ export const components = [
     is_root: true,
     is_nestable: false,
     schema: fields({
-      text: rich("Texto (debajo del formulario, mayúsculas en cursiva)"),
+      text: rich("Texto (debajo del formulario, en cursiva)"),
       submit_label: rich("Texto del botón"),
       success_message: rich("Mensaje al enviar correctamente"),
       duplicate_message: rich("Mensaje si se envía otra vez lo mismo"),

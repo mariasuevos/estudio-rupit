@@ -26,7 +26,6 @@
   font-size: var(--text-services-title);
   letter-spacing: 0.03em;
   line-height: 1.2;
-  text-transform: uppercase;
 }
 .columnOptions {
   list-style: none;
@@ -99,8 +98,7 @@
     font-size: var(--text-mobile-small);
     line-height: 1.15;
     letter-spacing: 0.02em;
-    text-transform: uppercase;
-  }
+    }
   .description p { white-space: pre-line; }
   .description p + p { margin-top: 0.6em; }
 

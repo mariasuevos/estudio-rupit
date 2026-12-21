@@ -28,7 +28,6 @@
 .field:first-child { padding-top: 0; }
 
 .hint {
-  text-transform: none;
   letter-spacing: 0.02em;
 }
 
@@ -107,7 +106,6 @@
   height: var(--contact-submit-height);
   background: var(--color-text);
   color: var(--color-inverse-text);
-  text-transform: none;
   transition: opacity var(--duration-base) var(--ease-out);
 }
 .submit:hover { opacity: 0.88; }

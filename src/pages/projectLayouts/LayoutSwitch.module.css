@@ -9,7 +9,6 @@
     color: var(--color-text);
     font-size: var(--text-mobile-small);
     text-decoration: none;
-    text-transform: none;
   }
   .button:active { background: var(--color-text); color: var(--color-inverse-text); }
 }

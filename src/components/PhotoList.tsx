@@ -3,7 +3,7 @@ import { isEmptyRich, richToPlain } from "../lib/richText";
 import RichText from "./RichText";
 import styles from "./PhotoList.module.css";
 
-/** Vertical list of photos, each with a small uppercase caption underneath. */
+/** Vertical list of photos, each with a small caption underneath. */
 export default function PhotoList({ items }: { items: PhotoItem[] }) {
   return (
     <div className={styles.list}>

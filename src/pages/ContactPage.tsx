@@ -137,7 +137,7 @@ export default function ContactPage() {
           return (
             <label key={f.name} className={styles.field} data-filled={count > 0 || undefined}>
               <span className={`t-name ${styles.label}`}>
-                {isEmptyRich(text.label) ? f.name : <RichText inline value={text.label} />}
+                {isEmptyRich(text.label) ? f.name.toUpperCase() : <RichText inline value={text.label} />}
                 {!isEmptyRich(text.hint) && (
                   <span className={styles.hint}>
                     {" "}

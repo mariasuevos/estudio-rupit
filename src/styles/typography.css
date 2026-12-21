@@ -1,19 +1,19 @@
 /*
  * Text styles from the style guide. Use these classes instead of styling text ad hoc.
- *   .t-name     JIMENA SIERRA        Josefin Sans regular, uppercase, tracking 60
+ * None of them changes upper/lower case: texts are shown exactly as they are written in Storyblok.
+ *   .t-name     JIMENA SIERRA        Josefin Sans regular, tracking 60
  *   .t-accent   co-creadora de rupit Agenda One italic (plan b Josefin Sans italic)
  *   .t-body     paragraphs           Agenda One light (plan b Josefin Sans light)
- *   .t-nav      contacto             Josefin Sans regular, lowercase
+ *   .t-nav      contacto             Josefin Sans regular
  *   .t-lead     intro / story text   Agenda One italic (plan b Josefin Sans light italic), larger
- *   .t-contact  footer contact       same italic, uppercase
+ *   .t-contact  footer contact       same italic, smaller
  *   .t-legal    footer legal links   Josefin Sans regular, small, very wide tracking
- *   .t-caption  photo captions       like .t-legal, uppercase
+ *   .t-caption  photo captions       like .t-legal, a bit tighter
  */
 .t-name {
   font-family: var(--font-heading);
   font-weight: var(--weight-regular);
   font-size: var(--text-name);
-  text-transform: uppercase;
   letter-spacing: var(--tracking-heading);
   line-height: var(--leading-tight);
 }
@@ -37,7 +37,6 @@
   font-weight: var(--weight-regular);
   font-size: var(--text-base);
   letter-spacing: var(--tracking-nav);
-  text-transform: lowercase;
 }
 
 .t-lead {
@@ -56,7 +55,6 @@
   font-size: var(--text-contact);
   line-height: 1.08;
   letter-spacing: 0.02em;
-  text-transform: uppercase;
 }
 
 .t-legal {
@@ -73,11 +71,10 @@
   font-size: var(--text-legal);
   letter-spacing: 0.3em;
   line-height: 1.6;
-  text-transform: uppercase;
 }
 
 /*
- * Formatted text from Storyblok (components/RichText.tsx): bold, italic, underline, links and three text sizes.
+ * Formatted text from Storyblok (components/RichText.tsx): bold, italic, underline, links and font sizes.
  * In texts that are already italic, "italic" sets the words upright instead, so it still stands out.
  */
 strong { font-weight: var(--weight-semibold); }
@@ -96,9 +93,35 @@ em { font-style: var(--rich-em, italic); }
   text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
 }
+/* Whole-paragraph sizes (headings 2–4; not offered in the editor any more, kept for old texts) */
 .rich-lg { font-size: 1.35em; }
 .rich-md { font-size: 1.15em; }
 .rich-sm { font-size: 0.85em; }
+
+/*
+ * Font sizes chosen in Storyblok's Style menu (FONT_SIZES in src/lib/richText.ts): the number is pixels on a
+ * computer. Phones show every text of the site smaller, so these shrink with them (--rich-size-scale).
+ */
+:root { --rich-size-scale: 1; }
+@media (max-width: 47.99rem) {
+  :root { --rich-size-scale: 0.75; }
+}
+.rich-size-8 { font-size: calc(8px * var(--rich-size-scale)); }
+.rich-size-9 { font-size: calc(9px * var(--rich-size-scale)); }
+.rich-size-10 { font-size: calc(10px * var(--rich-size-scale)); }
+.rich-size-11 { font-size: calc(11px * var(--rich-size-scale)); }
+.rich-size-12 { font-size: calc(12px * var(--rich-size-scale)); }
+.rich-size-14 { font-size: calc(14px * var(--rich-size-scale)); }
+.rich-size-16 { font-size: calc(16px * var(--rich-size-scale)); }
+.rich-size-18 { font-size: calc(18px * var(--rich-size-scale)); }
+.rich-size-20 { font-size: calc(20px * var(--rich-size-scale)); }
+.rich-size-24 { font-size: calc(24px * var(--rich-size-scale)); }
+.rich-size-28 { font-size: calc(28px * var(--rich-size-scale)); }
+.rich-size-32 { font-size: calc(32px * var(--rich-size-scale)); }
+.rich-size-36 { font-size: calc(36px * var(--rich-size-scale)); }
+.rich-size-48 { font-size: calc(48px * var(--rich-size-scale)); }
+.rich-size-60 { font-size: calc(60px * var(--rich-size-scale)); }
+.rich-size-72 { font-size: calc(72px * var(--rich-size-scale)); }
 .rich-list {
   list-style: none;
   padding: 0;

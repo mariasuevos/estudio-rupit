@@ -16,6 +16,7 @@ export default function Footer({ compactOnPhones = false }: { compactOnPhones?: 
   const siteSettings = useSiteSettings();
   const f = siteSettings.footer ?? {};
   const handle = f.instagram?.replace(/^@/, "");
+  // Shown as written in Storyblok (e.g. in capitals); links always lower case
 
   return (
     <footer className={`${styles.footer} ${compactOnPhones ? styles.compact : ""}`} {...sb(siteSettings)}>
@@ -31,11 +32,11 @@ export default function Footer({ compactOnPhones = false }: { compactOnPhones?: 
 
       <div className={`${styles.contact} t-contact`}>
         {handle && (
-          <a href={`https://www.instagram.com/${handle}/`} target="_blank" rel="noreferrer">
+          <a href={`https://www.instagram.com/${handle.toLowerCase()}/`} target="_blank" rel="noreferrer">
             @{handle}
           </a>
         )}
-        {f.email && <a href={`mailto:${f.email}`}>{f.email}</a>}
+        {f.email && <a href={`mailto:${f.email.toLowerCase()}`}>{f.email}</a>}
         {!isEmptyRich(f.tagline) && (
           <p className={styles.tagline}>
             <RichText inline value={f.tagline} />

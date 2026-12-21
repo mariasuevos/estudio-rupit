@@ -24,7 +24,7 @@
 
   /* Roles from the style guide (Agenda One where specified, Josefin Sans as plan b) */
   --font-nav: var(--font-josefin);     /* Josefin Sans regular */
-  --font-heading: var(--font-josefin); /* Josefin Sans regular, uppercase, tracked */
+  --font-heading: var(--font-josefin); /* Josefin Sans regular, tracked */
   --font-accent: var(--font-josefin);  /* Agenda One italic  → plan b Josefin Sans italic */
   --font-body: var(--font-josefin);    /* Agenda One light   → plan b Josefin Sans light */
 
@@ -40,7 +40,7 @@
   --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   --text-lg: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
   --text-lead: clamp(0.9375rem, 0.35rem + 0.85vw, 1.25rem); /* italic intro/story text */
-  --text-name: clamp(0.9375rem, 0.35rem + 0.85vw, 1.25rem); /* uppercase names (MAR DE LUNA, HOME) */
+  --text-name: clamp(0.9375rem, 0.35rem + 0.85vw, 1.25rem); /* names (MAR DE LUNA, HOME) */
 
   --leading-tight: 1.2;
   --leading-normal: 1.45;
@@ -183,7 +183,7 @@
     --mobile-gap-s: clamp(0.3rem, 1.1svh, 0.75rem);
     --mobile-gap-m: clamp(0.625rem, 2svh, 1.5rem);
     --mobile-gap-l: clamp(1rem, 3svh, 2rem);
-    --text-mobile-small: 0.6875rem;          /* header contact, uppercase italic texts */
+    --text-mobile-small: 0.6875rem;          /* header contact, small italic texts */
     --text-mobile-body: 0.75rem;             /* italic paragraphs */
     --text-mobile-home: 0.875rem;            /* "INICIO", top-right */
     --text-mobile-legal: 0.5rem;             /* footer legal links (one line) */

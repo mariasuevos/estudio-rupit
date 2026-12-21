@@ -1,15 +1,22 @@
 /*
- * Formatted text edited in Storyblok ("Richtext" fields: bold, italic, underline, links, lists and three text
- * sizes, chosen in the "Style" menu of the editor's toolbar, for any words).
+ * Formatted text edited in Storyblok ("Richtext" fields: bold, italic, underline, links, lists and a font size
+ * in points for any words, chosen in the "Style" menu of the editor's toolbar).
  *
  * Storyblok saves it as a JSON document ({ type: "doc", content: [...] }). It is turned here into a simpler
  * tree that one renderer draws (components/RichText.tsx). Markdown strings ("**bold**", "## big paragraph"…,
  * the format of the old TinaCMS content) are still read too: the migration script uses that to convert them.
  */
 
-/** Text sizes: the CSS class Storyblok saves (Style menu) → suffix of the class the site uses (rich-lg…). */
-export const SIZE_CLASSES = { "rich-lg": "lg", "rich-md": "md", "rich-sm": "sm" } as const;
-export type Size = (typeof SIZE_CLASSES)[keyof typeof SIZE_CLASSES];
+/**
+ * Font sizes offered in Storyblok's Style menu. Storyblok saves the class "rich-size-14"; typography.css gives
+ * each one its size. Keep this list, schema.mjs and typography.css in sync.
+ */
+export const FONT_SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 60, 72] as const;
+
+/** A size as the class suffix the site uses: "size-14" (Style menu) or "lg" / "md" / "sm" (whole paragraphs). */
+export type Size = string;
+/** "rich-size-14" → "size-14"; anything else → undefined. */
+const sizeFromClass = (cls: string): Size | undefined => /^rich-(size-\d+|lg|md|sm)$/.exec(cls)?.[1];
 
 /** In the old TinaCMS tree, underline arrived as `highlight`. */
 export type RichLeaf = {
@@ -187,7 +194,7 @@ export function fromStoryblok(doc: SbRichDoc): RichRoot {
         else if (m.type === "italic") leaf.italic = true;
         else if (m.type === "underline") leaf.underline = true;
         else if (m.type === "styled" || m.type === "textStyle") {
-          const size = SIZE_CLASSES[String(m.attrs?.class ?? "") as keyof typeof SIZE_CLASSES];
+          const size = sizeFromClass(String(m.attrs?.class ?? ""));
           if (size) leaf.size = size;
         } else if (m.type === "link") href = linkHref(m.attrs ?? {});
       }

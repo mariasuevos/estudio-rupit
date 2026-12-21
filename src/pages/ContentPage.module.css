@@ -36,7 +36,6 @@
   font: inherit;
   font-size: 1.3em;
   font-weight: var(--weight-semibold);
-  text-transform: uppercase;
   letter-spacing: 0.02em;
 }
 .subtitle { margin-top: 0.4em; }
