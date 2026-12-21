@@ -165,11 +165,9 @@ Photos are served through Storyblok's image service (`/m/`), as WebP where suppo
 
 Each page has a `.tsx` file and a `.module.css` file next to it. Some notes:
 
-- **ServicesPage**: on computers, a column per category (name, options and its text). Papelería's options are links,
-  and each other category is one link as a whole (its whole column is clickable). Below the columns go the general
-  illustrations or, once something is chosen, its photos (zigzagging); the chosen one is bold. On phones `/servicios`
-  is a beige list of every category and option (links), and each other URL shows only that category's or option's
-  text and photos ("Opciones solo
+- **ServicesPage**: on computers, one overview with nothing to click: a column per category (name, options and its
+  text) and the general illustrations below, zigzagging. On phones `/servicios` is a beige list of every category and
+  option (links), and each other URL shows only that category's or option's text and photos ("Opciones solo
   informativas": its options all link to the category). The comment at the top of the file describes every case.
 - **ProjectsPage / `projectLayouts/`**: there are two phone layouts being compared (`option1`, `option2`). The first
   is the default; `/proyectos?opcion=2` shows the other, and a button switches between them. To keep only one,

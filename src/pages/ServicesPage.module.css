@@ -52,42 +52,6 @@
 .columnText p + p { margin-top: 1em; }
 .columnOptions + .columnText { margin-top: var(--services-text-top); }
 
-/* Links: Papelería's options one by one; the other categories as a whole column (the title's link covers it) */
-.columns a {
-  color: inherit;
-  text-decoration: none;
-}
-.columnOptions a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
-.columns a[aria-current="page"] { font-weight: var(--weight-semibold); }
-.columnLink { position: relative; }
-.columnLink:hover .columnTitle { text-decoration: underline; text-underline-offset: 0.15em; }
-.stretched::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-/* The chosen option's or category's photos, zigzagging like the illustrations (no overlap: they have captions) */
-.selected { margin-top: var(--services-illustrations-top); }
-.selectedText { margin: 0 0 var(--services-illustrations-top) var(--services-overview-left); }
-.selectedPhotos {
-  display: flex;
-  flex-direction: column;
-  gap: var(--services-title-gap);
-}
-.selectedPhoto {
-  width: var(--services-illustration-width);
-  margin: 0;
-}
-.selectedPhoto img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.selectedPhoto figcaption { margin-top: var(--photo-caption-gap); }
-.selectedPhoto:nth-child(odd) { margin-left: var(--services-overview-left); }
-.selectedPhoto:nth-child(even) { align-self: flex-end; margin-right: var(--services-overview-right); text-align: right; }
-
 /* Illustrations below, zigzagging: odd ones on the left, even ones on the right and a little lower */
 .illustrations {
   display: flex;
