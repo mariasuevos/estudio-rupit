@@ -2,8 +2,9 @@ import { Fragment, type ReactNode } from "react";
 import { SIZES, toRichRoot, type RichBlock, type RichInline, type RichTextValue } from "../lib/richText";
 
 /**
- * Formatted text from TinaCMS (see lib/richText.ts). Every block is a <p> (a "size" is only a class:
- * rich-lg / rich-md / rich-sm, styled in typography.css) or a bulleted list; bold → <strong>, italic → <em>.
+ * Formatted text from Storyblok (see lib/richText.ts). Every block is a <p> or a bulleted list; bold → <strong>,
+ * italic → <em>. A size (Storyblok's Style menu, for any words, or a whole paragraph) is only a class:
+ * rich-lg / rich-md / rich-sm, styled in typography.css.
  * `blockClassName(i)` adds a class to the i-th paragraph (used by layouts that place paragraphs one by one).
  * `inline`: for short texts inside a heading, a button, a link…: no paragraphs, just the formatted words
  * (several paragraphs are joined with line breaks; a paragraph's size still applies).
@@ -82,7 +83,7 @@ function Inline({ nodes }: { nodes: RichInline[] }) {
           const children = (node as { children?: RichInline[] }).children;
           return children ? <Inline key={i} nodes={children} /> : null;
         }
-        // A plain new line typed inside the text (Shift+Enter in the editor) is a line break too
+        // A plain new line inside the text is a line break too
         let content: ReactNode = node.text.split("\n").map((part, j) => (
           <Fragment key={j}>
             {j > 0 && (
@@ -94,6 +95,7 @@ function Inline({ nodes }: { nodes: RichInline[] }) {
             {part}
           </Fragment>
         ));
+        if (node.size) content = <span className={`rich-${node.size}`}>{content}</span>;
         if (node.underline || node.highlight) content = <u className="rich-u">{content}</u>;
         if (node.italic) content = <em>{content}</em>;
         if (node.bold) content = <strong>{content}</strong>;
@@ -103,7 +105,7 @@ function Inline({ nodes }: { nodes: RichInline[] }) {
   );
 }
 
-/** The text of a list item: Tina wraps it in "lic" ("list item content"); a nested list is shown as more lines. */
+/** The text of a list item: wrapped in "lic" ("list item content"); a nested list is shown as more lines. */
 function listItemInline(item: RichBlock): RichInline[] {
   return (item.children ?? []).flatMap((child, k): RichInline[] => {
     const node = child as RichBlock;

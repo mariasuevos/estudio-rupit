@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { asset, useSiteSettings } from "../content";
+import { asset, sb, useSiteSettings } from "../content";
 import { isEmptyRich } from "../lib/richText";
 import HorizontalLogo from "./HorizontalLogo";
 import RichText from "./RichText";
@@ -18,7 +18,7 @@ export default function Footer({ compactOnPhones = false }: { compactOnPhones?: 
   const handle = f.instagram?.replace(/^@/, "");
 
   return (
-    <footer className={`${styles.footer} ${compactOnPhones ? styles.compact : ""}`}>
+    <footer className={`${styles.footer} ${compactOnPhones ? styles.compact : ""}`} {...sb(siteSettings)}>
       <Link to="/" className={styles.wordmarkLink} aria-label={`${siteSettings.title} — inicio`}>
         <img
           className={styles.wordmark}

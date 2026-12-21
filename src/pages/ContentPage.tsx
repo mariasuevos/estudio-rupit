@@ -1,5 +1,5 @@
 import { useParams } from "react-router";
-import { usePage } from "../content";
+import { sb, usePage } from "../content";
 import HorizontalLogo from "../components/HorizontalLogo";
 import LegalLinks from "../components/LegalLinks";
 import RichText from "../components/RichText";
@@ -22,7 +22,7 @@ export default function ContentPage() {
         <LegalLinks className={styles.links} />
       </header>
 
-      <main className={styles.content}>
+      <main className={styles.content} {...sb(page)}>
         <h1 className={styles.title}>{page ? <RichText inline value={page.title} /> : "Página no encontrada"}</h1>
         {page && !isEmptyRich(page.subtitle) && (
           <p className={styles.subtitle}>

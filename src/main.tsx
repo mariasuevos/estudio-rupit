@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import "./styles/global.css";
 import App from "./App";
-import { SiteSettingsProvider } from "./content";
+import { ContentProvider } from "./content";
 import { loadAnalytics } from "./lib/analytics";
 
 loadAnalytics();
@@ -11,9 +11,9 @@ loadAnalytics();
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-      <SiteSettingsProvider>
+      <ContentProvider>
         <App />
-      </SiteSettingsProvider>
+      </ContentProvider>
     </BrowserRouter>
   </StrictMode>,
 );

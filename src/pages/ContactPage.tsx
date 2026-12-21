@@ -1,12 +1,12 @@
 import { useRef, useState, type FormEvent } from "react";
-import { useContact, type Contact } from "../content";
+import { sb, useContact, type Contact } from "../content";
 import { firstRich, isEmptyRich, type RichTextValue } from "../lib/richText";
 import RichText from "../components/RichText";
 import { sendContactEmail, type ContactMessage } from "../lib/email";
 import Recaptcha, { RECAPTCHA_SITE_KEY } from "../components/Recaptcha";
 import styles from "./ContactPage.module.css";
 
-/** Behaviour of each field. Their texts (label, hint, placeholder) are edited in TinaCMS → Contacto. */
+/** Behaviour of each field. Their texts (label, hint, placeholder) are edited in Storyblok → Contacto. */
 type Field = {
   name: keyof ContactMessage;
   type?: "text" | "email";
@@ -115,7 +115,7 @@ export default function ContactPage() {
   }
 
   return (
-    <article className={styles.page}>
+    <article className={styles.page} {...sb(contact)}>
       <h1 className="visually-hidden">contacto</h1>
 
       <form className={styles.form} onSubmit={onSubmit}>

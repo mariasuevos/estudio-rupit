@@ -1,6 +1,9 @@
+import { useRef } from "react";
 import { Outlet, useLocation } from "react-router";
+import { useServices } from "../content";
 import { serviceViewFromPath } from "../lib/services";
 import { useFitScreen } from "../lib/useFitScreen";
+import { useFitContent } from "../lib/useFitContent";
 import LogoNav from "./LogoNav";
 import Footer from "./Footer";
 import styles from "./Layout.module.css";
@@ -8,7 +11,10 @@ import styles from "./Layout.module.css";
 /** Pages whose whole background (footer included) is beige instead of white. */
 const BEIGE_PAGES = ["/contacto"];
 
-/** Phones: pages that fit on one screen with their footer; their <main> fills the space above it (see CSS). */
+/**
+ * Phones: pages that never scroll. Exactly one screen tall with their footer; their <main> fills the space
+ * above it and, if needed, the page is scaled down to fit (useFitContent).
+ */
 const FIT_PAGES = ["/sobre-rupit", "/contacto"];
 
 /**
@@ -21,8 +27,10 @@ export default function Layout() {
   const path = pathname.replace(/\/$/, "");
   const beige = BEIGE_PAGES.includes(path);
   const fit = FIT_PAGES.includes(path);
-  const beigeOnPhones = serviceViewFromPath(path) === "list";
+  const beigeOnPhones = serviceViewFromPath(path, useServices()) === "list";
   useFitScreen(pathname);
+  const main = useRef<HTMLElement>(null);
+  useFitContent(main, fit);
 
   return (
     <div
@@ -32,7 +40,7 @@ export default function Layout() {
         <LogoNav variant="vertical" />
       </header>
 
-      <main className={styles.main}>
+      <main ref={main} className={styles.main}>
         <Outlet />
       </main>
       <Footer compactOnPhones={!beige} />

@@ -1,4 +1,4 @@
-import { useHome, useSiteSettings } from "../content";
+import { sb, useHome, useSiteSettings } from "../content";
 import LogoNav from "../components/LogoNav";
 import { useFitScreen } from "../lib/useFitScreen";
 import styles from "./Home.module.css";
@@ -8,7 +8,7 @@ export default function Home() {
   const siteSettings = useSiteSettings();
   useFitScreen("home"); // exact screen height, no scrolling
   return (
-    <main className={styles.hero}>
+    <main className={styles.hero} {...sb(home)}>
       {home.heroImage && (
         <img
           className={styles.image}

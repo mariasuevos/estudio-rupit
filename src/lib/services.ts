@@ -10,7 +10,7 @@ import { slugify } from "./text";
  *   view         → phones: "list" (/servicios: beige page listing every category and option) or "detail".
  */
 export function resolveService(categorySlug?: string, subSlug?: string, services: Services = bundledServices) {
-  // Categories and options without a name (e.g. a row added in Tina and left empty) are ignored
+  // Categories and options without a name (e.g. a block added in Storyblok and left empty) are ignored
   const categories = (services.categories ?? [])
     .filter((c) => c?.title)
     .map((c) => ({ ...c, subcategories: c.subcategories?.filter((s) => s?.title) }));
@@ -27,8 +27,8 @@ export function resolveService(categorySlug?: string, subSlug?: string, services
 }
 
 /** Same as above from a pathname ("/servicios/papeleria"); undefined if it is not a services page. */
-export function serviceViewFromPath(pathname: string) {
+export function serviceViewFromPath(pathname: string, services: Services = bundledServices) {
   const [first, cat, sub] = pathname.split("/").filter(Boolean);
   if (first !== "servicios") return undefined;
-  return resolveService(cat, sub).view;
+  return resolveService(cat, sub, services).view;
 }

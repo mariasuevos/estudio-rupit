@@ -1,78 +1,66 @@
 /*
- * Content is stored as JSON in /content and edited by admins through TinaCMS (/admin).
- * It is bundled at build time, so the site stays fully static.
- * content/pages/*.json: one page per file; the file name is the URL (/aviso-legal …).
+ * Content is edited in Storyblok (app.storyblok.com): one story per page, see src/lib/storyblok.ts.
  *
- * Pages read their content through the use…() hooks below. On the public site they return the bundled
- * JSON; inside the /admin visual editor, Tina replaces it live with what is being typed (useTina).
+ * How it reaches the page:
+ *   1. A copy of the published content is bundled with the site (content/storyblok.json, refreshed on every
+ *      deploy by `npm run content:pull`), so every page shows at once, with no loading.
+ *   2. When the page opens, the latest published content is fetched from Storyblok and replaces the copy,
+ *      so whatever is published shows up straight away, without waiting for a new deploy.
+ *   3. Inside Storyblok's visual editor, the drafts are loaded instead and update live while typing.
+ *
+ * Pages read their content through the use…() hooks below.
  */
-import { createContext, createElement, useContext, useMemo, type ReactNode } from "react";
-import { useTina } from "tinacms/dist/react";
-import {
-  AboutDocument,
-  ContactDocument,
-  HomeDocument,
-  PageDocument,
-  ProjectsDocument,
-  ServicesDocument,
-  SettingsDocument,
-} from "../tina/__generated__/types";
+import { createContext, createElement, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { RichTextValue } from "./lib/richText";
-import siteData from "../content/site.json";
-import homeData from "../content/home.json";
-import aboutData from "../content/sobre-rupit.json";
-import servicesData from "../content/servicios.json";
-import projectsData from "../content/proyectos.json";
-import contactData from "../content/contacto.json";
+import {
+  SLUGS,
+  toAbout,
+  toContact,
+  toHome,
+  toPage,
+  toProjects,
+  toServices,
+  toSettings,
+  type Editable,
+  type SbBlok,
+  type SbStory,
+} from "./lib/storyblok";
+import snapshot from "../content/storyblok.json";
 
-/**
- * The site can live in a sub-folder (GitHub Pages: /estudio-rupit/). Media paths saved by Tina
- * ("/uploads/…") are made relative to that folder here, so components can use them as they are.
- */
-const withBase = <T,>(data: T): T => {
-  const fix = (v: unknown): unknown =>
-    typeof v === "string" && v.startsWith("/uploads/")
-      ? asset(v)
-      : Array.isArray(v)
-        ? v.map(fix)
-        : v && typeof v === "object"
-          ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fix(x)]))
-          : v;
-  return fix(data) as T;
-};
-
-/** "/brand/logo.png" → "/estudio-rupit/brand/logo.png" when the site is in a sub-folder. */
+/** "/brand/logo.png" → "/estudio-rupit/brand/logo.png" when the site is in a sub-folder (GitHub Pages). */
 export const asset = (path: string) => import.meta.env.BASE_URL + path.replace(/^\//, "");
 
-export type NavItem = { label: RichTextValue; href: string };
+export type { Editable };
+/** Click-to-edit attributes for Storyblok's visual editor: <div {...sb(block)}>. */
+export { sb } from "./lib/storyblok";
+export type NavItem = Editable & { label: RichTextValue; href: string };
 /** focus: the point of the photo that always stays visible where it is cropped (CSS object-position, "x% y%") */
 export type Photo = { image: string; alt?: string; focus?: string };
-export type PhotoItem = Partial<Photo> & { caption?: RichTextValue };
-/** A video (.mp4) or a photo. */
+export type PhotoItem = Editable & Partial<Photo> & { caption?: RichTextValue };
+/** A video (.mp4, .mov…) or a photo. */
 export type MediaItem = { file?: string; alt?: string };
-/** descriptionOnPhones: false = the text is shown on computers only (missing = also on phones) */
-export type ServiceOption = {
+/** descriptionOnPhones: false = the text is shown on computers only */
+export type ServiceOption = Editable & {
   title: string;
   description?: RichTextValue;
   descriptionOnPhones?: boolean;
   items?: PhotoItem[];
 };
 
-export type SiteSettings = {
+export type SiteSettings = Editable & {
   title: string;
   description?: string;
   nav?: NavItem[];
   footer?: { instagram?: string; email?: string; tagline?: RichTextValue; legalLinks?: NavItem[] };
 };
-export type Page = {
+export type Page = Editable & {
   title: RichTextValue;
   subtitle?: RichTextValue;
   body?: RichTextValue;
   image?: string;
   imageAlt?: string;
 };
-
-export type Home = {
+export type Home = Editable & {
   heroImage?: string;
   heroAlt?: string;
   heroFocus?: string;
@@ -80,7 +68,7 @@ export type Home = {
   heroHoverAlt?: string;
   heroHoverFocus?: string;
 };
-export type About = {
+export type About = Editable & {
   heading?: RichTextValue;
   intro?: RichTextValue;
   closing?: RichTextValue;
@@ -88,13 +76,16 @@ export type About = {
   nameRight?: RichTextValue;
   gallery?: Photo[];
 };
-export type Services = {
+export type Services = Editable & {
   media?: MediaItem[]; // general page (/servicios, nothing selected): videos and photos, one under another
   /** optionsInfoOnly: its options are only a list of what it includes (no links, no pages of their own) */
   categories?: (ServiceOption & { subcategories?: ServiceOption[]; optionsInfoOnly?: boolean })[];
 };
-export type Projects = { intro?: RichTextValue; projects?: { title?: RichTextValue; photos?: Photo[] }[] };
-export type Contact = {
+export type Projects = Editable & {
+  intro?: RichTextValue;
+  projects?: (Editable & { title?: RichTextValue; photos?: Photo[] })[];
+};
+export type Contact = Editable & {
   text?: RichTextValue;
   submitLabel?: RichTextValue;
   successMessage?: RichTextValue;
@@ -104,40 +95,53 @@ export type Contact = {
   fields?: Record<string, { label?: RichTextValue; hint?: RichTextValue; placeholder?: string } | undefined>;
 };
 
-/** Bundled content, for code outside React components (the live versions are the hooks below). */
-// (cast: the JSON is whatever the editors saved, e.g. a row still without a name; resolveService copes with it)
-export const services: Services = withBase(servicesData as unknown as Services);
+const bundled = (snapshot as { stories: SbStory[] }).stories;
 
-const pageFiles = import.meta.glob("../content/pages/*.json", { eager: true, import: "default" });
-const rawPages: Record<string, unknown> = Object.fromEntries(
-  Object.entries(pageFiles).map(([path, page]) => [path.split("/").pop()!.replace(/\.json$/, ""), page]),
-);
+/** Bundled services, for code that runs outside React (the live version is useServices). */
+export const services: Services = toServices(find(bundled, SLUGS.services));
 
-/**
- * Content of one Tina document: the bundled JSON, or the live edits while in the /admin visual editor.
- * `key` is the GraphQL field the query returns (= the collection name in tina/config.ts).
- */
-function useLive<T>(key: string, query: string, relativePath: string, bundled: unknown): T {
-  // Both objects must keep their identity between renders: useTina resets its data whenever `data`
-  // changes, which would overwrite the live edits with the bundled JSON (and re-render forever).
-  const variables = useMemo(() => ({ relativePath }), [relativePath]);
-  const initial = useMemo(() => ({ [key]: bundled }), [key, bundled]);
-  const { data } = useTina<Record<string, unknown>>({ query, variables, data: initial });
-  return useMemo(() => withBase((data[key] ?? undefined) as T), [data, key]);
+function find(stories: SbStory[], slug: string): SbBlok {
+  return stories.find((s) => s.full_slug === slug)?.content ?? {};
 }
 
-export const useHome = () => useLive<Home>("home", HomeDocument, "home.json", homeData);
-export const useAbout = () => useLive<About>("about", AboutDocument, "sobre-rupit.json", aboutData);
-export const useServices = () => useLive<Services>("services", ServicesDocument, "servicios.json", servicesData);
-export const useProjects = () => useLive<Projects>("projects", ProjectsDocument, "proyectos.json", projectsData);
-export const useContact = () => useLive<Contact>("contact", ContactDocument, "contacto.json", contactData);
-/** A page from content/pages (undefined if there is no file with that name). */
-export const usePage = (slug: string) => useLive<Page | undefined>("page", PageDocument, `${slug}.json`, rawPages[slug]);
+/* ---------- live content ---------- */
 
-/** Site settings are used by many components at once, so they are read once (in the provider) and shared. */
-const SettingsContext = createContext<SiteSettings>(withBase(siteData));
-export function SiteSettingsProvider({ children }: { children: ReactNode }) {
-  const settings = useLive<SiteSettings>("settings", SettingsDocument, "site.json", siteData);
-  return createElement(SettingsContext.Provider, { value: settings }, children);
+const StoriesContext = createContext<SbStory[]>(bundled);
+
+/** Holds every story; starts with the bundled copy and swaps in the live one (see the top of this file). */
+export function ContentProvider({ children }: { children: ReactNode }) {
+  const [stories, setStories] = useState(bundled);
+  useEffect(() => {
+    let stop = () => {};
+    let cancelled = false;
+    import("./lib/storyblokLive")
+      .then(({ loadLive }) => loadLive(setStories))
+      .then((cleanup) => (cancelled ? cleanup() : (stop = cleanup)))
+      .catch((err) => console.warn("Storyblok: se muestra el contenido incluido en la web.", err));
+    return () => {
+      cancelled = true;
+      stop();
+    };
+  }, []);
+  return createElement(StoriesContext.Provider, { value: stories }, children);
 }
-export const useSiteSettings = () => useContext(SettingsContext);
+
+/** One story's content, converted with `map`; the result keeps its identity while the story does not change. */
+function useStory<T>(slug: string, map: (content: SbBlok) => T): T {
+  const content = find(useContext(StoriesContext), slug);
+  return useMemo(() => map(content), [content, map]);
+}
+
+export const useSiteSettings = (): SiteSettings => useStory(SLUGS.settings, toSettings);
+export const useHome = (): Home => useStory(SLUGS.home, toHome);
+export const useAbout = (): About => useStory(SLUGS.about, toAbout);
+export const useServices = (): Services => useStory(SLUGS.services, toServices);
+export const useProjects = (): Projects => useStory(SLUGS.projects, toProjects);
+export const useContact = (): Contact => useStory(SLUGS.contact, toContact);
+
+/** A legal page (a story of type "Página"; its slug is the URL). undefined if there is none. */
+export function usePage(slug: string): Page | undefined {
+  const story = useContext(StoriesContext).find((s) => s.slug === slug && s.content.component === "page");
+  const content = story?.content;
+  return useMemo(() => (content ? toPage(content) : undefined), [content]);
+}

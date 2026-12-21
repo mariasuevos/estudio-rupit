@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router";
-import { asset, useSiteSettings } from "../content";
+import { asset, sb, useSiteSettings } from "../content";
 import moon from "../assets/brand/moon.png";
 import moonVertical from "../assets/brand/moon-vertical.png";
 import RichText from "./RichText";
@@ -72,7 +72,7 @@ export default function LogoNav({ variant }: { variant: Variant }) {
             />
           );
           return (
-            <li key={i} className={styles.mark} style={pct(markBox(mark, variant), frame)}>
+            <li key={i} className={styles.mark} style={pct(markBox(mark, variant), frame)} {...sb(item)}>
               {item ? (
                 <Link
                   to={item.href}

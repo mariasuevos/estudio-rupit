@@ -1,8 +1,12 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { copyFileSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { slugify } from "./src/lib/text";
+import { SLUGS, staticPaths, toSettings, type SbStory } from "./src/lib/storyblok";
+
+/** The Storyblok content bundled with the site (npm run content:pull). */
+const stories = (): SbStory[] => JSON.parse(readFileSync(resolve("content/storyblok.json"), "utf8")).stories;
 
 /**
  * The site is a single-page app. So that /sobre-rupit, /servicios… also work when
@@ -14,22 +18,7 @@ function staticRoutes(): Plugin {
     apply: "build",
     closeBundle() {
       const out = resolve("dist");
-      const site = JSON.parse(readFileSync(resolve("content/site.json"), "utf8"));
-      const navSlugs: string[] = (site.nav ?? [])
-        .map((n: { href: string }) => n.href)
-        .filter((h: string) => h.startsWith("/") && h.length > 1)
-        .map((h: string) => h.slice(1));
-      const pageSlugs = readdirSync(resolve("content/pages"))
-        .filter((f) => f.endsWith(".json"))
-        .map((f) => f.replace(/\.json$/, ""));
-      const services = JSON.parse(readFileSync(resolve("content/servicios.json"), "utf8"));
-      const serviceSlugs: string[] = (services.categories ?? []).flatMap(
-        (c: { title: string; subcategories?: { title: string }[] }) => [
-          `servicios/${slugify(c.title)}`,
-          ...(c.subcategories ?? []).map((s) => `servicios/${slugify(c.title)}/${slugify(s.title)}`),
-        ],
-      );
-      for (const slug of new Set([...navSlugs, ...pageSlugs, ...serviceSlugs])) {
+      for (const slug of staticPaths(stories(), slugify)) {
         mkdirSync(resolve(out, slug), { recursive: true });
         copyFileSync(resolve(out, "index.html"), resolve(out, slug, "index.html"));
       }
@@ -38,13 +27,13 @@ function staticRoutes(): Plugin {
   };
 }
 
-/** Site title and description (TinaCMS → Ajustes del sitio) in <head>, for search engines and link previews. */
+/** Site title and description (Storyblok → Ajustes del sitio) in <head>, for search engines and link previews. */
 function siteMeta(): Plugin {
   const escape = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   return {
     name: "site-meta",
     transformIndexHtml(html) {
-      const site = JSON.parse(readFileSync(resolve("content/site.json"), "utf8"));
+      const site = toSettings(stories().find((s) => s.full_slug === SLUGS.settings)?.content ?? {});
       const title = escape(site.title || "estudio rupit");
       const description = escape(site.description || "");
       return html

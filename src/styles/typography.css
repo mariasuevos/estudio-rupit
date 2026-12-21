@@ -77,7 +77,7 @@
 }
 
 /*
- * Formatted text from TinaCMS (components/RichText.tsx): bold, italic, links and three paragraph sizes.
+ * Formatted text from Storyblok (components/RichText.tsx): bold, italic, underline, links and three text sizes.
  * In texts that are already italic, "italic" sets the words upright instead, so it still stands out.
  */
 strong { font-weight: var(--weight-semibold); }

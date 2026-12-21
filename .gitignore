@@ -3,6 +3,5 @@ dist
 .env
 .env.local
 .DS_Store
-# TinaCMS generated files
-public/admin
-tina/__generated__
+# Storyblok migration: files already uploaded (npm run storyblok:setup)
+.storyblok-assets.json

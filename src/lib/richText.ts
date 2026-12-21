@@ -1,23 +1,45 @@
 /*
- * Formatted text edited in TinaCMS ("rich-text" fields: bold, italic, underline, links and three text sizes).
- * Tina has no underline: its "highlight" button is used for it (saved as <mark>…</mark>, shown underlined).
+ * Formatted text edited in Storyblok ("Richtext" fields: bold, italic, underline, links, lists and three text
+ * sizes, chosen in the "Style" menu of the editor's toolbar, for any words).
  *
- * Tina saves it in the JSON files as Markdown ("**bold**", "_italic_", "## big paragraph"…), and inside the
- * visual editor hands it over already parsed, as a tree. The site reads both: the Markdown is turned into
- * the same tree here (only the small subset the editor can produce), so one renderer draws them
- * (components/RichText.tsx). Older plain-text values are valid Markdown too.
+ * Storyblok saves it as a JSON document ({ type: "doc", content: [...] }). It is turned here into a simpler
+ * tree that one renderer draws (components/RichText.tsx). Markdown strings ("**bold**", "## big paragraph"…,
+ * the format of the old TinaCMS content) are still read too: the migration script uses that to convert them.
  */
 
-/** In the editor's tree, underline arrives as `highlight` (Tina's highlight button). */
-export type RichLeaf = { type: "text"; text: string; bold?: boolean; italic?: boolean; underline?: boolean; highlight?: boolean };
+/** Text sizes: the CSS class Storyblok saves (Style menu) → suffix of the class the site uses (rich-lg…). */
+export const SIZE_CLASSES = { "rich-lg": "lg", "rich-md": "md", "rich-sm": "sm" } as const;
+export type Size = (typeof SIZE_CLASSES)[keyof typeof SIZE_CLASSES];
+
+/** In the old TinaCMS tree, underline arrived as `highlight`. */
+export type RichLeaf = {
+  type: "text";
+  text: string;
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+  highlight?: boolean;
+  size?: Size;
+};
 export type RichInline = RichLeaf | { type: "break" } | { type: "a"; url: string; children: RichInline[] };
-/** A paragraph ("p", or "h2"–"h4" for the sizes), or a bulleted list ("ul" → "li" → "lic" → inline). */
+/** A paragraph ("p", or "h2"–"h4" for a whole paragraph's size), or a bulleted list ("ul" → "li" → "lic" → inline). */
 export type RichBlock = { type: string; children?: (RichInline | RichBlock)[] };
 export type RichRoot = { type: "root"; children: RichBlock[] };
-/** A rich-text field: Markdown (saved file) or the editor's tree (live editing). */
-export type RichTextValue = string | RichRoot;
 
-/** Paragraph sizes offered in Tina ("Heading 2/3/4" in its block menu) → CSS class suffix. */
+/** Storyblok's rich-text JSON (only what the site reads). */
+export type SbRichNode = {
+  type: string;
+  text?: string;
+  attrs?: Record<string, unknown>;
+  marks?: { type: string; attrs?: Record<string, unknown> }[];
+  content?: SbRichNode[];
+};
+export type SbRichDoc = { type: "doc"; content?: SbRichNode[] };
+
+/** A rich-text field: Storyblok's JSON, Markdown, or the tree itself. */
+export type RichTextValue = string | RichRoot | SbRichDoc;
+
+/** Whole-paragraph sizes ("##", "###", "####" in Markdown; headings 2–4 in Storyblok) → CSS class suffix. */
 export const SIZES: Record<string, string> = { h2: "lg", h3: "md", h4: "sm" };
 
 /** Markdown → tree. Blocks: paragraphs (blank line between them), "## / ### / ####" sizes and "- " lists. */
@@ -142,7 +164,110 @@ function findClosing(text: string, from: number, marker: string) {
 
 /** The tree of any rich-text value. */
 export const toRichRoot = (value?: RichTextValue | null): RichRoot =>
-  !value ? { type: "root", children: [] } : typeof value === "string" ? parseMarkdown(value) : value;
+  !value
+    ? { type: "root", children: [] }
+    : typeof value === "string"
+      ? parseMarkdown(value)
+      : value.type === "doc"
+        ? fromStoryblok(value)
+        : value;
+
+/* ---------- Storyblok JSON ⇄ tree ---------- */
+
+/** Storyblok's document → tree. Unknown nodes keep their text. */
+export function fromStoryblok(doc: SbRichDoc): RichRoot {
+  const inline = (nodes: SbRichNode[] = []): RichInline[] =>
+    nodes.flatMap((n): RichInline[] => {
+      if (n.type === "hard_break") return [{ type: "break" }];
+      if (n.type !== "text") return inline(n.content);
+      const leaf: RichLeaf = { type: "text", text: n.text ?? "" };
+      let href: string | undefined;
+      for (const m of n.marks ?? []) {
+        if (m.type === "bold") leaf.bold = true;
+        else if (m.type === "italic") leaf.italic = true;
+        else if (m.type === "underline") leaf.underline = true;
+        else if (m.type === "styled" || m.type === "textStyle") {
+          const size = SIZE_CLASSES[String(m.attrs?.class ?? "") as keyof typeof SIZE_CLASSES];
+          if (size) leaf.size = size;
+        } else if (m.type === "link") href = linkHref(m.attrs ?? {});
+      }
+      return href ? [{ type: "a", url: href, children: [leaf] }] : [leaf];
+    });
+  /** Paragraphs inside a list item → one line each. */
+  const itemInline = (item: SbRichNode): RichInline[] =>
+    (item.content ?? []).flatMap((child, i): RichInline[] => [
+      ...(i > 0 ? [{ type: "break" } as RichInline] : []),
+      ...(child.type === "bullet_list" || child.type === "ordered_list"
+        ? (child.content ?? []).flatMap((sub, j) => [...(j > 0 ? [{ type: "break" } as RichInline] : []), ...itemInline(sub)])
+        : inline(child.content)),
+    ]);
+  const blocks = (doc.content ?? []).flatMap((n): RichBlock[] => {
+    if (n.type === "bullet_list" || n.type === "ordered_list") {
+      return [
+        {
+          type: "ul",
+          children: (n.content ?? []).map((item) => ({ type: "li", children: [{ type: "lic", children: itemInline(item) }] })),
+        },
+      ];
+    }
+    const level = Number(n.attrs?.level);
+    const type = n.type === "heading" && SIZES[`h${level}`] ? `h${level}` : "p";
+    return [{ type, children: inline(n.content) }];
+  });
+  return { type: "root", children: blocks };
+}
+
+/** Where a link in Storyblok's editor goes: a web address, an e-mail or a page of the site. */
+function linkHref(attrs: Record<string, unknown>): string {
+  const href = String(attrs.href ?? "");
+  const anchor = attrs.anchor ? `#${attrs.anchor}` : "";
+  if (attrs.linktype === "email") return href.startsWith("mailto:") ? href : `mailto:${href}`;
+  if (attrs.linktype === "story") return (href.startsWith("/") ? href : `/${href}`) + anchor;
+  return href + anchor;
+}
+
+/** Tree → Storyblok's document (to move existing texts into Storyblok). Whole-paragraph sizes become the Style mark. */
+export function toStoryblok(value?: RichTextValue | null): SbRichDoc {
+  const root = toRichRoot(value);
+  const inline = (nodes: RichInline[] = [], size?: string, href?: string): SbRichNode[] =>
+    nodes.flatMap((n): SbRichNode[] => {
+      if (n.type === "break") return [{ type: "hard_break" }];
+      if (n.type === "a") return inline(n.children, size, n.url);
+      if (!n.text) return [];
+      const marks: NonNullable<SbRichNode["marks"]> = [];
+      if (n.bold) marks.push({ type: "bold" });
+      if (n.italic) marks.push({ type: "italic" });
+      if (n.underline || n.highlight) marks.push({ type: "underline" });
+      const cls = n.size ? `rich-${n.size}` : size;
+      if (cls) marks.push({ type: "styled", attrs: { class: cls } });
+      if (href) {
+        const email = href.startsWith("mailto:");
+        marks.push({
+          type: "link",
+          attrs: { href: email ? href.slice(7) : href, linktype: email ? "email" : "url", target: null, uuid: null, anchor: null },
+        });
+      }
+      return [{ type: "text", text: n.text, ...(marks.length ? { marks } : {}) }];
+    });
+  const paragraph = (children: RichInline[], size?: string): SbRichNode => {
+    const content = inline(children, size);
+    return content.length ? { type: "paragraph", content } : { type: "paragraph" };
+  };
+  return {
+    type: "doc",
+    content: root.children.map((block) =>
+      block.type === "ul" || block.type === "ol"
+        ? {
+            type: "bullet_list",
+            content: (block.children as RichBlock[]).map((item) => ({
+              type: "list_item",
+              content: [paragraph(((item.children?.[0] as RichBlock)?.children ?? []) as RichInline[])],
+            })),
+          }
+        : paragraph((block.children ?? []) as RichInline[], SIZES[block.type] && `rich-${SIZES[block.type]}`),
+    ),
+  };
+}
 
 /** True when the field has no visible text (empty, or only empty paragraphs). */
 export function isEmptyRich(value?: RichTextValue | null): boolean {
@@ -158,7 +283,7 @@ export function isEmptyRich(value?: RichTextValue | null): boolean {
 export const firstRich = (...values: (RichTextValue | null | undefined)[]): RichTextValue | undefined =>
   values.find((v) => !isEmptyRich(v)) ?? undefined;
 
-/** The text alone, without formatting (for alt texts, labels in Tina's lists, aria-labels…). */
+/** The text alone, without formatting (for alt texts, aria-labels…). */
 export function richToPlain(value?: RichTextValue | null): string {
   const text = (nodes: unknown[] = []): string =>
     nodes

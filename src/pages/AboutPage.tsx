@@ -1,4 +1,4 @@
-import { useAbout } from "../content";
+import { sb, useAbout } from "../content";
 import Slideshow from "../components/Slideshow";
 import { isEmptyRich } from "../lib/richText";
 import RichText from "../components/RichText";
@@ -13,7 +13,7 @@ import styles from "./AboutPage.module.css";
 export default function AboutPage() {
   const about = useAbout();
   return (
-    <article className={styles.about}>
+    <article className={styles.about} {...sb(about)}>
       <h1 className="visually-hidden">sobre rupit</h1>
 
       <div className={styles.text}>

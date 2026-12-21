@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { useProjects } from "../content";
+import { sb, useProjects } from "../content";
 import PageIntro from "../components/PageIntro";
 import RichText from "../components/RichText";
 import { isEmptyRich, richToPlain } from "../lib/richText";
@@ -35,7 +35,7 @@ export default function ProjectsPage() {
   }, [list]);
 
   return (
-    <article className={`${styles.page} ${layout.className}`}>
+    <article className={`${styles.page} ${layout.className}`} {...sb(projects)}>
       <h1 className="visually-hidden">proyectos</h1>
       <div className={styles.intro}>
         <PageIntro text={projects.intro} />
@@ -45,7 +45,7 @@ export default function ProjectsPage() {
 
       <div className={styles.projects}>
         {list.map((project, p) => (
-          <section key={p} className={styles.project} aria-label={richToPlain(project.title)}>
+          <section key={p} className={styles.project} aria-label={richToPlain(project.title)} {...sb(project)}>
             <Carousel
               photos={project.photos ?? []}
               offset={(p * 0.37) % 1}

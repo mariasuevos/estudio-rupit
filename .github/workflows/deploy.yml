@@ -1,11 +1,14 @@
-# Builds the site (Tina admin + static site) and publishes it to GitHub Pages.
-# Runs on every push to main — including the commits TinaCMS makes when someone saves in /admin.
+# Builds the site and publishes it to GitHub Pages.
+# Runs on every push to main, by hand ("Run workflow"), and once a day so the copy of the Storyblok
+# content bundled with the site stays fresh (the site also loads the latest content live, see src/content.ts).
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
   workflow_dispatch: # "Run workflow" button in the Actions tab
+  schedule:
+    - cron: "17 4 * * *" # every day at 04:17 UTC
 
 permissions:
   contents: read
@@ -31,9 +34,8 @@ jobs:
 
       - run: npm run build
         env:
-          TINA_CLIENT_ID: ${{ secrets.TINA_CLIENT_ID }}
-          TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
-          TINA_BRANCH: main
+          VITE_STORYBLOK_TOKEN: ${{ secrets.VITE_STORYBLOK_TOKEN }}
+          VITE_STORYBLOK_REGION: ${{ vars.VITE_STORYBLOK_REGION }}
           # Site address: mariasuevos.github.io/estudio-rupit/ → "/estudio-rupit/".
           # With a custom domain (estudiorupit.com) change it to "/".
           BASE_PATH: /estudio-rupit/
