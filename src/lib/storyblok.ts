@@ -53,7 +53,8 @@ const isImage = (url: string) => /storyblok\.com\/.*\.(jpe?g|png|webp)$/i.test(u
  */
 export function assetUrl(a?: SbAsset | null): string | undefined {
   if (!a?.filename) return undefined;
-  return isImage(a.filename) ? `${a.filename}/m/` : a.filename;
+  const url = a.filename.startsWith("//") ? `https:${a.filename}` : a.filename; // some come without "https:"
+  return isImage(url) ? `${url}/m/` : url;
 }
 
 /**

@@ -36,12 +36,13 @@ export async function mapi(method, path, body) {
       headers: { Authorization: need("STORYBLOK_PERSONAL_TOKEN"), "Content-Type": "application/json" },
       body: body ? JSON.stringify(body) : undefined,
     });
-    if (res.status === 429 && attempt < 5) {
+    const data = await res.json().catch(() => ({}));
+    // 429 = too many calls (wait and retry), unless Storyblok refuses for another reason (it then sends an error_code)
+    if (res.status === 429 && !data.error_code && attempt < 5) {
       await sleep(1000 * 2 ** attempt);
       continue;
     }
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(`${method} ${path} → ${res.status} ${JSON.stringify(data)}`);
+    if (!res.ok) throw Object.assign(new Error(`${method} ${path} → ${res.status} ${JSON.stringify(data)}`), { code: data.error_code });
     return data;
   }
 }

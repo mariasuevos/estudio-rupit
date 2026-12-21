@@ -1,17 +1,14 @@
 {
   "stories": [
     {
-      "id": 1,
+      "id": 254710012191999,
       "slug": "ajustes",
       "full_slug": "ajustes",
       "content": {
-        "component": "settings",
-        "title": "estudio rupit",
-        "description": "",
         "nav": [
           {
-            "_uid": "081d739b-0e12-41ae-a7f1-ea3ae25a6839",
-            "component": "nav_link",
+            "_uid": "c75830ad-8cbd-4838-8dc6-3bc806a3b2b5",
+            "href": "/sobre-rupit",
             "label": {
               "type": "doc",
               "content": [
@@ -19,18 +16,18 @@
                   "type": "paragraph",
                   "content": [
                     {
-                      "type": "text",
-                      "text": "sobre rupit"
+                      "text": "sobre rupit",
+                      "type": "text"
                     }
                   ]
                 }
               ]
             },
-            "href": "/sobre-rupit"
+            "component": "nav_link"
           },
           {
-            "_uid": "0276fc28-2a22-492b-a2eb-c9af2c54041e",
-            "component": "nav_link",
+            "_uid": "923f05ac-9867-41fa-ad2b-1cdda418bcbd",
+            "href": "/servicios",
             "label": {
               "type": "doc",
               "content": [
@@ -38,18 +35,18 @@
                   "type": "paragraph",
                   "content": [
                     {
-                      "type": "text",
-                      "text": "servicios"
+                      "text": "servicios",
+                      "type": "text"
                     }
                   ]
                 }
               ]
             },
-            "href": "/servicios"
+            "component": "nav_link"
           },
           {
-            "_uid": "6442e97e-0560-433b-93cc-3bef811644db",
-            "component": "nav_link",
+            "_uid": "c2807f17-b024-440f-a6f4-7e0a667897a5",
+            "href": "/proyectos",
             "label": {
               "type": "doc",
               "content": [
@@ -57,18 +54,18 @@
                   "type": "paragraph",
                   "content": [
                     {
-                      "type": "text",
-                      "text": "proyectos"
+                      "text": "proyectos",
+                      "type": "text"
                     }
                   ]
                 }
               ]
             },
-            "href": "/proyectos"
+            "component": "nav_link"
           },
           {
-            "_uid": "67297ebb-de4d-490b-8a99-407eb9098c04",
-            "component": "nav_link",
+            "_uid": "939d01ca-b35e-43d1-b511-dec493505f97",
+            "href": "/contacto",
             "label": {
               "type": "doc",
               "content": [
@@ -76,17 +73,98 @@
                   "type": "paragraph",
                   "content": [
                     {
-                      "type": "text",
-                      "text": "contacto"
+                      "text": "contacto",
+                      "type": "text"
                     }
                   ]
                 }
               ]
             },
-            "href": "/contacto"
+            "component": "nav_link"
           }
         ],
-        "footer_instagram": "@estudio.rupit",
+        "_uid": "f450953c-b430-44ed-9b4e-4482e6a2640d",
+        "title": "estudio rupit",
+        "component": "settings",
+        "description": "",
+        "legal_links": [
+          {
+            "_uid": "0800fdc7-f2fb-43ab-8732-211fbcfd96c7",
+            "href": "/politica-de-privacidad",
+            "label": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Política de privacidad",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "component": "nav_link"
+          },
+          {
+            "_uid": "489aab0d-c409-4e75-8ec5-8319ff71f584",
+            "href": "/politica-de-cookies",
+            "label": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Política de cookies",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "component": "nav_link"
+          },
+          {
+            "_uid": "9a3d3b40-b106-4de3-850d-be609d5b6d00",
+            "href": "/aviso-legal",
+            "label": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Aviso legal",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "component": "nav_link"
+          },
+          {
+            "_uid": "fb8c8c4f-d4f5-4a5b-a51a-f61c309f6a57",
+            "href": "/terminos-y-condiciones",
+            "label": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Términos y condiciones",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "component": "nav_link"
+          }
+        ],
         "footer_email": "estudiorupit@gmail.com",
         "footer_tagline": {
           "type": "doc",
@@ -95,107 +173,50 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Dirección artística y producción"
+                  "text": "Dirección artística y producción",
+                  "type": "text"
                 },
                 {
                   "type": "hard_break"
                 },
                 {
-                  "type": "text",
-                  "text": "de bodas y eventos"
+                  "text": "de bodas y eventos",
+                  "type": "text"
                 }
               ]
             }
           ]
         },
-        "legal_links": [
-          {
-            "_uid": "e54ff0e3-3f94-409d-96a5-025408687093",
-            "component": "nav_link",
-            "label": {
-              "type": "doc",
-              "content": [
-                {
-                  "type": "paragraph",
-                  "content": [
-                    {
-                      "type": "text",
-                      "text": "Política de privacidad"
-                    }
-                  ]
-                }
-              ]
-            },
-            "href": "/politica-de-privacidad"
-          },
-          {
-            "_uid": "c879a610-4e98-4dc7-a5ed-7534e7644eef",
-            "component": "nav_link",
-            "label": {
-              "type": "doc",
-              "content": [
-                {
-                  "type": "paragraph",
-                  "content": [
-                    {
-                      "type": "text",
-                      "text": "Política de cookies"
-                    }
-                  ]
-                }
-              ]
-            },
-            "href": "/politica-de-cookies"
-          },
-          {
-            "_uid": "7e84ce96-870a-4825-a1a1-bb9ed5751be1",
-            "component": "nav_link",
-            "label": {
-              "type": "doc",
-              "content": [
-                {
-                  "type": "paragraph",
-                  "content": [
-                    {
-                      "type": "text",
-                      "text": "Aviso legal"
-                    }
-                  ]
-                }
-              ]
-            },
-            "href": "/aviso-legal"
-          },
-          {
-            "_uid": "8646bcad-5ed5-4959-9a74-a688d6d4cac4",
-            "component": "nav_link",
-            "label": {
-              "type": "doc",
-              "content": [
-                {
-                  "type": "paragraph",
-                  "content": [
-                    {
-                      "type": "text",
-                      "text": "Términos y condiciones"
-                    }
-                  ]
-                }
-              ]
-            },
-            "href": "/terminos-y-condiciones"
-          }
-        ],
-        "_uid": "f65f66af-fae1-4ae1-95c0-1ee906f71b3d"
+        "footer_instagram": "@estudio.rupit"
       }
     },
     {
-      "id": 7,
+      "id": 254710028023044,
       "slug": "aviso-legal",
       "full_slug": "aviso-legal",
       "content": {
-        "component": "page",
+        "_uid": "15e93807-2a15-4298-be0e-547c7e1e27ec",
+        "body": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Contenido pendiente.",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        "image": {
+          "id": null,
+          "alt": "",
+          "focus": "",
+          "filename": "",
+          "fieldtype": "asset"
+        },
         "title": {
           "type": "doc",
           "content": [
@@ -203,8 +224,8 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Aviso legal"
+                  "text": "Aviso legal",
+                  "type": "text"
                 }
               ]
             }
@@ -214,36 +235,15 @@
           "type": "doc",
           "content": []
         },
-        "body": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Contenido pendiente."
-                }
-              ]
-            }
-          ]
-        },
-        "image": {
-          "fieldtype": "asset",
-          "id": null,
-          "filename": "",
-          "alt": "",
-          "focus": ""
-        },
-        "_uid": "e2ca98d0-bec9-46a2-bafc-78c3ef839e0e"
+        "component": "page"
       }
     },
     {
-      "id": 6,
+      "id": 254710025327875,
       "slug": "contacto",
       "full_slug": "contacto",
       "content": {
-        "component": "contact",
+        "_uid": "5a1f68b6-050d-4feb-b9d8-a6891034a977",
         "text": {
           "type": "doc",
           "content": [
@@ -251,15 +251,15 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "MAIL SIEMPRE ABIERTO A CUALQUIER PROPUESTA/"
+                  "text": "MAIL SIEMPRE ABIERTO A CUALQUIER PROPUESTA/",
+                  "type": "text"
                 },
                 {
                   "type": "hard_break"
                 },
                 {
-                  "type": "text",
-                  "text": "FORMULARIO PARA RECIBIR NUESTRO DOSSIER DE BODAS Y EVENTOS"
+                  "text": "FORMULARIO PARA RECIBIR NUESTRO DOSSIER DE BODAS Y EVENTOS",
+                  "type": "text"
                 }
               ]
             },
@@ -267,19 +267,106 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "TRABAJAMOS SIEMPRE CONOCIENDO AL CLIENTE"
+                  "text": "TRABAJAMOS SIEMPRE CONOCIENDO AL CLIENTE",
+                  "type": "text"
                 },
                 {
                   "type": "hard_break"
                 },
                 {
-                  "type": "text",
-                  "text": "PRIMER CONTACTO ESCRITO / SEGUIMIENTO PRESENCIAL O POR VIDEOLLAMADA"
+                  "text": "PRIMER CONTACTO ESCRITO / SEGUIMIENTO PRESENCIAL O POR VIDEOLLAMADA",
+                  "type": "text"
                 }
               ]
             }
           ]
+        },
+        "component": "contact",
+        "dudas_hint": {
+          "type": "doc",
+          "content": []
+        },
+        "email_hint": {
+          "type": "doc",
+          "content": []
+        },
+        "fecha_hint": {
+          "type": "doc",
+          "content": []
+        },
+        "lugar_hint": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "(si se sabe ya finca especificar)",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        "dudas_label": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Cualquier otra duda",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        "email_label": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "E-mail",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        "fecha_label": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Fecha prevista",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        "lugar_label": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Lugar",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        "nombres_hint": {
+          "type": "doc",
+          "content": []
         },
         "submit_label": {
           "type": "doc",
@@ -288,50 +375,8 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Enviar"
-                }
-              ]
-            }
-          ]
-        },
-        "success_message": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "¡Gracias! Os responderemos muy pronto."
-                }
-              ]
-            }
-          ]
-        },
-        "duplicate_message": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Ya hemos recibido esta misma solicitud. Os responderemos muy pronto."
-                }
-              ]
-            }
-          ]
-        },
-        "captcha_message": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Marca la casilla «No soy un robot» para enviar."
+                  "text": "Enviar",
+                  "type": "text"
                 }
               ]
             }
@@ -344,8 +389,8 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "No se ha podido enviar. Inténtalo de nuevo o escríbenos directamente por e-mail."
+                  "text": "No se ha podido enviar. Inténtalo de nuevo o escríbenos directamente por e-mail.",
+                  "type": "text"
                 }
               ]
             }
@@ -358,94 +403,8 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Nombres"
-                }
-              ]
-            }
-          ]
-        },
-        "nombres_hint": {
-          "type": "doc",
-          "content": []
-        },
-        "nombres_placeholder": "Mar y Oskar",
-        "email_label": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "E-mail"
-                }
-              ]
-            }
-          ]
-        },
-        "email_hint": {
-          "type": "doc",
-          "content": []
-        },
-        "email_placeholder": "example@gmail.com",
-        "fecha_label": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Fecha prevista"
-                }
-              ]
-            }
-          ]
-        },
-        "fecha_hint": {
-          "type": "doc",
-          "content": []
-        },
-        "fecha_placeholder": "octubre 2027",
-        "lugar_label": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Lugar"
-                }
-              ]
-            }
-          ]
-        },
-        "lugar_hint": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "(si se sabe ya finca especificar)"
-                }
-              ]
-            }
-          ]
-        },
-        "lugar_placeholder": "Castellón, Valencia",
-        "necesidad_label": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "¿Para qué nos necesitáis?"
+                  "text": "Nombres",
+                  "type": "text"
                 }
               ]
             }
@@ -455,58 +414,300 @@
           "type": "doc",
           "content": []
         },
-        "necesidad_placeholder": "Contadnos para qué nos necesitáis para preparar vuestro día.",
-        "dudas_label": {
+        "captcha_message": {
           "type": "doc",
           "content": [
             {
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Cualquier otra duda"
+                  "text": "Marca la casilla «No soy un robot» para enviar.",
+                  "type": "text"
                 }
               ]
             }
           ]
         },
-        "dudas_hint": {
+        "necesidad_label": {
           "type": "doc",
-          "content": []
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "¿Para qué nos necesitáis?",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        "success_message": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "¡Gracias! Os responderemos muy pronto.",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
         },
         "dudas_placeholder": "Cualquier duda u otra cuestión que queráis comentarnos.",
-        "_uid": "d5f30e39-0864-4ef1-b187-2abcaf4752d3"
+        "duplicate_message": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Ya hemos recibido esta misma solicitud. Os responderemos muy pronto.",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        "email_placeholder": "example@gmail.com",
+        "fecha_placeholder": "octubre 2027",
+        "lugar_placeholder": "Castellón, Valencia",
+        "nombres_placeholder": "Mar y Oskar",
+        "necesidad_placeholder": "Contadnos para qué nos necesitáis para preparar vuestro día."
       }
     },
     {
-      "id": 2,
+      "id": 254706355450977,
       "slug": "home",
       "full_slug": "home",
       "content": {
+        "_uid": "2033a6d8-2a81-4240-b91c-0cd9d8405689",
         "component": "home",
         "hero_image": {
-          "fieldtype": "asset",
-          "id": null,
-          "filename": "/uploads/inicio/mallorca_capilla_0363.jpg",
+          "id": 254709250813236,
           "alt": "",
-          "focus": ""
+          "name": "",
+          "focus": "",
+          "title": "",
+          "filename": "//a.storyblok.com/f/297394123910794/2880x1920/6517cc8e2b/mallorca_capilla_0363.jpg",
+          "copyright": "",
+          "fieldtype": "asset"
         },
         "hero_hover_image": {
-          "fieldtype": "asset",
-          "id": null,
-          "filename": "/uploads/inicio/mallorca_capilla_0363.jpg",
+          "id": 254709250813236,
           "alt": "Mesa puesta frente al mar con una mujer vestida de blanco",
-          "focus": ""
-        },
-        "_uid": "a46e9d53-0766-46da-a620-b902acad2d9b"
+          "name": "",
+          "focus": "",
+          "title": "",
+          "filename": "//a.storyblok.com/f/297394123910794/2880x1920/6517cc8e2b/mallorca_capilla_0363.jpg",
+          "copyright": "",
+          "fieldtype": "asset"
+        }
       }
     },
     {
-      "id": 8,
+      "id": 254710030648581,
       "slug": "politica-de-cookies",
       "full_slug": "politica-de-cookies",
       "content": {
-        "component": "page",
+        "_uid": "7dbb838b-d7e7-4ec4-8e07-2c5519f20404",
+        "body": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Última actualización:",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "text": " 26 de noviembre de 2026.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Esta política explica qué cookies usa esta web, de acuerdo con la Ley 34/2002 de Servicios de la Sociedad de la Información (LSSI) y la guía sobre cookies de la Agencia Española de Protección de Datos.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "1. Qué son las cookies",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "text": "Las cookies son pequeños archivos que una web guarda en vuestro navegador para recordar información entre visitas o para que algunas funciones trabajen correctamente.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "2. Qué cookies usamos",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "text": "En resumen: casi ninguna. Esta web no usa cookies publicitarias ni de seguimiento, ni propias ni de terceros. Por eso no os pedimos que aceptéis cookies al entrar.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Cookies técnicas de seguridad (Google reCAPTCHA). Solo se cargan en la página de contacto, para comprobar que quien envía el formulario es una persona y no un programa automático. Google puede guardar la cookie _GRECAPTCHA, de hasta 6 meses de duración. Si tenéis una sesión iniciada en Google, también puede leer sus propias cookies. Son necesarias para proteger el formulario y están exentas de consentimiento. Podéis consultar cómo trata Google estos datos en policies.google.com/privacy.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Estadísticas de visitas (Umami). Para saber cuántas personas nos visitan y qué páginas les interesan usamos Umami, una herramienta de analítica que no instala cookies ni guarda nada en vuestro dispositivo y que no recoge datos que os identifiquen. Además, respeta la opción «No rastrear» (Do Not Track) de vuestro navegador.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "3. Cómo gestionar o eliminar las cookies",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "text": "Podéis bloquear o borrar las cookies desde la configuración de vuestro navegador:",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Chrome: Configuración → Privacidad y seguridad → Cookies de terceros.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Safari: Ajustes → Privacidad.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Firefox: Ajustes → Privacidad y seguridad.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Edge: Configuración → Cookies y permisos del sitio.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Si bloqueáis las cookies de reCAPTCHA, puede que el formulario de contacto no funcione. En ese caso podéis escribirnos directamente a estudiorupit@gmail.com.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "4. Cambios en esta política",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "text": "Si en el futuro añadimos herramientas que usen otras cookies, actualizaremos esta página y, cuando sea obligatorio, os pediremos el consentimiento antes de instalarlas.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Para cualquier duda podéis escribirnos a estudiorupit@gmail.com. Más información sobre el tratamiento de vuestros datos en nuestra Política de privacidad.",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        "image": {
+          "id": null,
+          "alt": "",
+          "focus": "",
+          "filename": "",
+          "fieldtype": "asset"
+        },
         "title": {
           "type": "doc",
           "content": [
@@ -514,8 +715,8 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Política de cookies"
+                  "text": "Política de cookies",
+                  "type": "text"
                 }
               ]
             }
@@ -525,210 +726,342 @@
           "type": "doc",
           "content": []
         },
-        "body": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Última actualización:",
-                  "marks": [
-                    {
-                      "type": "bold"
-                    }
-                  ]
-                },
-                {
-                  "type": "text",
-                  "text": " 26 de noviembre de 2026."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Esta política explica qué cookies usa esta web, de acuerdo con la Ley 34/2002 de Servicios de la Sociedad de la Información (LSSI) y la guía sobre cookies de la Agencia Española de Protección de Datos."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "1. Qué son las cookies",
-                  "marks": [
-                    {
-                      "type": "bold"
-                    }
-                  ]
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "type": "text",
-                  "text": "Las cookies son pequeños archivos que una web guarda en vuestro navegador para recordar información entre visitas o para que algunas funciones trabajen correctamente."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "2. Qué cookies usamos",
-                  "marks": [
-                    {
-                      "type": "bold"
-                    }
-                  ]
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "type": "text",
-                  "text": "En resumen: casi ninguna. Esta web no usa cookies publicitarias ni de seguimiento, ni propias ni de terceros. Por eso no os pedimos que aceptéis cookies al entrar."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Cookies técnicas de seguridad (Google reCAPTCHA). Solo se cargan en la página de contacto, para comprobar que quien envía el formulario es una persona y no un programa automático. Google puede guardar la cookie _GRECAPTCHA, de hasta 6 meses de duración. Si tenéis una sesión iniciada en Google, también puede leer sus propias cookies. Son necesarias para proteger el formulario y están exentas de consentimiento. Podéis consultar cómo trata Google estos datos en policies.google.com/privacy."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Estadísticas de visitas (Umami). Para saber cuántas personas nos visitan y qué páginas les interesan usamos Umami, una herramienta de analítica que no instala cookies ni guarda nada en vuestro dispositivo y que no recoge datos que os identifiquen. Además, respeta la opción «No rastrear» (Do Not Track) de vuestro navegador."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "3. Cómo gestionar o eliminar las cookies",
-                  "marks": [
-                    {
-                      "type": "bold"
-                    }
-                  ]
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "type": "text",
-                  "text": "Podéis bloquear o borrar las cookies desde la configuración de vuestro navegador:"
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Chrome: Configuración → Privacidad y seguridad → Cookies de terceros."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Safari: Ajustes → Privacidad."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Firefox: Ajustes → Privacidad y seguridad."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Edge: Configuración → Cookies y permisos del sitio."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Si bloqueáis las cookies de reCAPTCHA, puede que el formulario de contacto no funcione. En ese caso podéis escribirnos directamente a estudiorupit@gmail.com."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "4. Cambios en esta política",
-                  "marks": [
-                    {
-                      "type": "bold"
-                    }
-                  ]
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "type": "text",
-                  "text": "Si en el futuro añadimos herramientas que usen otras cookies, actualizaremos esta página y, cuando sea obligatorio, os pediremos el consentimiento antes de instalarlas."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Para cualquier duda podéis escribirnos a estudiorupit@gmail.com. Más información sobre el tratamiento de vuestros datos en nuestra Política de privacidad."
-                }
-              ]
-            }
-          ]
-        },
-        "image": {
-          "fieldtype": "asset",
-          "id": null,
-          "filename": "",
-          "alt": "",
-          "focus": ""
-        },
-        "_uid": "8a37895e-67e8-4bbe-8d00-4388ce9ef48d"
+        "component": "page"
       }
     },
     {
-      "id": 9,
+      "id": 254710032831750,
       "slug": "politica-de-privacidad",
       "full_slug": "politica-de-privacidad",
       "content": {
-        "component": "page",
+        "_uid": "65d61959-ee8a-4ef9-96a2-1273e861a9fa",
+        "body": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Última actualización:",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "text": " 26 de noviembre de 2026.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "En estudio rupit nos tomamos en serio vuestra privacidad. Aquí explicamos qué datos personales tratamos cuando visitáis esta web o nos escribís, para qué los usamos y qué derechos tenéis, de acuerdo con el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD).",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "1. Responsable del tratamiento",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "text": "Titular: [NOMBRE Y APELLIDOS O RAZÓN SOCIAL]",
+                  "type": "text"
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "text": "NIF: [NIF]",
+                  "type": "text"
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "text": "Dirección: [DIRECCIÓN POSTAL]",
+                  "type": "text"
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "text": "E-mail: estudiorupit@gmail.com",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "2. Qué datos tratamos",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "text": "Formulario de contacto: los nombres, el e-mail, la fecha y el lugar previstos del evento y lo que nos contéis en los campos de mensaje. Os pedimos que no incluyáis datos sensibles (salud, creencias, etc.) que no sean necesarios.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "E-mails que nos enviéis directamente: vuestra dirección de correo y el contenido del mensaje.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Navegación: estadísticas de visitas anónimas y agregadas (páginas vistas, país, tipo de dispositivo, navegador y web de procedencia). No identifican a ninguna persona y no usan cookies.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "3. Para qué los usamos y con qué base legal",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "text": "Responder a vuestra solicitud, preparar un presupuesto y, si lo contratáis, organizar vuestro evento. La base legal es la aplicación de medidas precontractuales a petición vuestra y, en su caso, la ejecución del contrato (art. 6.1.b RGPD).",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Proteger el formulario frente a envíos automáticos y spam mediante reCAPTCHA. La base legal es nuestro interés legítimo en la seguridad de la web (art. 6.1.f RGPD).",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Conocer de forma anónima cómo se usa la web para mejorarla. Al no tratarse datos personales identificables, no se requiere consentimiento.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "No usamos vuestros datos para enviar publicidad ni tomamos decisiones automatizadas sobre vosotros.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "4. Cuánto tiempo los conservamos",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "text": "Las solicitudes que no terminan en contratación se conservan como máximo un año para poder atender consultas posteriores y después se eliminan. Si contratáis nuestros servicios, conservaremos los datos mientras dure la relación y, después, durante los plazos que exigen las obligaciones legales (por ejemplo, fiscales y contables).",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "5. Con quién los compartimos",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "text": "No vendemos ni cedemos vuestros datos. Solo acceden a ellos los proveedores que necesitamos para que la web funcione, que actúan como encargados del tratamiento:",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "EmailJS: envía los mensajes del formulario a nuestro correo.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Google (Gmail y reCAPTCHA): correo electrónico y protección antispam del formulario.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Umami: estadísticas de visitas anónimas, sin cookies.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "GitHub Pages: alojamiento de la web. Como cualquier servidor, puede registrar de forma técnica la dirección IP de las visitas.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. En ese caso lo hacen con garantías adecuadas, como el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo aprobadas por la Comisión Europea.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "6. Vuestros derechos",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "text": "Podéis pedirnos en cualquier momento el acceso a vuestros datos, su rectificación o supresión, la limitación u oposición a su tratamiento y su portabilidad. Basta con escribir a estudiorupit@gmail.com indicando qué derecho queréis ejercer.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Si consideráis que no hemos tratado vuestros datos correctamente, podéis presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "7. Menores de edad",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "text": "Esta web está dirigida a personas mayores de 14 años. Si sois menores, no nos enviéis datos sin el consentimiento de vuestros padres o tutores.",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "8. Cambios en esta política",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "text": "Podemos actualizar esta política si cambia la web o la normativa. Publicaremos siempre la versión vigente en esta página, con su fecha de actualización.",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        "image": {
+          "id": null,
+          "alt": "",
+          "focus": "",
+          "filename": "",
+          "fieldtype": "asset"
+        },
         "title": {
           "type": "doc",
           "content": [
@@ -736,8 +1069,8 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Política de privacidad"
+                  "text": "Política de privacidad",
+                  "type": "text"
                 }
               ]
             }
@@ -747,350 +1080,22 @@
           "type": "doc",
           "content": []
         },
-        "body": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Última actualización:",
-                  "marks": [
-                    {
-                      "type": "bold"
-                    }
-                  ]
-                },
-                {
-                  "type": "text",
-                  "text": " 26 de noviembre de 2026."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "En estudio rupit nos tomamos en serio vuestra privacidad. Aquí explicamos qué datos personales tratamos cuando visitáis esta web o nos escribís, para qué los usamos y qué derechos tenéis, de acuerdo con el Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD)."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "1. Responsable del tratamiento",
-                  "marks": [
-                    {
-                      "type": "bold"
-                    }
-                  ]
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "type": "text",
-                  "text": "Titular: [NOMBRE Y APELLIDOS O RAZÓN SOCIAL]"
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "type": "text",
-                  "text": "NIF: [NIF]"
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "type": "text",
-                  "text": "Dirección: [DIRECCIÓN POSTAL]"
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "type": "text",
-                  "text": "E-mail: estudiorupit@gmail.com"
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "2. Qué datos tratamos",
-                  "marks": [
-                    {
-                      "type": "bold"
-                    }
-                  ]
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "type": "text",
-                  "text": "Formulario de contacto: los nombres, el e-mail, la fecha y el lugar previstos del evento y lo que nos contéis en los campos de mensaje. Os pedimos que no incluyáis datos sensibles (salud, creencias, etc.) que no sean necesarios."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "E-mails que nos enviéis directamente: vuestra dirección de correo y el contenido del mensaje."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Navegación: estadísticas de visitas anónimas y agregadas (páginas vistas, país, tipo de dispositivo, navegador y web de procedencia). No identifican a ninguna persona y no usan cookies."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "3. Para qué los usamos y con qué base legal",
-                  "marks": [
-                    {
-                      "type": "bold"
-                    }
-                  ]
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "type": "text",
-                  "text": "Responder a vuestra solicitud, preparar un presupuesto y, si lo contratáis, organizar vuestro evento. La base legal es la aplicación de medidas precontractuales a petición vuestra y, en su caso, la ejecución del contrato (art. 6.1.b RGPD)."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Proteger el formulario frente a envíos automáticos y spam mediante reCAPTCHA. La base legal es nuestro interés legítimo en la seguridad de la web (art. 6.1.f RGPD)."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Conocer de forma anónima cómo se usa la web para mejorarla. Al no tratarse datos personales identificables, no se requiere consentimiento."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "No usamos vuestros datos para enviar publicidad ni tomamos decisiones automatizadas sobre vosotros."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "4. Cuánto tiempo los conservamos",
-                  "marks": [
-                    {
-                      "type": "bold"
-                    }
-                  ]
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "type": "text",
-                  "text": "Las solicitudes que no terminan en contratación se conservan como máximo un año para poder atender consultas posteriores y después se eliminan. Si contratáis nuestros servicios, conservaremos los datos mientras dure la relación y, después, durante los plazos que exigen las obligaciones legales (por ejemplo, fiscales y contables)."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "5. Con quién los compartimos",
-                  "marks": [
-                    {
-                      "type": "bold"
-                    }
-                  ]
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "type": "text",
-                  "text": "No vendemos ni cedemos vuestros datos. Solo acceden a ellos los proveedores que necesitamos para que la web funcione, que actúan como encargados del tratamiento:"
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "EmailJS: envía los mensajes del formulario a nuestro correo."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Google (Gmail y reCAPTCHA): correo electrónico y protección antispam del formulario."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Umami: estadísticas de visitas anónimas, sin cookies."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "GitHub Pages: alojamiento de la web. Como cualquier servidor, puede registrar de forma técnica la dirección IP de las visitas."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. En ese caso lo hacen con garantías adecuadas, como el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo aprobadas por la Comisión Europea."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "6. Vuestros derechos",
-                  "marks": [
-                    {
-                      "type": "bold"
-                    }
-                  ]
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "type": "text",
-                  "text": "Podéis pedirnos en cualquier momento el acceso a vuestros datos, su rectificación o supresión, la limitación u oposición a su tratamiento y su portabilidad. Basta con escribir a estudiorupit@gmail.com indicando qué derecho queréis ejercer."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Si consideráis que no hemos tratado vuestros datos correctamente, podéis presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es)."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "7. Menores de edad",
-                  "marks": [
-                    {
-                      "type": "bold"
-                    }
-                  ]
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "type": "text",
-                  "text": "Esta web está dirigida a personas mayores de 14 años. Si sois menores, no nos enviéis datos sin el consentimiento de vuestros padres o tutores."
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "8. Cambios en esta política",
-                  "marks": [
-                    {
-                      "type": "bold"
-                    }
-                  ]
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "type": "text",
-                  "text": "Podemos actualizar esta política si cambia la web o la normativa. Publicaremos siempre la versión vigente en esta página, con su fecha de actualización."
-                }
-              ]
-            }
-          ]
-        },
-        "image": {
-          "fieldtype": "asset",
-          "id": null,
-          "filename": "",
-          "alt": "",
-          "focus": ""
-        },
-        "_uid": "2ab012c7-4641-42eb-b6d3-8457bb2e45d3"
+        "component": "page"
       }
     },
     {
-      "id": 5,
+      "id": 254710022739202,
       "slug": "proyectos",
       "full_slug": "proyectos",
       "content": {
-        "component": "projects",
+        "_uid": "89110c0d-906b-4f47-ab04-68eaf456b044",
         "intro": {
           "type": "doc",
           "content": []
         },
         "projects": [
           {
-            "_uid": "83fae37f-6953-45ed-87ed-47b37be36f73",
-            "component": "project",
+            "_uid": "19fd7488-f0db-4a1f-a13c-6058a07f02b3",
             "title": {
               "type": "doc",
               "content": [
@@ -1098,8 +1103,8 @@
                   "type": "paragraph",
                   "content": [
                     {
-                      "type": "text",
-                      "text": "M&A [julio 2026 - finca privada] · ETÉREO · ÍNTIMO · ATREVIDO save the date · invitaciones · misales · diseño y confección del vestido de la novia · dirección de arte · fotografía propia"
+                      "text": "M&A [julio 2026 - finca privada] · ETÉREO · ÍNTIMO · ATREVIDO save the date · invitaciones · misales · diseño y confección del vestido de la novia · dirección de arte · fotografía propia",
+                      "type": "text"
                     }
                   ]
                 }
@@ -1107,87 +1112,120 @@
             },
             "photos": [
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-1/mar-de-luna-1-10.jpg",
+                "id": 254709551902015,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/81c934085f/mar-de-luna-1-10.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-1/mar-de-luna-1-7.jpg",
+                "id": 254709558566208,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/69beb53424/mar-de-luna-1-7.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/mallorca_capilla_0127.jpg",
+                "id": 254709565504833,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/4000x6000/5865daf891/mallorca_capilla_0127.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/mallorca_capilla_0179.jpg",
+                "id": 254709582351682,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/6000x4000/68bf5ffc0b/mallorca_capilla_0179.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/estudiorupit_pruebasmallorca-96.PNG",
+                "id": 254709272526134,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/5184x2920/ddefe8e90a/estudiorupit_pruebasmallorca-96.PNG",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/estudiorupit_pruebasmallorca-100.PNG",
+                "id": 254709596958019,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/2920x5184/86bc0b321d/estudiorupit_pruebasmallorca-100.PNG",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/mallorca_capilla_0149.jpg",
+                "id": 254709606194500,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/5638x3822/a7339a9d05/mallorca_capilla_0149.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/mallorca_capilla_0295.jpg",
+                "id": 254709615926597,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/4000x6000/769f7976e3/mallorca_capilla_0295.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-1/mallorca_capilla_0360.jpg",
+                "id": 254709628587334,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/2880x1920/13027c4aba/mallorca_capilla_0360.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/misal-acordeon_rupit_cielo.jpg",
+                "id": 254709637381447,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1839x1034/93fc497f28/misal-acordeon_rupit_cielo.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/mallorca_capilla_0292.jpg",
+                "id": 254709666889032,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/6000x4000/ec4acf5685/mallorca_capilla_0292.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               }
-            ]
+            ],
+            "component": "project"
           },
           {
-            "_uid": "10e2dd25-e47b-42cf-809b-6f80f140890b",
-            "component": "project",
+            "_uid": "e59154af-04ee-4cac-a150-95501b59ce27",
             "title": {
               "type": "doc",
               "content": [
@@ -1195,8 +1233,8 @@
                   "type": "paragraph",
                   "content": [
                     {
-                      "type": "text",
-                      "text": "D&G [mayo 2026 - Mallorca] · MINIMAL · PERSONAL · MAR dirección de arte · diseño y creación de la vajilla de los novios · diseño y confección del vestido de la novia · fotografía propia"
+                      "text": "D&G [mayo 2026 - Mallorca] · MINIMAL · PERSONAL · MAR dirección de arte · diseño y creación de la vajilla de los novios · diseño y confección del vestido de la novia · fotografía propia",
+                      "type": "text"
                     }
                   ]
                 }
@@ -1204,101 +1242,140 @@
             },
             "photos": [
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/SDP1582-MAR-DE-LUNA-1-14-en-tamaño-grande.png",
+                "id": 254709686353225,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/861x1280/20de7defda/sdp1582-mar-de-luna-1-14-en-tamano-grande.png",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-2/mar-de-luna-1-23.jpg",
+                "id": 254709692853581,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/b5178d562c/mar-de-luna-1-23.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-2/mar-de-luna-1-36.jpg",
+                "id": 254709699886414,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/e4ccdc62fd/mar-de-luna-1-36.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/mallorca_mar_0653-2.jpg",
+                "id": 254709706521936,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/6000x4000/c8b0d52bec/mallorca_mar_0653-2.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/mallorca_mar_0627-2.jpg",
+                "id": 254709714820433,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/6000x4000/7561fbe2cb/mallorca_mar_0627-2.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/SDP1582-MAR-DE-LUNA-1-29-en-tama%C3%B1o-grande.png",
+                "id": 254710123158960,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/70206c13f0/sdp1582-mar-de-luna-1-29-en-tamano-grande.png",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/mallorca_mar_0589-2-Duplicado.jpg",
+                "id": 254709724175699,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/6000x4000/89e25dac15/mallorca_mar_0589-2-duplicado.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/mallorca_mar_0591-2.jpg",
+                "id": 254709730848084,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/6000x4000/95c9d78312/mallorca_mar_0591-2.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/estudiorupit_pruebasmallorca-5.JPG",
+                "id": 254709739621717,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/65d99ee3ea/estudiorupit_pruebasmallorca-5.JPG",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/mallorca_mar_0524-Duplicado.jpg",
+                "id": 254709746167126,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/5994x3996/a30de680c4/mallorca_mar_0524-duplicado.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/mallorca_mar_0699-2-2.jpg",
+                "id": 254709754543447,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/5964x3976/56619334e0/mallorca_mar_0699-2-2.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/mallorca_mar_0700-2-2.jpg",
+                "id": 254709763206488,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/5995x3997/904bfd7e33/mallorca_mar_0700-2-2.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/estudiorupit_mockupPlato.JPG",
+                "id": 254709771324761,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/3024x4032/7ea8a9cdb9/estudiorupit_mockupplato.JPG",
+                "copyright": "",
+                "fieldtype": "asset"
               }
-            ]
+            ],
+            "component": "project"
           },
           {
-            "_uid": "61ce717f-ee88-41a5-8fb1-6f9bfef597a1",
-            "component": "project",
+            "_uid": "67b5daad-edfe-4c0b-a142-47a5f8b3d588",
             "title": {
               "type": "doc",
               "content": [
@@ -1306,8 +1383,8 @@
                   "type": "paragraph",
                   "content": [
                     {
-                      "type": "text",
-                      "text": "J&S [abril 2026 - Menorca] · RURAL · RÚSTICO · TRADICIONAL  dirección de arte · diseño escénico y display de mesa, seatingplan y photocall · minutas · meseros · marcasitios · fotografía propias"
+                      "text": "J&S [abril 2026 - Menorca] · RURAL · RÚSTICO · TRADICIONAL  dirección de arte · diseño escénico y display de mesa, seatingplan y photocall · minutas · meseros · marcasitios · fotografía propias",
+                      "type": "text"
                     }
                   ]
                 }
@@ -1315,87 +1392,120 @@
             },
             "photos": [
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/mockup-prueba.png",
+                "id": 254709782977882,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/5184x2920/8b68bca4b3/mockup-prueba.png",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-3/mar-de-luna-3-18.jpg",
+                "id": 254709797846364,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/8d029575a8/mar-de-luna-3-18.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-3/mar-de-luna-3-24.jpg",
+                "id": 254709804285277,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/32ccf40869/mar-de-luna-3-24.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-3/mar-de-luna-3-23.jpg",
+                "id": 254709810167135,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/e398f86238/mar-de-luna-3-23.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-3/mar-de-luna-3-29.jpg",
+                "id": 254709823978870,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/92e674cdfb/mar-de-luna-3-29.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/estudiorupit_bodacampo-4.JPG",
+                "id": 254709830618488,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/4199x2505/2f4351b2d4/estudiorupit_bodacampo-4.JPG",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/estudiorupit_bodacampo-2.JPG",
+                "id": 254709838757242,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/4639x3962/3034385269/estudiorupit_bodacampo-2.JPG",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/estudiorupit_bodacampo-3.JPG",
+                "id": 254709846089083,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/6000x4000/14f8bf63d0/estudiorupit_bodacampo-3.JPG",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/mallorca_campo_0817_almendra.jpg",
+                "id": 254709855731068,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/6000x3610/930cc78968/mallorca_campo_0817_almendra.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/estudiorupit_bodacampo-5.JPG",
+                "id": 254709866847613,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/4517x3388/5f4df80969/estudiorupit_bodacampo-5.JPG",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/mallorca_campo_0650.jpg",
+                "id": 254709873438078,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/4000x6000/67efb65c43/mallorca_campo_0650.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               }
-            ]
+            ],
+            "component": "project"
           },
           {
-            "_uid": "e7ee3f49-b3d3-4411-818d-d3953a6e31ac",
-            "component": "project",
+            "_uid": "cbc698a0-234d-4351-9883-7725a08bba8b",
             "title": {
               "type": "doc",
               "content": [
@@ -1403,8 +1513,8 @@
                   "type": "paragraph",
                   "content": [
                     {
-                      "type": "text",
-                      "text": "L&N [octubre 2026 - Granada] · ANDALUCÍA · VIBRANTE · CLÁSICO  invitaciones · meseros · minutas · marcasitios · diseño de mesas · diseño photocall y fondo ·  fotografía propia"
+                      "text": "L&N [octubre 2026 - Granada] · ANDALUCÍA · VIBRANTE · CLÁSICO  invitaciones · meseros · minutas · marcasitios · diseño de mesas · diseño photocall y fondo ·  fotografía propia",
+                      "type": "text"
                     }
                   ]
                 }
@@ -1412,80 +1522,110 @@
             },
             "photos": [
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-5/mar-de-luna-2-10.jpg",
+                "id": 254709881572735,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/8351dfa492/mar-de-luna-2-10.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-5/mar-de-luna-2-18.jpg",
+                "id": 254709887401344,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/861x1280/2fdac64f10/mar-de-luna-2-18.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-5/mar-de-luna-2-19.jpg",
+                "id": 254709893062018,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/f863420d1d/mar-de-luna-2-19.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-5/mar-de-luna-2-21.jpg",
+                "id": 254709898947972,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/7f9c6fc4e5/mar-de-luna-2-21.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-5/mar-de-luna-2-9.jpg",
+                "id": 254709905022342,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/4634efac6e/mar-de-luna-2-9.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/estudiorupit_bodagrana.JPG",
+                "id": 254709911018888,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/6000x4000/49edca5c71/estudiorupit_bodagrana.JPG",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/estudiorupit_bodagrana-2.JPG",
+                "id": 254709918096781,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/3845x5767/305f311538/estudiorupit_bodagrana-2.JPG",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/estudiorupit_bodagrana-3.JPG",
+                "id": 254709925363087,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/4000x6000/a5d1fe5c42/estudiorupit_bodagrana-3.JPG",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/estudiorupit_mockupGranada-16.JPG",
+                "id": 254709931945361,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/5184x2920/63faa285db/estudiorupit_mockupgranada-16.JPG",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/estudiorupit_mockupGranada-20.JPG",
+                "id": 254709938339220,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/3888x3888/fa75f049bb/estudiorupit_mockupgranada-20.JPG",
+                "copyright": "",
+                "fieldtype": "asset"
               }
-            ]
+            ],
+            "component": "project"
           },
           {
-            "_uid": "ffa2f593-f37e-4d74-b7d4-b3ea016b5475",
-            "component": "project",
+            "_uid": "a477e37d-858a-4243-98f2-8318b499ea7e",
             "title": {
               "type": "doc",
               "content": [
@@ -1493,8 +1633,8 @@
                   "type": "paragraph",
                   "content": [
                     {
-                      "type": "text",
-                      "text": "EVENTO PRIVADO [septiembre 2026 - Madrid] · CAMPESTRE · SOBREMESA · VIDRERÍA diseño de mesa · dirección de arte · minutas · marcasitios · fotografía propia"
+                      "text": "EVENTO PRIVADO [septiembre 2026 - Madrid] · CAMPESTRE · SOBREMESA · VIDRERÍA diseño de mesa · dirección de arte · minutas · marcasitios · fotografía propia",
+                      "type": "text"
                     }
                   ]
                 }
@@ -1502,567 +1642,616 @@
             },
             "photos": [
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-4/mar-de-luna-2-1.jpg",
+                "id": 254709945122198,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/a802f5411f/mar-de-luna-2-1.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-4/mar-de-luna-2-2.jpg",
+                "id": 254709950959000,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/2425adfb2f/mar-de-luna-2-2.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-4/mar-de-luna-2-3.jpg",
+                "id": 254709957717403,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/e046d3b000/mar-de-luna-2-3.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-4/mar-de-luna-2-5.jpg",
+                "id": 254709964008861,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/06ed11376d/mar-de-luna-2-5.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/proyecto-4/mar-de-luna-2-6.jpg",
+                "id": 254709970242975,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/1280x861/d7731a1600/mar-de-luna-2-6.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/marcasitios_sobremesa_11.jpg",
+                "id": 254709976616353,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/5184x2920/f4a5c5d86f/marcasitios_sobremesa_11.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/minuta_sobremesa_4.png",
+                "id": 254709985295781,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/4969x2799/3135d7d370/minuta_sobremesa_4.png",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/minuta_sobremesa_3.png",
+                "id": 254709995130285,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/4000x5448/9e48c0d81d/minuta_sobremesa_3.png",
+                "copyright": "",
+                "fieldtype": "asset"
               },
               {
-                "fieldtype": "asset",
-                "id": null,
-                "filename": "/uploads/proyectos/marcasitios_sobremesa_9.jpg",
+                "id": 254710004153775,
                 "alt": "",
-                "focus": ""
+                "name": "",
+                "focus": "",
+                "title": "",
+                "filename": "//a.storyblok.com/f/297394123910794/5698x3799/0efe5825e6/marcasitios_sobremesa_9.jpg",
+                "copyright": "",
+                "fieldtype": "asset"
               }
-            ]
+            ],
+            "component": "project"
           }
         ],
-        "_uid": "9caeea53-6a14-43b7-bb1f-e6f79144aa4f"
+        "component": "projects"
       }
     },
     {
-      "id": 4,
+      "id": 254710019732737,
       "slug": "servicios",
       "full_slug": "servicios",
       "content": {
+        "_uid": "48075d89-741b-4ed7-8f81-18c232677ecc",
+        "media": [],
         "component": "services",
-        "media": [
-          {
-            "fieldtype": "asset",
-            "id": null,
-            "filename": "/uploads/servicios/animacion_web_1.mov",
-            "alt": "",
-            "focus": ""
-          }
-        ],
         "categories": [
           {
-            "_uid": "09b85b87-c7b1-4df2-83e4-c3057f647420",
-            "component": "service_category",
+            "_uid": "01e8f349-e58a-4b32-af75-409078f3721d",
             "title": "Papelería",
+            "photos": [],
+            "options": [
+              {
+                "_uid": "734269fe-bf84-4991-a95d-5584c1650aec",
+                "title": "Save the date",
+                "photos": [
+                  {
+                    "_uid": "724717f8-fc35-4f9f-be9d-f2e10cb2a4ec",
+                    "image": {
+                      "id": 254709519543610,
+                      "alt": "",
+                      "name": "",
+                      "focus": "",
+                      "title": "",
+                      "filename": "//a.storyblok.com/f/297394123910794/1280x861/dfbb9717de/mar-de-luna-3-22.jpg",
+                      "copyright": "",
+                      "fieldtype": "asset"
+                    },
+                    "caption": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "text": "Save the Date",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "component": "photo"
+                  },
+                  {
+                    "_uid": "87c5397d-b379-4302-bb5b-e466d29235e3",
+                    "image": {
+                      "id": 254709530250555,
+                      "alt": "",
+                      "name": "",
+                      "focus": "",
+                      "title": "",
+                      "filename": "//a.storyblok.com/f/297394123910794/1280x861/fce010ed7d/mar-de-luna-3-18.jpg",
+                      "copyright": "",
+                      "fieldtype": "asset"
+                    },
+                    "caption": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "text": "Save the Date",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "component": "photo"
+                  }
+                ],
+                "component": "service_option",
+                "description": {
+                  "type": "doc",
+                  "content": []
+                },
+                "description_on_phones": true
+              },
+              {
+                "_uid": "c2eeb898-3942-4775-a9be-4dafb37698da",
+                "title": "Invitaciones",
+                "photos": [
+                  {
+                    "_uid": "0d60673d-3271-4754-a546-5ca36869045b",
+                    "image": {
+                      "id": 254709530250555,
+                      "alt": "",
+                      "name": "",
+                      "focus": "",
+                      "title": "",
+                      "filename": "//a.storyblok.com/f/297394123910794/1280x861/fce010ed7d/mar-de-luna-3-18.jpg",
+                      "copyright": "",
+                      "fieldtype": "asset"
+                    },
+                    "caption": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "text": "Invitaciones",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "component": "photo"
+                  },
+                  {
+                    "_uid": "45a297fa-de97-47f8-ad1e-c90c677de03e",
+                    "image": {
+                      "id": 254709538200893,
+                      "alt": "",
+                      "name": "",
+                      "focus": "",
+                      "title": "",
+                      "filename": "//a.storyblok.com/f/297394123910794/1280x861/90e90eda65/mar-de-luna-1-23.jpg",
+                      "copyright": "",
+                      "fieldtype": "asset"
+                    },
+                    "caption": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "text": "Invitaciones",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "component": "photo"
+                  }
+                ],
+                "component": "service_option",
+                "description": {
+                  "type": "doc",
+                  "content": []
+                },
+                "description_on_phones": true
+              },
+              {
+                "_uid": "d1839063-2e7f-47b5-b45f-74f20a84321f",
+                "title": "Misales",
+                "photos": [
+                  {
+                    "_uid": "cfff60b3-fc8a-463f-b5d6-be8eef7dc011",
+                    "image": {
+                      "id": 254709538200893,
+                      "alt": "",
+                      "name": "",
+                      "focus": "",
+                      "title": "",
+                      "filename": "//a.storyblok.com/f/297394123910794/1280x861/90e90eda65/mar-de-luna-1-23.jpg",
+                      "copyright": "",
+                      "fieldtype": "asset"
+                    },
+                    "caption": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "text": "Misales",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "component": "photo"
+                  },
+                  {
+                    "_uid": "379682f4-a7fa-4627-b96f-4001796b94cd",
+                    "image": {
+                      "id": 254709519543610,
+                      "alt": "",
+                      "name": "",
+                      "focus": "",
+                      "title": "",
+                      "filename": "//a.storyblok.com/f/297394123910794/1280x861/dfbb9717de/mar-de-luna-3-22.jpg",
+                      "copyright": "",
+                      "fieldtype": "asset"
+                    },
+                    "caption": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "text": "Misales",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "component": "photo"
+                  }
+                ],
+                "component": "service_option",
+                "description": {
+                  "type": "doc",
+                  "content": []
+                },
+                "description_on_phones": true
+              },
+              {
+                "_uid": "2556fe88-4b59-485b-aa0e-542fa979a216",
+                "title": "Seating plan",
+                "photos": [
+                  {
+                    "_uid": "f3058980-a923-4baf-8425-e5b5e6048013",
+                    "image": {
+                      "id": 254709519543610,
+                      "alt": "",
+                      "name": "",
+                      "focus": "",
+                      "title": "",
+                      "filename": "//a.storyblok.com/f/297394123910794/1280x861/dfbb9717de/mar-de-luna-3-22.jpg",
+                      "copyright": "",
+                      "fieldtype": "asset"
+                    },
+                    "caption": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "text": "Seating Plan",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "component": "photo"
+                  },
+                  {
+                    "_uid": "09c7ff80-772e-40ad-80e9-0ca68d0ddf6c",
+                    "image": {
+                      "id": 254709530250555,
+                      "alt": "",
+                      "name": "",
+                      "focus": "",
+                      "title": "",
+                      "filename": "//a.storyblok.com/f/297394123910794/1280x861/fce010ed7d/mar-de-luna-3-18.jpg",
+                      "copyright": "",
+                      "fieldtype": "asset"
+                    },
+                    "caption": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "text": "Seating Plan",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "component": "photo"
+                  }
+                ],
+                "component": "service_option",
+                "description": {
+                  "type": "doc",
+                  "content": []
+                },
+                "description_on_phones": true
+              },
+              {
+                "_uid": "ff054c52-8db0-4e3d-8a98-c7b0a8b0e106",
+                "title": "Meseros",
+                "photos": [
+                  {
+                    "_uid": "a01bea47-2c3c-479d-95d9-c6d7840bb3ba",
+                    "image": {
+                      "id": 254709530250555,
+                      "alt": "",
+                      "name": "",
+                      "focus": "",
+                      "title": "",
+                      "filename": "//a.storyblok.com/f/297394123910794/1280x861/fce010ed7d/mar-de-luna-3-18.jpg",
+                      "copyright": "",
+                      "fieldtype": "asset"
+                    },
+                    "caption": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "text": "Meseros",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "component": "photo"
+                  },
+                  {
+                    "_uid": "9f5c0eaf-218c-4fbe-8c7c-2078a340609d",
+                    "image": {
+                      "id": 254709538200893,
+                      "alt": "",
+                      "name": "",
+                      "focus": "",
+                      "title": "",
+                      "filename": "//a.storyblok.com/f/297394123910794/1280x861/90e90eda65/mar-de-luna-1-23.jpg",
+                      "copyright": "",
+                      "fieldtype": "asset"
+                    },
+                    "caption": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "text": "Meseros",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "component": "photo"
+                  }
+                ],
+                "component": "service_option",
+                "description": {
+                  "type": "doc",
+                  "content": []
+                },
+                "description_on_phones": true
+              },
+              {
+                "_uid": "052e97b8-8253-423f-a9bc-4aa3fc72aea9",
+                "title": "Minutas",
+                "photos": [
+                  {
+                    "_uid": "ea4d86ab-9ef3-48b7-8b65-2e804906d510",
+                    "image": {
+                      "id": 254709538200893,
+                      "alt": "",
+                      "name": "",
+                      "focus": "",
+                      "title": "",
+                      "filename": "//a.storyblok.com/f/297394123910794/1280x861/90e90eda65/mar-de-luna-1-23.jpg",
+                      "copyright": "",
+                      "fieldtype": "asset"
+                    },
+                    "caption": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "text": "Minutas",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "component": "photo"
+                  },
+                  {
+                    "_uid": "04ab3ad8-8a74-4619-872b-b212d4b1f9d0",
+                    "image": {
+                      "id": 254709519543610,
+                      "alt": "",
+                      "name": "",
+                      "focus": "",
+                      "title": "",
+                      "filename": "//a.storyblok.com/f/297394123910794/1280x861/dfbb9717de/mar-de-luna-3-22.jpg",
+                      "copyright": "",
+                      "fieldtype": "asset"
+                    },
+                    "caption": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "text": "Minutas",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "component": "photo"
+                  }
+                ],
+                "component": "service_option",
+                "description": {
+                  "type": "doc",
+                  "content": []
+                },
+                "description_on_phones": true
+              },
+              {
+                "_uid": "70ab8b39-187a-4a46-a494-64df216946fc",
+                "title": "Marcasitios",
+                "photos": [
+                  {
+                    "_uid": "6e4e43a1-aa7b-438e-b7df-f7cda21192ac",
+                    "image": {
+                      "id": 254709519543610,
+                      "alt": "",
+                      "name": "",
+                      "focus": "",
+                      "title": "",
+                      "filename": "//a.storyblok.com/f/297394123910794/1280x861/dfbb9717de/mar-de-luna-3-22.jpg",
+                      "copyright": "",
+                      "fieldtype": "asset"
+                    },
+                    "caption": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "text": "Marcasitios",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "component": "photo"
+                  },
+                  {
+                    "_uid": "85937ae4-3296-4cd7-83e8-a71fc8624348",
+                    "image": {
+                      "id": 254709530250555,
+                      "alt": "",
+                      "name": "",
+                      "focus": "",
+                      "title": "",
+                      "filename": "//a.storyblok.com/f/297394123910794/1280x861/fce010ed7d/mar-de-luna-3-18.jpg",
+                      "copyright": "",
+                      "fieldtype": "asset"
+                    },
+                    "caption": {
+                      "type": "doc",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "text": "Marcasitios",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "component": "photo"
+                  }
+                ],
+                "component": "service_option",
+                "description": {
+                  "type": "doc",
+                  "content": []
+                },
+                "description_on_phones": true
+              }
+            ],
+            "component": "service_category",
             "description": {
               "type": "doc",
               "content": []
             },
-            "description_on_phones": true,
-            "photos": [],
             "options_info_only": false,
-            "options": [
-              {
-                "_uid": "aef4222e-d4ed-481a-b8d0-25e0fc63c89c",
-                "component": "service_option",
-                "title": "Save the date",
-                "description": {
-                  "type": "doc",
-                  "content": []
-                },
-                "description_on_phones": true,
-                "photos": [
-                  {
-                    "_uid": "35d2dc4f-8137-41d6-8167-eb4f8f0bc7c2",
-                    "component": "photo",
-                    "image": {
-                      "fieldtype": "asset",
-                      "id": null,
-                      "filename": "/uploads/servicios/mar-de-luna-3-22.jpg",
-                      "alt": "",
-                      "focus": ""
-                    },
-                    "caption": {
-                      "type": "doc",
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": "Save the Date"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "_uid": "d724acdb-7aba-4e7c-8699-70de242ec54a",
-                    "component": "photo",
-                    "image": {
-                      "fieldtype": "asset",
-                      "id": null,
-                      "filename": "/uploads/servicios/mar-de-luna-3-18.jpg",
-                      "alt": "",
-                      "focus": ""
-                    },
-                    "caption": {
-                      "type": "doc",
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": "Save the Date"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              {
-                "_uid": "539c74c5-9810-4edd-8bed-558cd92322fd",
-                "component": "service_option",
-                "title": "Invitaciones",
-                "description": {
-                  "type": "doc",
-                  "content": []
-                },
-                "description_on_phones": true,
-                "photos": [
-                  {
-                    "_uid": "83c64787-11cc-49d4-8185-121c4f128716",
-                    "component": "photo",
-                    "image": {
-                      "fieldtype": "asset",
-                      "id": null,
-                      "filename": "/uploads/servicios/mar-de-luna-3-18.jpg",
-                      "alt": "",
-                      "focus": ""
-                    },
-                    "caption": {
-                      "type": "doc",
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": "Invitaciones"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "_uid": "80cfc202-2710-46de-9176-b1756f5eb1aa",
-                    "component": "photo",
-                    "image": {
-                      "fieldtype": "asset",
-                      "id": null,
-                      "filename": "/uploads/servicios/mar-de-luna-1-23.jpg",
-                      "alt": "",
-                      "focus": ""
-                    },
-                    "caption": {
-                      "type": "doc",
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": "Invitaciones"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              {
-                "_uid": "e4b7a74f-659c-49d8-af9f-937e24ec13a9",
-                "component": "service_option",
-                "title": "Misales",
-                "description": {
-                  "type": "doc",
-                  "content": []
-                },
-                "description_on_phones": true,
-                "photos": [
-                  {
-                    "_uid": "94f17bed-ee6e-4939-b94b-055f6db8aa22",
-                    "component": "photo",
-                    "image": {
-                      "fieldtype": "asset",
-                      "id": null,
-                      "filename": "/uploads/servicios/mar-de-luna-1-23.jpg",
-                      "alt": "",
-                      "focus": ""
-                    },
-                    "caption": {
-                      "type": "doc",
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": "Misales"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "_uid": "9faf3e30-a987-4a01-a88c-3b200280a001",
-                    "component": "photo",
-                    "image": {
-                      "fieldtype": "asset",
-                      "id": null,
-                      "filename": "/uploads/servicios/mar-de-luna-3-22.jpg",
-                      "alt": "",
-                      "focus": ""
-                    },
-                    "caption": {
-                      "type": "doc",
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": "Misales"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              {
-                "_uid": "2c6eaa45-c782-4cfd-b90d-4a71d621f9e2",
-                "component": "service_option",
-                "title": "Seating plan",
-                "description": {
-                  "type": "doc",
-                  "content": []
-                },
-                "description_on_phones": true,
-                "photos": [
-                  {
-                    "_uid": "fb1c5dae-24e7-451c-8028-8c05d19f8309",
-                    "component": "photo",
-                    "image": {
-                      "fieldtype": "asset",
-                      "id": null,
-                      "filename": "/uploads/servicios/mar-de-luna-3-22.jpg",
-                      "alt": "",
-                      "focus": ""
-                    },
-                    "caption": {
-                      "type": "doc",
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": "Seating Plan"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "_uid": "052d64c5-a2e4-440f-9665-8732a22bcf1e",
-                    "component": "photo",
-                    "image": {
-                      "fieldtype": "asset",
-                      "id": null,
-                      "filename": "/uploads/servicios/mar-de-luna-3-18.jpg",
-                      "alt": "",
-                      "focus": ""
-                    },
-                    "caption": {
-                      "type": "doc",
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": "Seating Plan"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              {
-                "_uid": "3fda2f2c-786c-41f7-bf8a-ae72bd66be99",
-                "component": "service_option",
-                "title": "Meseros",
-                "description": {
-                  "type": "doc",
-                  "content": []
-                },
-                "description_on_phones": true,
-                "photos": [
-                  {
-                    "_uid": "3bca1263-53a3-44ba-8044-a59269ca13b7",
-                    "component": "photo",
-                    "image": {
-                      "fieldtype": "asset",
-                      "id": null,
-                      "filename": "/uploads/servicios/mar-de-luna-3-18.jpg",
-                      "alt": "",
-                      "focus": ""
-                    },
-                    "caption": {
-                      "type": "doc",
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": "Meseros"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "_uid": "2398e6b4-2aa4-4be5-a023-05a0b379ddce",
-                    "component": "photo",
-                    "image": {
-                      "fieldtype": "asset",
-                      "id": null,
-                      "filename": "/uploads/servicios/mar-de-luna-1-23.jpg",
-                      "alt": "",
-                      "focus": ""
-                    },
-                    "caption": {
-                      "type": "doc",
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": "Meseros"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              {
-                "_uid": "ae6061ba-b761-484f-9ed1-5ef2d678309e",
-                "component": "service_option",
-                "title": "Minutas",
-                "description": {
-                  "type": "doc",
-                  "content": []
-                },
-                "description_on_phones": true,
-                "photos": [
-                  {
-                    "_uid": "65f11d8b-43f1-44a4-b36d-71266122e595",
-                    "component": "photo",
-                    "image": {
-                      "fieldtype": "asset",
-                      "id": null,
-                      "filename": "/uploads/servicios/mar-de-luna-1-23.jpg",
-                      "alt": "",
-                      "focus": ""
-                    },
-                    "caption": {
-                      "type": "doc",
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": "Minutas"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "_uid": "59bf56d6-cc7b-4fb4-a333-c96f3ce10b5c",
-                    "component": "photo",
-                    "image": {
-                      "fieldtype": "asset",
-                      "id": null,
-                      "filename": "/uploads/servicios/mar-de-luna-3-22.jpg",
-                      "alt": "",
-                      "focus": ""
-                    },
-                    "caption": {
-                      "type": "doc",
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": "Minutas"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              {
-                "_uid": "bd831897-5c12-4513-9898-748538172f56",
-                "component": "service_option",
-                "title": "Marcasitios",
-                "description": {
-                  "type": "doc",
-                  "content": []
-                },
-                "description_on_phones": true,
-                "photos": [
-                  {
-                    "_uid": "500d87ca-c126-4aee-a002-1d8246bc545a",
-                    "component": "photo",
-                    "image": {
-                      "fieldtype": "asset",
-                      "id": null,
-                      "filename": "/uploads/servicios/mar-de-luna-3-22.jpg",
-                      "alt": "",
-                      "focus": ""
-                    },
-                    "caption": {
-                      "type": "doc",
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": "Marcasitios"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "_uid": "656d40e3-6521-4867-a4f4-68eb3fb96df0",
-                    "component": "photo",
-                    "image": {
-                      "fieldtype": "asset",
-                      "id": null,
-                      "filename": "/uploads/servicios/mar-de-luna-3-18.jpg",
-                      "alt": "",
-                      "focus": ""
-                    },
-                    "caption": {
-                      "type": "doc",
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "content": [
-                            {
-                              "type": "text",
-                              "text": "Marcasitios"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  }
-                ]
-              }
-            ]
+            "description_on_phones": true
           },
           {
-            "_uid": "05f07482-ac4e-4adf-bbfb-281c3d5de40f",
-            "component": "service_category",
+            "_uid": "6e098ab3-6ef7-4c2f-a501-b1368b9e1f9a",
             "title": "Escenografía",
-            "description": {
-              "type": "doc",
-              "content": [
-                {
-                  "type": "paragraph",
-                  "content": [
-                    {
-                      "type": "text",
-                      "text": "La escenografía o “set design” implica la creación de una atmósfera coherente y cuidada a través de la combinación de diversos elementos [mobiliario, iluminación, flores, textiles, etc.]"
-                    }
-                  ]
-                }
-              ]
-            },
-            "description_on_phones": false,
             "photos": [
               {
-                "_uid": "2a4fe756-2bf2-44e2-b782-655fe8979454",
-                "component": "photo",
+                "_uid": "fc6b21db-1606-4bb4-865d-af29723cb852",
                 "image": {
-                  "fieldtype": "asset",
-                  "id": null,
-                  "filename": "/uploads/servicios/mar-de-luna-3-18.jpg",
+                  "id": 254709530250555,
                   "alt": "",
-                  "focus": ""
+                  "name": "",
+                  "focus": "",
+                  "title": "",
+                  "filename": "//a.storyblok.com/f/297394123910794/1280x861/fce010ed7d/mar-de-luna-3-18.jpg",
+                  "copyright": "",
+                  "fieldtype": "asset"
                 },
                 "caption": {
                   "type": "doc",
@@ -2071,23 +2260,26 @@
                       "type": "paragraph",
                       "content": [
                         {
-                          "type": "text",
-                          "text": "Escenografía"
+                          "text": "Escenografía",
+                          "type": "text"
                         }
                       ]
                     }
                   ]
-                }
+                },
+                "component": "photo"
               },
               {
-                "_uid": "5626ba56-e2f7-4f76-8edc-39597d0b09a1",
-                "component": "photo",
+                "_uid": "1cc5a18b-a32e-4e05-b0e9-bdb4460e595a",
                 "image": {
-                  "fieldtype": "asset",
-                  "id": null,
-                  "filename": "/uploads/servicios/mar-de-luna-1-23.jpg",
+                  "id": 254709538200893,
                   "alt": "",
-                  "focus": ""
+                  "name": "",
+                  "focus": "",
+                  "title": "",
+                  "filename": "//a.storyblok.com/f/297394123910794/1280x861/90e90eda65/mar-de-luna-1-23.jpg",
+                  "copyright": "",
+                  "fieldtype": "asset"
                 },
                 "caption": {
                   "type": "doc",
@@ -2096,23 +2288,26 @@
                       "type": "paragraph",
                       "content": [
                         {
-                          "type": "text",
-                          "text": "Escenografía"
+                          "text": "Escenografía",
+                          "type": "text"
                         }
                       ]
                     }
                   ]
-                }
+                },
+                "component": "photo"
               },
               {
-                "_uid": "34a2d5f1-62fb-449e-96a7-a6be90b60716",
-                "component": "photo",
+                "_uid": "5b90fdf3-2a23-41aa-9f92-239a078df04a",
                 "image": {
-                  "fieldtype": "asset",
-                  "id": null,
-                  "filename": "/uploads/servicios/mar-de-luna-3-22.jpg",
+                  "id": 254709519543610,
                   "alt": "",
-                  "focus": ""
+                  "name": "",
+                  "focus": "",
+                  "title": "",
+                  "filename": "//a.storyblok.com/f/297394123910794/1280x861/dfbb9717de/mar-de-luna-3-22.jpg",
+                  "copyright": "",
+                  "fieldtype": "asset"
                 },
                 "caption": {
                   "type": "doc",
@@ -2121,89 +2316,216 @@
                       "type": "paragraph",
                       "content": [
                         {
-                          "type": "text",
-                          "text": "Escenografía"
+                          "text": "Escenografía",
+                          "type": "text"
                         }
                       ]
                     }
                   ]
-                }
+                },
+                "component": "photo"
               }
             ],
-            "options_info_only": true,
             "options": [
               {
-                "_uid": "2bbea4a9-0902-459b-bd8b-2a8050936db4",
-                "component": "service_option",
+                "_uid": "17b907b1-10b8-4200-a085-7ab3cf39d1bc",
                 "title": "Diseño de mesas y banquete",
+                "photos": [],
+                "component": "service_option",
                 "description": {
                   "type": "doc",
                   "content": []
                 },
-                "description_on_phones": true,
-                "photos": []
+                "description_on_phones": true
               },
               {
-                "_uid": "57c59880-4ebb-40d1-b112-753cc494cb45",
-                "component": "service_option",
+                "_uid": "47ecaacc-dc5a-4513-a0ca-352cef561462",
                 "title": "Escenografía de ceremonia",
+                "photos": [],
+                "component": "service_option",
                 "description": {
                   "type": "doc",
                   "content": []
                 },
-                "description_on_phones": true,
-                "photos": []
+                "description_on_phones": true
               },
               {
-                "_uid": "6feb8253-8211-49ee-9fb5-7d75bcf6383b",
-                "component": "service_option",
+                "_uid": "0fda5d28-e795-4cf0-a36a-6632de344885",
                 "title": "Photocalls y fondos",
+                "photos": [],
+                "component": "service_option",
                 "description": {
                   "type": "doc",
                   "content": []
                 },
-                "description_on_phones": true,
-                "photos": []
+                "description_on_phones": true
               },
               {
-                "_uid": "cf4d8862-9675-4f50-8e28-4ccd5e08338e",
-                "component": "service_option",
+                "_uid": "2ebb64ea-7a70-485f-ba28-174e258826a5",
                 "title": "Seating plan",
+                "photos": [],
+                "component": "service_option",
                 "description": {
                   "type": "doc",
                   "content": []
                 },
-                "description_on_phones": true,
-                "photos": []
+                "description_on_phones": true
               },
               {
-                "_uid": "faea9c3a-c26e-418e-b493-f2ef1712d8bf",
-                "component": "service_option",
+                "_uid": "d84e1642-4c10-4502-a75a-06c188899378",
                 "title": "Diseño de entradas y espacios",
+                "photos": [],
+                "component": "service_option",
                 "description": {
                   "type": "doc",
                   "content": []
                 },
-                "description_on_phones": true,
-                "photos": []
+                "description_on_phones": true
               },
               {
-                "_uid": "525e23c3-a86d-4612-97cc-b53c751f2222",
-                "component": "service_option",
+                "_uid": "9cfe8594-39d7-4fd7-b786-f8918b71d4e0",
                 "title": "Draping y decoración textil",
+                "photos": [],
+                "component": "service_option",
                 "description": {
                   "type": "doc",
                   "content": []
                 },
-                "description_on_phones": true,
-                "photos": []
+                "description_on_phones": true
               }
-            ]
+            ],
+            "component": "service_category",
+            "description": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "La escenografía o “set design” implica la creación de una atmósfera coherente y cuidada a través de la combinación de diversos elementos [mobiliario, iluminación, flores, textiles, etc.]",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "options_info_only": true,
+            "description_on_phones": false
           },
           {
-            "_uid": "788ca2c3-fb27-478e-be4a-f39674491bf1",
-            "component": "service_category",
+            "_uid": "841e5b09-55fa-4948-a8c6-4778032f81b7",
             "title": "Dirección de arte",
+            "photos": [
+              {
+                "_uid": "27491410-5898-4abf-911b-29f2206711ad",
+                "image": {
+                  "id": 254709519543610,
+                  "alt": "",
+                  "name": "",
+                  "focus": "",
+                  "title": "",
+                  "filename": "//a.storyblok.com/f/297394123910794/1280x861/dfbb9717de/mar-de-luna-3-22.jpg",
+                  "copyright": "",
+                  "fieldtype": "asset"
+                },
+                "caption": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "text": "Dirección de arte",
+                          "type": "text"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "component": "photo"
+              },
+              {
+                "_uid": "6f6b18ea-0dc9-4d60-b5b7-216382a8c0d1",
+                "image": {
+                  "id": 254709530250555,
+                  "alt": "",
+                  "name": "",
+                  "focus": "",
+                  "title": "",
+                  "filename": "//a.storyblok.com/f/297394123910794/1280x861/fce010ed7d/mar-de-luna-3-18.jpg",
+                  "copyright": "",
+                  "fieldtype": "asset"
+                },
+                "caption": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "text": "Dirección de arte",
+                          "type": "text"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "component": "photo"
+              },
+              {
+                "_uid": "95a9bc02-198a-488c-aaed-412863569b17",
+                "image": {
+                  "id": 254709538200893,
+                  "alt": "",
+                  "name": "",
+                  "focus": "",
+                  "title": "",
+                  "filename": "//a.storyblok.com/f/297394123910794/1280x861/90e90eda65/mar-de-luna-1-23.jpg",
+                  "copyright": "",
+                  "fieldtype": "asset"
+                },
+                "caption": {
+                  "type": "doc",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "text": "Dirección de arte",
+                          "type": "text"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "component": "photo"
+              }
+            ],
+            "options": [
+              {
+                "_uid": "60c7c21a-aae9-4c09-a456-7676503cb264",
+                "title": "Brandbook",
+                "photos": [],
+                "component": "service_option",
+                "description": {
+                  "type": "doc",
+                  "content": []
+                },
+                "description_on_phones": true
+              },
+              {
+                "_uid": "d1124717-09f5-4715-ad58-3f789016ec11",
+                "title": "Diseño integral de eventos",
+                "photos": [],
+                "component": "service_option",
+                "description": {
+                  "type": "doc",
+                  "content": []
+                },
+                "description_on_phones": true
+              }
+            ],
+            "component": "service_category",
             "description": {
               "type": "doc",
               "content": [
@@ -2211,8 +2533,8 @@
                   "type": "paragraph",
                   "content": [
                     {
-                      "type": "text",
-                      "text": "La guía de todo proyecto creativo."
+                      "text": "La guía de todo proyecto creativo.",
+                      "type": "text"
                     }
                   ]
                 },
@@ -2220,160 +2542,31 @@
                   "type": "paragraph",
                   "content": [
                     {
-                      "type": "text",
-                      "text": "La dirección artística permite diseñar propuestas coherentes tanto narrativa como visualmente, donde todos los elementos están relacionados entre sí con el fin de compartir un mensaje o historia."
+                      "text": "La dirección artística permite diseñar propuestas coherentes tanto narrativa como visualmente, donde todos los elementos están relacionados entre sí con el fin de compartir un mensaje o historia.",
+                      "type": "text"
                     }
                   ]
                 }
               ]
             },
-            "description_on_phones": true,
-            "photos": [
-              {
-                "_uid": "37627bfb-100e-46d8-b87a-5d77cb662c0b",
-                "component": "photo",
-                "image": {
-                  "fieldtype": "asset",
-                  "id": null,
-                  "filename": "/uploads/servicios/mar-de-luna-3-22.jpg",
-                  "alt": "",
-                  "focus": ""
-                },
-                "caption": {
-                  "type": "doc",
-                  "content": [
-                    {
-                      "type": "paragraph",
-                      "content": [
-                        {
-                          "type": "text",
-                          "text": "Dirección de arte"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              },
-              {
-                "_uid": "ba40093d-4fc5-4258-a2eb-9baf347a31d3",
-                "component": "photo",
-                "image": {
-                  "fieldtype": "asset",
-                  "id": null,
-                  "filename": "/uploads/servicios/mar-de-luna-3-18.jpg",
-                  "alt": "",
-                  "focus": ""
-                },
-                "caption": {
-                  "type": "doc",
-                  "content": [
-                    {
-                      "type": "paragraph",
-                      "content": [
-                        {
-                          "type": "text",
-                          "text": "Dirección de arte"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              },
-              {
-                "_uid": "1e1a9501-8d4b-44f2-8bf2-eb4195938d35",
-                "component": "photo",
-                "image": {
-                  "fieldtype": "asset",
-                  "id": null,
-                  "filename": "/uploads/servicios/mar-de-luna-1-23.jpg",
-                  "alt": "",
-                  "focus": ""
-                },
-                "caption": {
-                  "type": "doc",
-                  "content": [
-                    {
-                      "type": "paragraph",
-                      "content": [
-                        {
-                          "type": "text",
-                          "text": "Dirección de arte"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
             "options_info_only": true,
-            "options": [
-              {
-                "_uid": "9adbad38-7f48-4710-9599-b330ddb84dfc",
-                "component": "service_option",
-                "title": "Brandbook",
-                "description": {
-                  "type": "doc",
-                  "content": []
-                },
-                "description_on_phones": true,
-                "photos": []
-              },
-              {
-                "_uid": "e4b65757-afd1-400e-93f0-6f90977e1c9d",
-                "component": "service_option",
-                "title": "Diseño integral de eventos",
-                "description": {
-                  "type": "doc",
-                  "content": []
-                },
-                "description_on_phones": true,
-                "photos": []
-              }
-            ]
+            "description_on_phones": true
           },
           {
-            "_uid": "9fee56cf-f5d2-4c2f-a1bd-feb0c2ae5065",
-            "component": "service_category",
+            "_uid": "9aca70ba-8776-42b4-80ae-65b3d2068487",
             "title": "Diseño gráfico",
-            "description": {
-              "type": "doc",
-              "content": [
-                {
-                  "type": "paragraph",
-                  "content": [
-                    {
-                      "type": "text",
-                      "text": "Diversos diseños visuales"
-                    },
-                    {
-                      "type": "hard_break"
-                    },
-                    {
-                      "type": "text",
-                      "text": "para marcas, empresas y eventos"
-                    },
-                    {
-                      "type": "hard_break"
-                    },
-                    {
-                      "type": "text",
-                      "text": "[público y privado]"
-                    }
-                  ]
-                }
-              ]
-            },
-            "description_on_phones": true,
             "photos": [
               {
-                "_uid": "c4299209-eff5-498a-8175-0a30d43f65e9",
-                "component": "photo",
+                "_uid": "448eb261-4c85-4728-a4e1-ffd19cb61806",
                 "image": {
-                  "fieldtype": "asset",
-                  "id": null,
-                  "filename": "/uploads/servicios/diseño-menú.jpg",
+                  "id": 254709545266494,
                   "alt": "",
-                  "focus": ""
+                  "name": "",
+                  "focus": "",
+                  "title": "",
+                  "filename": "//a.storyblok.com/f/297394123910794/1417x2362/4c423b66ab/diseno-menu.jpg",
+                  "copyright": "",
+                  "fieldtype": "asset"
                 },
                 "caption": {
                   "type": "doc",
@@ -2382,72 +2575,81 @@
                       "type": "paragraph",
                       "content": [
                         {
-                          "type": "text",
-                          "text": "diseño gráfico menú semanal"
+                          "text": "diseño gráfico menú semanal",
+                          "type": "text"
                         }
                       ]
                     }
                   ]
-                }
+                },
+                "component": "photo"
               }
             ],
-            "options_info_only": true,
             "options": [
               {
-                "_uid": "9325f208-7060-46b7-96e5-9488caf7936d",
-                "component": "service_option",
+                "_uid": "03d861c1-8a07-4494-8cda-10bdd73db25a",
                 "title": "Cartelería de restauración y eventos",
+                "photos": [],
+                "component": "service_option",
                 "description": {
                   "type": "doc",
                   "content": []
                 },
-                "description_on_phones": true,
-                "photos": []
+                "description_on_phones": true
               },
               {
-                "_uid": "e15beb54-644a-48c5-bbd0-7d63644fc317",
-                "component": "service_option",
+                "_uid": "5a5af475-13f5-4b8e-860d-15b370372cef",
                 "title": "Packaging",
+                "photos": [],
+                "component": "service_option",
                 "description": {
                   "type": "doc",
                   "content": []
                 },
-                "description_on_phones": true,
-                "photos": []
+                "description_on_phones": true
               }
-            ]
+            ],
+            "component": "service_category",
+            "description": {
+              "type": "doc",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Diversos diseños visuales",
+                      "type": "text"
+                    },
+                    {
+                      "type": "hard_break"
+                    },
+                    {
+                      "text": "para marcas, empresas y eventos",
+                      "type": "text"
+                    },
+                    {
+                      "type": "hard_break"
+                    },
+                    {
+                      "text": "[público y privado]",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            "options_info_only": true,
+            "description_on_phones": true
           }
-        ],
-        "_uid": "d62289dd-8fe6-4529-9b3b-7ce3b4b184f4"
+        ]
       }
     },
     {
-      "id": 3,
+      "id": 254710017115392,
       "slug": "sobre-rupit",
       "full_slug": "sobre-rupit",
       "content": {
-        "component": "about",
-        "heading": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Rupit es un estudio creativo "
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "type": "text",
-                  "text": "que busca maneras personalizadas de contar historias"
-                }
-              ]
-            }
-          ]
-        },
+        "_uid": "7ffe2867-cab9-4995-858f-6471959c336c",
         "intro": {
           "type": "doc",
           "content": [
@@ -2455,8 +2657,8 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Integramos diseño gráfico y escenográfico para construir proyectos de dirección artística para bodas y eventos."
+                  "text": "Integramos diseño gráfico y escenográfico para construir proyectos de dirección artística para bodas y eventos.",
+                  "type": "text"
                 }
               ]
             },
@@ -2464,8 +2666,8 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Apostamos por un lenguaje sencillo, orgánico y cotidiano."
+                  "text": "Apostamos por un lenguaje sencillo, orgánico y cotidiano.",
+                  "type": "text"
                 }
               ]
             },
@@ -2473,8 +2675,8 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Partiendo de su base como artistas y diseñadoras, Mar de Luna y Jimena Sierra abordan cada proyecto desde una mirada propia, buscando maneras de crear alejadas de soluciones estandarizadas."
+                  "text": "Partiendo de su base como artistas y diseñadoras, Mar de Luna y Jimena Sierra abordan cada proyecto desde una mirada propia, buscando maneras de crear alejadas de soluciones estandarizadas.",
+                  "type": "text"
                 }
               ]
             }
@@ -2487,13 +2689,67 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Abiertas siempre a cualquier proyecto o idea."
+                  "text": "Abiertas siempre a cualquier proyecto o idea.",
+                  "type": "text"
                 }
               ]
             }
           ]
         },
+        "gallery": [
+          {
+            "id": 254709262175541,
+            "alt": "",
+            "name": "",
+            "focus": "2644x1256:2645x1257",
+            "title": "",
+            "filename": "//a.storyblok.com/f/297394123910794/5184x2920/4803f6ccbc/estudiorupit_pruebasmallorca-98.PNG",
+            "copyright": "",
+            "fieldtype": "asset"
+          },
+          {
+            "id": 254709272526134,
+            "alt": "",
+            "name": "",
+            "focus": "",
+            "title": "",
+            "filename": "//a.storyblok.com/f/297394123910794/5184x2920/ddefe8e90a/estudiorupit_pruebasmallorca-96.PNG",
+            "copyright": "",
+            "fieldtype": "asset"
+          },
+          {
+            "id": 254709281213751,
+            "alt": "",
+            "name": "",
+            "focus": "1918x2219:1919x2220",
+            "title": "",
+            "filename": "//a.storyblok.com/f/297394123910794/5184x2920/3b47e959ab/estudiorupit_pruebasmallorca-54.PNG",
+            "copyright": "",
+            "fieldtype": "asset"
+          }
+        ],
+        "heading": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Rupit es un estudio creativo ",
+                  "type": "text"
+                },
+                {
+                  "type": "hard_break"
+                },
+                {
+                  "text": "que busca maneras personalizadas de contar historias",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        "component": "about",
         "name_left": {
           "type": "doc",
           "content": []
@@ -2501,39 +2757,36 @@
         "name_right": {
           "type": "doc",
           "content": []
-        },
-        "gallery": [
-          {
-            "fieldtype": "asset",
-            "id": null,
-            "filename": "/uploads/sobre-rupit/estudiorupit_pruebasmallorca-98.PNG",
-            "alt": "",
-            "focus": ""
-          },
-          {
-            "fieldtype": "asset",
-            "id": null,
-            "filename": "/uploads/proyectos/estudiorupit_pruebasmallorca-96.PNG",
-            "alt": "",
-            "focus": ""
-          },
-          {
-            "fieldtype": "asset",
-            "id": null,
-            "filename": "/uploads/sobre-rupit/estudiorupit_pruebasmallorca-54.PNG",
-            "alt": "",
-            "focus": ""
-          }
-        ],
-        "_uid": "28f586a5-5815-497a-96c6-e0a992c24085"
+        }
       }
     },
     {
-      "id": 10,
+      "id": 254710035121415,
       "slug": "terminos-y-condiciones",
       "full_slug": "terminos-y-condiciones",
       "content": {
-        "component": "page",
+        "_uid": "5a0385a1-28dc-4c6f-9438-82398473c3ad",
+        "body": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "text": "Contenido pendiente.",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        },
+        "image": {
+          "id": null,
+          "alt": "",
+          "focus": "",
+          "filename": "",
+          "fieldtype": "asset"
+        },
         "title": {
           "type": "doc",
           "content": [
@@ -2541,8 +2794,8 @@
               "type": "paragraph",
               "content": [
                 {
-                  "type": "text",
-                  "text": "Términos y condiciones"
+                  "text": "Términos y condiciones",
+                  "type": "text"
                 }
               ]
             }
@@ -2552,28 +2805,7 @@
           "type": "doc",
           "content": []
         },
-        "body": {
-          "type": "doc",
-          "content": [
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "Contenido pendiente."
-                }
-              ]
-            }
-          ]
-        },
-        "image": {
-          "fieldtype": "asset",
-          "id": null,
-          "filename": "",
-          "alt": "",
-          "focus": ""
-        },
-        "_uid": "cc5f9d9c-898f-4f1b-8422-0e4234e57e0e"
+        "component": "page"
       }
     }
   ]

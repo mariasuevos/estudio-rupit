@@ -63,7 +63,7 @@ function dimensions(file) {
 /** Uploads one file (sign → S3 → finish) and returns its Storyblok asset. */
 async function upload(localPath) {
   if (cache[localPath]) return cache[localPath];
-  const file = resolve("public", localPath.replace(/^\//, ""));
+  const file = resolve("public", decodeURIComponent(localPath).replace(/^\//, ""));
   const name = basename(file);
   const size = dimensions(file);
   const signed = await mapi("POST", "/assets/", {
@@ -78,13 +78,17 @@ async function upload(localPath) {
   const s3 = await fetch(signed.post_url, { method: "POST", body: form });
   if (!s3.ok) throw new Error(`Subida de ${localPath} → ${s3.status} ${await s3.text()}`);
   await mapi("GET", `/assets/${signed.id}/finish_upload`);
-  const asset = { id: Number(signed.id), filename: signed.pretty_url ?? signed.public_url, size };
+  const url = signed.pretty_url ?? signed.public_url;
+  const asset = { id: Number(signed.id), filename: url?.startsWith("//") ? `https:${url}` : url, size };
   if (!asset.filename) throw new Error(`Storyblok no devolvió la dirección de ${localPath}: ${JSON.stringify(signed)}`);
   cache[localPath] = asset;
   writeFileSync(CACHE_FILE, JSON.stringify(cache, null, 2));
   console.log(`  ↑ ${localPath}`);
   return asset;
 }
+
+/** Files Storyblok refused (e.g. videos need a credit card on the space): reported at the end. */
+const skipped = [];
 
 /** "51% 43%" → Storyblok's focus point in pixels ("816x645:817x646"). */
 function focusPoint(focus, size) {
@@ -99,12 +103,23 @@ function focusPoint(focus, size) {
 async function asset(path, { alt, focus } = {}) {
   if (!path) return { fieldtype: "asset", id: null, filename: "", alt: "", focus: "" };
   if (OFFLINE) return { fieldtype: "asset", id: null, filename: path, alt: alt ?? "", focus: "" };
-  const a = await upload(path);
+  let a;
+  try {
+    a = await upload(path);
+  } catch (err) {
+    if (!err.code) throw err;
+    skipped.push(`${path} (${err.code})`);
+    return { fieldtype: "asset", id: null, filename: "", alt: "", focus: "" };
+  }
   return { fieldtype: "asset", id: a.id, filename: a.filename, alt: alt ?? "", focus: focusPoint(focus, a.size) ?? "", name: "", title: "", copyright: "" };
 }
 const assetList = async (items, get) => {
   const out = [];
-  for (const item of items ?? []) if (get(item).path) out.push(await asset(get(item).path, get(item)));
+  for (const item of items ?? []) {
+    if (!get(item).path) continue;
+    const a = await asset(get(item).path, get(item));
+    if (a.filename) out.push(a);
+  }
   return out;
 };
 
@@ -278,4 +293,5 @@ await new Promise((r) => setTimeout(r, 5000));
 const published = await fetchPublishedStories();
 console.log(`  ${published.length} historias → ${writeSnapshot(published)}`);
 console.log("Listo.");
+if (skipped.length) console.warn(`\nNo se han podido subir (añádelos a mano en Storyblok):\n  ${skipped.join("\n  ")}`);
 
