@@ -121,7 +121,7 @@
   --contact-text-width: 40vw;
   --text-form: clamp(0.875rem, 0.4rem + 0.6vw, 1.125rem);
 
-  /* ---- Legal pages (content/pages): plum, logo and links at the top ---- */
+  /* ---- Legal pages (Storyblok "Página" stories): plum, logo and links at the top ---- */
   --legal-top: clamp(3rem, 9vw, 8rem);              /* page top → logo */
   --legal-logo-width: clamp(8rem, 24vw, 16rem);     /* "estudio rupit" in the logo */
   --legal-logo-gap: clamp(1.5rem, 4vw, 3.5rem);     /* logo → links */

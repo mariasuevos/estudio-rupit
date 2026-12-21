@@ -7,7 +7,7 @@ import { isEmptyRich } from "../lib/richText";
 import styles from "./ContentPage.module.css";
 
 /**
- * Generic page for every file in content/pages (route = file name): the legal texts.
+ * Generic page for every Storyblok story of type "Página" (route = its slug): the legal texts.
  * Plum background and white text; at the top, the horizontal logo (the way home) and the links to every legal
  * page. No vertical menu and no footer.
  */

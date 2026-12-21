@@ -7,6 +7,8 @@
  *
  * Steps 2–4 run only while the old content (content/site.json…) still exists, and they overwrite the stories:
  * only before editing in Storyblok. Already uploaded files are remembered in .storyblok-assets.json.
+ * The migration is done and the old files were deleted (they are in git history, before commit "chore: remove
+ * TinaCMS content"), so now it only updates the blocks and fields.
  *
  *   --schema-only  only step 1: after changing schema.mjs (adds or changes fields, keeps the content).
  *   --offline      only builds content/storyblok.json from the old content (local image paths), without Storyblok.

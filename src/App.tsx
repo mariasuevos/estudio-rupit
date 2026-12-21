@@ -19,7 +19,7 @@ export default function App() {
         <Route path="proyectos" element={<ProjectsPage />} />
         <Route path="contacto" element={<ContactPage />} />
       </Route>
-      {/* Legal pages (content/pages): their own plum layout, without the menu and the footer */}
+      {/* Legal pages (Storyblok stories of type "Página"): their own plum layout, without the menu and the footer */}
       <Route path=":slug" element={<ContentPage />} />
     </Routes>
   );
