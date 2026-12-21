@@ -243,7 +243,6 @@ export default defineConfig({
         match: { include: "servicios" },
         ui: { allowedActions: { create: false, delete: false }, router: () => "servicios" },
         fields: [
-          richText("intro", "Texto de la página general (arriba a la derecha, antes de elegir categoría)"),
           {
             type: "object",
             name: "media",

@@ -89,7 +89,6 @@ export type About = {
   gallery?: Photo[];
 };
 export type Services = {
-  intro?: RichTextValue;
   media?: MediaItem[]; // general page (/servicios, nothing selected): videos and photos, one under another
   /** optionsInfoOnly: its options are only a list of what it includes (no links, no pages of their own) */
   categories?: (ServiceOption & { subcategories?: ServiceOption[]; optionsInfoOnly?: boolean })[];

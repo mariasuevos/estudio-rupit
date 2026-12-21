@@ -78,16 +78,19 @@
   --intro-right: 2.5vw;
 
   /* ---- Servicios ---- */
-  --services-grid-top: clamp(2rem, 3.5vw, 4rem); /* intro/menu → columns */
-  --services-wordmark-width: 9.5vw;              /* "estudio rupit", top-right */
-  /* Columns: categories (as wide as the longest name) | gap | options | gap | photos to the right edge.
-     The photos therefore start at the same place, and have the same size, on every services page */
-  --services-columns-gap: 7vw;                                   /* categories → options */
-  --services-sub-width: 17.5vw;                                  /* options column (longest: Escenografía) */
-  --services-photos-gap: clamp(1.75rem, 2.5vw, 3.5rem);          /* options → photos */
-  --services-category-gap: clamp(0.75rem, 1.6vw, 1.75rem);
-  --services-sub-gap: clamp(0.75rem, 1.3vw, 1.5rem);
-  --services-selected-line-gap: clamp(0.125rem, 0.25vw, 0.25rem); /* selected category/option → its line */
+  --services-grid-top: clamp(2rem, 3.5vw, 4rem); /* vertical menu → content (also proyectos) */
+  /* Computers: one column per category, then the illustrations */
+  --services-overview-left: 11.3vw;              /* left edge of the first column */
+  --services-overview-right: 9.5vw;
+  --services-title-gap: clamp(0.75rem, 1.5vw, 1.5rem);      /* category name → its options */
+  --services-text-top: clamp(1rem, 1.7vw, 1.75rem);         /* options → the category's text */
+  --services-text-width: clamp(10rem, 14.6vw, 16rem);       /* the category's text (right-aligned) */
+  --services-illustrations-top: clamp(2.5rem, 5.8vw, 6rem); /* columns → illustrations */
+  --services-illustration-width: 50vw;
+  --services-illustration-overlap: 11vw;                    /* the next illustration starts this much higher */
+  --text-services-title: clamp(0.9375rem, 0.35rem + 0.85vw, 1.25rem);
+  --text-services-option: clamp(0.8125rem, 0.4rem + 0.6vw, 1rem);
+  --text-services-text: clamp(0.625rem, 0.35rem + 0.4vw, 0.8125rem);
   --photo-caption-gap: clamp(1rem, 1.9vw, 1.75rem);  /* photo → caption */
   --photo-list-gap: clamp(1.5rem, 2.3vw, 2.5rem);    /* caption → next photo */
 

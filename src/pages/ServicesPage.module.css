@@ -1,130 +1,80 @@
-/*
- * Three columns: categories | sub-options (Papelería, Escenografía) | photo list flush with the right edge.
- * The categories column is only as wide as the longest name, so the line under the selected one stays short
- * and there is free space before the options.
- * Categories, sub-options and photos start below the vertical menu; the general videos/photos start at the top.
- */
 .page { padding: var(--page-top) 0 var(--page-footer-gap); }
 
-/* Computers: always at least one screen tall, so the footer only appears when scrolling
-   (and does not jump down when a category's options unfold) */
+/* Phones only / computers only */
+.mobileList,
+.detail { display: none; }
+
+/* ---- Computers: overview ---- */
 @media (min-width: 48rem) {
+  /* At least one screen tall, so the footer only appears when scrolling */
   .page { min-height: var(--app-height, 100svh); }
 }
 
-.grid {
+/* Starts just under the vertical menu (menu height = dot size × 3518/262) */
+.overview { padding-top: calc(var(--nav-vertical-width) * 13.43 + var(--services-grid-top)); }
+
+/* One column per category */
+.columns {
   display: grid;
-  grid-template-columns:
-    max-content
-    calc(var(--services-columns-gap) + var(--services-sub-width) + var(--services-photos-gap))
-    minmax(0, 1fr);
-  align-items: start;
-  padding-left: var(--page-left);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  padding: 0 var(--services-overview-right) 0 var(--services-overview-left);
 }
-
-/*
- * Top-right: "estudio rupit" (the white logo file used as a mask, painted in the text colour) and the
- * category's text. At least as tall as the vertical menu, so the columns below start just under the menu
- * (menu height = dot size × 3518/262); a long text pushes them down.
- */
-.head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--space-6);
-  min-height: calc(var(--nav-vertical-width) * 13.43 + var(--services-grid-top));
-  padding: 0 var(--intro-right) var(--services-grid-top) 0;
+.columnTitle {
+  font-family: var(--font-nav);
+  font-weight: var(--weight-regular);
+  font-size: var(--text-services-title);
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
-.wordmark {
-  display: block;
-  width: var(--services-wordmark-width);
-  transition: opacity var(--duration-base) var(--ease-out);
-}
-.wordmark:hover { opacity: 0.7; }
-.wordmark span {
-  display: block;
-  aspect-ratio: 800 / 117; /* logo-texto-blanco.png */
-  background: var(--color-text);
-  mask-size: contain;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-}
-.intro {
-  width: var(--intro-width);
-  text-align: right;
-  white-space: pre-line; /* line breaks typed in Tina are kept */
-}
-.intro p + p { margin-top: 1em; }
-
-.categories ul,
-.subcategories ul {
+.columnOptions {
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: var(--services-title-gap) 0 0;
+  font-family: var(--font-nav);
+  font-weight: var(--weight-light);
+  font-size: var(--text-services-option);
+  letter-spacing: 0.02em;
+  line-height: 1.75;
+}
+/* The category's text: small italic, right-aligned in a narrow box */
+.columnText {
+  max-width: var(--services-text-width);
+  margin-top: var(--services-title-gap);
+  text-align: right;
+  font-family: var(--font-accent);
+  font-style: italic;
+  --rich-em: normal;
+  font-weight: var(--weight-light);
+  font-size: var(--text-services-text);
+  line-height: 1.2;
+}
+.columnText p + p { margin-top: 1em; }
+.columnOptions + .columnText { margin-top: var(--services-text-top); }
+
+/* Illustrations below, zigzagging: odd ones on the left, even ones on the right and a little lower */
+.illustrations {
   display: flex;
   flex-direction: column;
-}
-.categories ul { gap: var(--services-category-gap); }
-.subcategories ul { gap: var(--services-sub-gap); }
-
-.categories a,
-.subcategories a {
-  color: var(--color-text);
-  text-decoration: none;
-}
-/*
- * Hover: bold. Each link already reserves the width of its bold version (hidden ::before with the same text),
- * so the columns don't shift when the weight changes
- */
-.categories a,
-.subcategories a {
-  display: inline-flex;
-  flex-direction: column;
-  vertical-align: top; /* sits on the line like plain text, so the list keeps its spacing */
-}
-.categories a::before,
-.subcategories a::before {
-  content: attr(data-label);
-  height: 0;
+  margin-top: var(--services-illustrations-top);
   overflow: hidden;
-  visibility: hidden;
-  font-weight: var(--weight-semibold);
 }
-.categories a:hover,
-.subcategories a:hover { font-weight: var(--weight-semibold); }
-
-/*
- * The selected category and sub-option are underlined with a thin line just under the word, exactly as wide as it
- * (the link's width; it already includes the room for the bold hover). Each list is only as wide as its longest name.
- */
-.categories,
-.subcategories { justify-self: start; }
-.subcategories { margin-left: var(--services-columns-gap); }
-.categories a,
-.subcategories a { position: relative; }
-.categories a[aria-current]::after,
-.subLink[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(100% + var(--services-selected-line-gap));
-  border-top: 1px solid currentColor;
+.illustration {
+  display: block;
+  width: var(--services-illustration-width);
+  height: auto;
 }
-
-/* General page: looping videos and photos, as wide as the photo column */
-.media { display: block; }
-
-/* Phones only */
-.mobileList,
-.mobileOnly,
-.description { display: none; }
+.illustration:nth-child(odd) { margin-left: var(--services-overview-left); }
+.illustration:nth-child(even) { align-self: flex-end; margin-right: var(--services-overview-right); }
+.illustration + .illustration { margin-top: calc(-1 * var(--services-illustration-overlap)); }
 
 /* ---- Phones ---- */
 @media (max-width: 47.99rem) {
   .page { padding-top: var(--mobile-content-top); }
-  /* The list is centred vertically in the screen above the footer (it starts on the right, clear of the menu) */
+  .overview { display: none; }
+
+  /* List page (/servicios): every category and option, centred vertically above the footer (beige, see Layout) */
   .listView {
     flex: 1;
     display: flex;
@@ -132,26 +82,14 @@
     justify-content: center;
     padding: var(--page-top) 0 var(--mobile-gap-m);
   }
-
-  /* List pages: only the list of every category and option (beige, see Layout) */
-  .listView .grid { display: none; }
   .listView .mobileList { display: block; }
 
-  /* Detail pages: only the chosen option's text and photos, photos edge to edge */
-  .detailView .categories,
-  .detailView .subcategories { display: none; }
-  .grid {
-    display: block;
-    padding: 0;
-  }
-  .head { display: none; }
-  .mobileOnly { display: block; }
-  .desktopOnly,
-  .media { display: none; }
+  /* Detail pages: the chosen category's or option's text and photos, photos edge to edge */
+  .detail { display: block; }
   /* Captions under the edge-to-edge photos, aligned with the text above */
-  .photos :global(figcaption) { padding: 0 var(--content-right) 0 var(--page-left); }
+  .detail :global(figcaption) { padding: 0 var(--content-right) 0 var(--page-left); }
+  .detail > :global(.t-lead) { padding: 0 var(--content-right) 0 var(--page-left); }
   .description {
-    display: block;
     margin: 0 var(--content-right) var(--space-6) var(--page-left);
     text-align: right;
     font-family: var(--font-accent);
@@ -165,7 +103,6 @@
   }
   .description p { white-space: pre-line; }
   .description p + p { margin-top: 0.6em; }
-  .photos > :global(.t-lead) { padding: 0 var(--content-right) 0 var(--page-left); }
 
   /*
    * Zigzag: odd categories start at the vertical line and are left-aligned,
@@ -176,9 +113,10 @@
     flex-direction: column;
     gap: var(--mobile-gap-m);
   }
-  .mobileCategory:nth-child(odd) { padding-left: var(--services-mobile-pivot); }
+  /* (the side margins make long options wrap instead of reaching the screen edge) */
+  .mobileCategory:nth-child(odd) { padding: 0 var(--content-right) 0 var(--services-mobile-pivot); }
   .mobileCategory:nth-child(even) {
-    padding-right: calc(100% - var(--services-mobile-pivot));
+    padding: 0 calc(100% - var(--services-mobile-pivot)) 0 var(--page-left);
     text-align: right;
   }
   .mobileTitle {

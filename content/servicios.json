@@ -1,5 +1,4 @@
 {
-  "intro": "",
   "media": [
     {
       "file": "/uploads/servicios/animacion_web_1.mov"
@@ -8,10 +7,98 @@
   "categories": [
     {
       "title": "Papelería",
-      "description": "PAPELERÍA\n\nSave the date\n\nMisales\n\nMarcasitios\n\nInVitaciones\n\nESCENOGRAFÍA\n\nDiseño de mesas y banquete\n\nEscenografía de ceremonia\n\nPhotocalls y fondos\n\nSeating plan\n\nDiseño de entradas y espacios\n\nDraping y decoración textil\n\nDIRECCIÓN DE ARTE\n\nDISEÑO GRÁFICO\n",
+      "description": "",
       "subcategories": [
         {
-          "description": ""
+          "title": "Save the date",
+          "items": [
+            {
+              "image": "/uploads/servicios/mar-de-luna-3-22.jpg",
+              "caption": "Save the Date"
+            },
+            {
+              "image": "/uploads/servicios/mar-de-luna-3-18.jpg",
+              "caption": "Save the Date"
+            }
+          ]
+        },
+        {
+          "title": "Invitaciones",
+          "items": [
+            {
+              "image": "/uploads/servicios/mar-de-luna-3-18.jpg",
+              "caption": "Invitaciones"
+            },
+            {
+              "image": "/uploads/servicios/mar-de-luna-1-23.jpg",
+              "caption": "Invitaciones"
+            }
+          ]
+        },
+        {
+          "title": "Misales",
+          "items": [
+            {
+              "image": "/uploads/servicios/mar-de-luna-1-23.jpg",
+              "caption": "Misales"
+            },
+            {
+              "image": "/uploads/servicios/mar-de-luna-3-22.jpg",
+              "caption": "Misales"
+            }
+          ]
+        },
+        {
+          "title": "Seating plan",
+          "items": [
+            {
+              "image": "/uploads/servicios/mar-de-luna-3-22.jpg",
+              "caption": "Seating Plan"
+            },
+            {
+              "image": "/uploads/servicios/mar-de-luna-3-18.jpg",
+              "caption": "Seating Plan"
+            }
+          ]
+        },
+        {
+          "title": "Meseros",
+          "items": [
+            {
+              "image": "/uploads/servicios/mar-de-luna-3-18.jpg",
+              "caption": "Meseros"
+            },
+            {
+              "image": "/uploads/servicios/mar-de-luna-1-23.jpg",
+              "caption": "Meseros"
+            }
+          ]
+        },
+        {
+          "title": "Minutas",
+          "items": [
+            {
+              "image": "/uploads/servicios/mar-de-luna-1-23.jpg",
+              "caption": "Minutas"
+            },
+            {
+              "image": "/uploads/servicios/mar-de-luna-3-22.jpg",
+              "caption": "Minutas"
+            }
+          ]
+        },
+        {
+          "title": "Marcasitios",
+          "items": [
+            {
+              "image": "/uploads/servicios/mar-de-luna-3-22.jpg",
+              "caption": "Marcasitios"
+            },
+            {
+              "image": "/uploads/servicios/mar-de-luna-3-18.jpg",
+              "caption": "Marcasitios"
+            }
+          ]
         }
       ]
     },
@@ -34,7 +121,6 @@
           "caption": "Escenografía"
         }
       ],
-      "optionsInfoOnly": true,
       "subcategories": [
         {
           "title": "Diseño de mesas y banquete",
@@ -65,6 +151,7 @@
     {
       "title": "Dirección de arte",
       "description": "La guía de todo proyecto creativo.\n\nLa dirección artística permite diseñar propuestas coherentes tanto narrativa como visualmente, donde todos los elementos están relacionados entre sí con el fin de compartir un mensaje o historia.\n",
+      "optionsInfoOnly": true,
       "items": [
         {
           "image": "/uploads/servicios/mar-de-luna-3-22.jpg",
@@ -78,15 +165,32 @@
           "image": "/uploads/servicios/mar-de-luna-1-23.jpg",
           "caption": "Dirección de arte"
         }
+      ],
+      "subcategories": [
+        {
+          "title": "Brandbook"
+        },
+        {
+          "title": "Diseño integral de eventos"
+        }
       ]
     },
     {
       "title": "Diseño gráfico",
       "description": "Diversos diseños visuales\\\npara marcas, empresas y eventos\\\n\\[público y privado]\n",
+      "optionsInfoOnly": true,
       "items": [
         {
           "image": "/uploads/servicios/diseño-menú.jpg",
           "caption": "diseño gráfico menú semanal"
+        }
+      ],
+      "subcategories": [
+        {
+          "title": "Cartelería de restauración y eventos"
+        },
+        {
+          "title": "Packaging"
         }
       ]
     }

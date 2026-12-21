@@ -145,7 +145,6 @@ always stay visible by clicking on the photo ([`tina/FocusField.tsx`](../tina/Fo
 | `PageIntro` | Italic intro text at the top-right (servicios, proyectos). |
 | `Slideshow` | Photos that cross-fade one after another (sobre rupit). |
 | `PhotoList` | Vertical list of photos with captions (servicios). |
-| `MediaLoop` | Vertical list of looping videos and photos (servicios, general page), repeated until it reaches the bottom of the screen. |
 | `Carousel` | Endless row of photos drifting left (proyectos). |
 | `Lightbox` | Full-screen photo viewer with previous/next, Esc and arrow keys. |
 | `RichText` | Renders a rich-text field (see `lib/richText.ts`). |
@@ -165,11 +164,10 @@ always stay visible by clicking on the photo ([`tina/FocusField.tsx`](../tina/Fo
 
 Each page has a `.tsx` file and a `.module.css` file next to it. Some notes:
 
-- **ServicesPage**: on desktop the page is at least one screen tall, so the footer only appears when scrolling.
-  Categories with sub-options unfold them and keep showing the general videos/photos until one is picked; a
-  category marked "Opciones solo informativas" (Escenografía) is a single page with its own photos, and its options
-  are listed as plain text. On phones `/servicios` is a beige list of every category and option, and each other URL shows only
-  that option's text and photos. The comment at the top of the file describes every case.
+- **ServicesPage**: on computers, one overview with nothing to click: a column per category (name, options and its
+  text) and the general illustrations below, zigzagging. On phones `/servicios` is a beige list of every category and
+  option (links), and each other URL shows only that category's or option's text and photos ("Opciones solo
+  informativas": its options all link to the category). The comment at the top of the file describes every case.
 - **ProjectsPage / `projectLayouts/`**: there are two phone layouts being compared (`option1`, `option2`). The first
   is the default; `/proyectos?opcion=2` shows the other, and a button switches between them. To keep only one,
   delete the other `.module.css` file and its line in [`projectLayouts/index.ts`](../src/pages/projectLayouts/index.ts);
