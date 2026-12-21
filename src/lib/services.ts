@@ -10,7 +10,10 @@ import { slugify } from "./text";
  *   view         → phones: "list" (/servicios: beige page listing every category and option) or "detail".
  */
 export function resolveService(categorySlug?: string, subSlug?: string, services: Services = bundledServices) {
-  const categories = services.categories ?? [];
+  // Categories and options without a name (e.g. a row added in Tina and left empty) are ignored
+  const categories = (services.categories ?? [])
+    .filter((c) => c?.title)
+    .map((c) => ({ ...c, subcategories: c.subcategories?.filter((s) => s?.title) }));
   const category = categorySlug ? categories.find((c) => slugify(c.title) === categorySlug) : undefined;
   const subs = category?.subcategories ?? [];
   // Informative options are plain text, not pages: the category is the only page

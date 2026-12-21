@@ -8,10 +8,7 @@ import styles from "./Layout.module.css";
 /** Pages whose whole background (footer included) is beige instead of white. */
 const BEIGE_PAGES = ["/contacto"];
 
-/**
- * Pages that fit on one screen with their footer, without scrolling. On computers the footer is laid
- * over the empty left column (under the menu) instead of below the page.
- */
+/** Phones: pages that fit on one screen with their footer; their <main> fills the space above it (see CSS). */
 const FIT_PAGES = ["/sobre-rupit", "/contacto"];
 
 /**

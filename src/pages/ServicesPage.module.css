@@ -95,24 +95,23 @@
 .subcategories a:hover { font-weight: var(--weight-semibold); }
 
 /*
- * The selected category and sub-option are underlined with a thin line that sticks out a little on both sides of
- * the list: each list is only as wide as its longest name, so the line is that wide, with free space after it
+ * The selected category and sub-option are underlined with a thin line just under the word, exactly as wide as it
+ * (the link's width; it already includes the room for the bold hover). Each list is only as wide as its longest name.
  */
 .categories,
 .subcategories { justify-self: start; }
 .subcategories { margin-left: var(--services-columns-gap); }
-.categories li,
-.subcategories li { position: relative; }
+.categories a,
+.subcategories a { position: relative; }
 .categories a[aria-current]::after,
 .subLink[aria-current="page"]::after {
   content: "";
   position: absolute;
-  left: -1.2em;
-  right: -1.2em;
+  left: 0;
+  right: 0;
   top: calc(100% + var(--services-selected-line-gap));
   border-top: 1px solid currentColor;
 }
-
 
 /* General page: looping videos and photos, as wide as the photo column */
 .media { display: block; }

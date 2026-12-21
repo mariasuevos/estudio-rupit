@@ -106,7 +106,8 @@ export type Contact = {
 };
 
 /** Bundled content, for code outside React components (the live versions are the hooks below). */
-export const services: Services = withBase(servicesData);
+// (cast: the JSON is whatever the editors saved, e.g. a row still without a name; resolveService copes with it)
+export const services: Services = withBase(servicesData as unknown as Services);
 
 const pageFiles = import.meta.glob("../content/pages/*.json", { eager: true, import: "default" });
 const rawPages: Record<string, unknown> = Object.fromEntries(

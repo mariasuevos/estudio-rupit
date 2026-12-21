@@ -6,7 +6,7 @@
   display: grid;
   grid-template-columns: var(--about-text-width) var(--about-photo-width);
   column-gap: calc(var(--about-photo-left) - var(--about-text-left) - var(--about-text-width));
-  padding: var(--about-top) 0 0 var(--about-text-left);
+  padding: var(--about-top) 0 var(--page-footer-gap) var(--about-text-left);
 }
 
 .text {

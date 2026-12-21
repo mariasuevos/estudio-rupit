@@ -64,11 +64,8 @@
   --content-right: 4.2vw;                   /* right margin of photos, text and footer block */
 
   /* ---- Sobre rupit ---- */
-  /* Text and photo as low as the design (13vw), but up as far as needed to clear the footer;
-     on short screens the square photo also shrinks (sobre rupit fits one screen with its footer) */
-  --about-bottom: calc(var(--fit-footer-clear) + 3vh);  /* names → footer: free space under the text and photo */
-  --about-photo-width: min(30.6vw, calc(var(--app-height, 100svh) - var(--page-top) - var(--about-bottom)));
-  --about-top: clamp(var(--page-top), calc(var(--app-height, 100svh) - var(--about-bottom) - var(--about-photo-width)), 13vw);
+  --about-top: 8vw;                         /* page top → text and photo */
+  --about-photo-width: 30.6vw;              /* square photo */
   --about-text-left: 20.6vw;                /* text column */
   --about-text-width: 31vw;
   --about-photo-left: 58.2vw;               /* square photo */
@@ -90,7 +87,7 @@
   --services-photos-gap: clamp(1.75rem, 2.5vw, 3.5rem);          /* options → photos */
   --services-category-gap: clamp(0.75rem, 1.6vw, 1.75rem);
   --services-sub-gap: clamp(0.75rem, 1.3vw, 1.5rem);
-  --services-selected-line-gap: clamp(0.3rem, 0.6vw, 0.6rem); /* selected category/option → its line */
+  --services-selected-line-gap: clamp(0.125rem, 0.25vw, 0.25rem); /* selected category/option → its line */
   --photo-caption-gap: clamp(1rem, 1.9vw, 1.75rem);  /* photo → caption */
   --photo-list-gap: clamp(1.5rem, 2.3vw, 2.5rem);    /* caption → next photo */
 
@@ -138,10 +135,6 @@
   --footer-gap-wordmark: var(--space-5); /* wordmark → contact */
   --footer-gap-legal: var(--space-6);    /* contact → legal links */
   --footer-bottom: 7.2svh;         /* space under the legal links */
-  /* Pages that fit one screen (Layout .fit): the footer lies over their bottom-left corner.
-     Space their content leaves free at the bottom: above the contact block / above the legal links */
-  --fit-footer-clear: calc(var(--footer-bottom) + 8.5rem + var(--space-5));
-  --fit-legal-clear: calc(var(--footer-bottom) + 1.75rem + var(--space-3));
   --text-contact: clamp(0.75rem, 0.55rem + 0.35vw, 0.875rem);
   --text-footer-legal: clamp(0.5625rem, 0.45rem + 0.3vw, 0.75rem);
   --text-legal: clamp(0.625rem, 0.55rem + 0.2vw, 0.8125rem);

@@ -1,13 +1,13 @@
 /*
- * Figma "contacto": form in the right half, from the top of the page down to just above the footer's
- * legal links; uppercase italic text on the left, under the menu (the footer sits below it, see Layout .fit).
+ * Figma "contacto": form in the right half, from the top of the page; uppercase italic text on the left, under the
+ * menu. The footer comes after the page (scrolling if needed).
  * Beige page (see Layout).
  */
 .page {
   display: grid;
   grid-template-columns: var(--contact-form-left) 1fr;
   align-items: start;
-  padding: var(--page-top) 0 var(--fit-legal-clear);
+  padding: var(--page-top) 0 var(--page-footer-gap);
 }
 
 .form {
