@@ -13,8 +13,8 @@ import styles from "./ServicesPage.module.css";
  * as a whole (clicking anywhere in its column). Below the columns:
  *   /servicios                     → the general illustrations (Storyblok → Servicios → "Vídeos y fotos de la
  *                                    página general"), zigzagging
- *   /servicios/:category[/:sub]    → the chosen option's or category's photos instead, large, one under another
- *                                    and aligned with the columns; the chosen one is bold in the columns
+ *   /servicios/:category[/:sub]    → the chosen option's or category's photos instead, zigzagging too; the chosen
+ *                                    one is bold in the columns
  *
  * Phones:
  *   /servicios                  → every category with all its options, zigzagging around a vertical line
@@ -156,7 +156,7 @@ function Media({ item }: { item: MediaItem }) {
 }
 
 /**
- * Computers: the chosen option's or category's photos with their captions, one under another, large.
+ * Computers: the chosen option's or category's photos with their captions, zigzagging like the illustrations.
  * `showText`: an option's text goes above them (a category's text is already in its column).
  */
 function SelectedPhotos({ option, showText }: { option: ServiceOption; showText: boolean }) {
