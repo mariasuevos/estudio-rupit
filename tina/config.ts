@@ -21,36 +21,56 @@ const HERO_PREVIEWS = [
   { label: "Móvil", ratio: "9 / 19" },
 ];
 
-/** A list of photos with a caption, reused by every service option. */
-const photoListField = {
-  type: "object" as const,
-  name: "items",
-  label: "Fotos",
-  list: true,
-  ui: { itemProps: (item: { caption?: string }) => ({ label: item?.caption || "Foto" }) },
-  fields: [
-    { type: "image" as const, name: "image", label: "Foto", required: true, uploadDir: uploadTo("servicios") },
-    { type: "string" as const, name: "caption", label: "Pie de foto" },
-    { type: "string" as const, name: "alt", label: "Descripción de la foto (accesibilidad)" },
-  ],
-};
 
 /**
- * Formatted text: bold, italic, links and a size per paragraph (the editor's "Heading 2/3/4" are shown on the site
- * as large / medium / small text, never as titles). Saved as Markdown; the site renders it (src/lib/richText.ts).
+ * Formatted text, used for every text shown on the site: bold, italic, underline (Tina has no underline button:
+ * its highlighter is used, and the site shows it underlined), links and a size per paragraph (the editor's
+ * "Heading 2/3/4" are shown as large / medium / small text, never as titles). Saved as Markdown; the site renders
+ * it (src/lib/richText.ts).
  */
 const RICH_HELP =
-  "Selecciona palabras para ponerlas en negrita (B), cursiva (I) o convertirlas en enlace. Tamaño de un párrafo: en el menú de bloques, «Heading 2» = grande, «Heading 3» = mediana, «Heading 4» = pequeña («Paragraph» = normal). Intro = párrafo nuevo; Mayús + Intro = salto de línea.";
+  "Selecciona palabras para ponerlas en negrita (B), cursiva (I), subrayado (botón del rotulador: en el editor se ve resaltado y en la web, subrayado) o convertirlas en enlace. Tamaño: en el menú de bloques, «Heading 2» = grande, «Heading 3» = mediana, «Heading 4» = pequeña («Paragraph» = normal). Intro = párrafo nuevo; Mayús + Intro = salto de línea.";
 const richText = (name: string, label: string, description?: string, { lists = false } = {}) => ({
   type: "rich-text" as const,
   name,
   label,
   description: description ? `${description} ${RICH_HELP}` : RICH_HELP,
   overrides: {
-    toolbar: ["heading" as const, "bold" as const, "italic" as const, "link" as const, ...(lists ? ["ul" as const] : [])],
+    toolbar: [
+      "heading" as const,
+      "bold" as const,
+      "italic" as const,
+      "highlight" as const,
+      "link" as const,
+      ...(lists ? ["ul" as const] : []),
+    ],
     headingLevels: ["h2" as const, "h3" as const, "h4" as const],
   },
 });
+
+/** A formatted text as plain words, for the names of the rows in Tina's lists. */
+function plain(value: unknown): string {
+  if (typeof value === "string") return value.replace(/<[^>]*>|[*_#`\\]/g, "").replace(/\s+/g, " ").trim();
+  const words = (node: unknown): string => {
+    const n = node as { text?: string; children?: unknown[] } | null;
+    return n ? (n.text ?? "") + " " + (n.children ?? []).map(words).join("") : "";
+  };
+  return words(value).replace(/\s+/g, " ").trim();
+}
+
+/** A list of photos with a caption, reused by every service option. */
+const photoListField = {
+  type: "object" as const,
+  name: "items",
+  label: "Fotos",
+  list: true,
+  ui: { itemProps: (item: { caption?: unknown }) => ({ label: plain(item?.caption) || "Foto" }) },
+  fields: [
+    { type: "image" as const, name: "image", label: "Foto", required: true, uploadDir: uploadTo("servicios") },
+    richText("caption", "Pie de foto"),
+    { type: "string" as const, name: "alt", label: "Descripción de la foto (accesibilidad)" },
+  ],
+};
 
 /** Text of a service category or option. */
 const serviceDescriptionField = richText(
@@ -58,6 +78,15 @@ const serviceDescriptionField = richText(
   "Texto",
   "En ordenador, arriba a la derecha bajo «estudio rupit»; en móvil, encima de las fotos (en mayúsculas). Puede quedar vacío.",
 );
+
+/** Whether that text is also shown on phones (above the photos); unticked = computers only. Empty = shown. */
+const serviceDescriptionOnPhonesField = {
+  type: "boolean" as const,
+  name: "descriptionOnPhones",
+  label: "Mostrar el texto también en móvil",
+  description: "Marcado: el texto se ve en ordenador y en móvil. Sin marcar: solo en ordenador.",
+  ui: { defaultValue: true },
+};
 
 export default defineConfig({
   branch,
@@ -97,9 +126,9 @@ export default defineConfig({
             description:
               "4 enlaces. Inicio: media luna, punto, punto, punto (izq. → dcha.). Páginas interiores: punto, punto, punto, media luna (arriba → abajo).",
             list: true,
-            ui: { itemProps: (item) => ({ label: item?.label }) },
+            ui: { itemProps: (item) => ({ label: plain(item?.label) }) },
             fields: [
-              { type: "string", name: "label", label: "Texto", required: true },
+              richText("label", "Texto (el nombre que aparece junto a la luna o el punto)"),
               { type: "string", name: "href", label: "Enlace", required: true },
             ],
           },
@@ -110,21 +139,15 @@ export default defineConfig({
             fields: [
               { type: "string", name: "instagram", label: "Instagram", description: "Usuario, p. ej. @estudio.rupit" },
               { type: "string", name: "email", label: "Email" },
-              {
-                type: "string",
-                name: "tagline",
-                label: "Descripción",
-                description: "Los saltos de línea se respetan.",
-                ui: { component: "textarea" },
-              },
+              richText("tagline", "Descripción"),
               {
                 type: "object",
                 name: "legalLinks",
                 label: "Enlaces legales",
                 list: true,
-                ui: { itemProps: (item) => ({ label: item?.label }) },
+                ui: { itemProps: (item) => ({ label: plain(item?.label) }) },
                 fields: [
-                  { type: "string", name: "label", label: "Texto", required: true },
+                  richText("label", "Texto"),
                   {
                     type: "string",
                     name: "href",
@@ -178,11 +201,11 @@ export default defineConfig({
         match: { include: "sobre-rupit" },
         ui: { allowedActions: { create: false, delete: false }, router: () => "sobre-rupit" },
         fields: [
-          { type: "string", name: "heading", label: "Titular (cursiva, en mayúsculas)", ui: { component: "textarea" } },
+          richText("heading", "Titular (cursiva, en mayúsculas)"),
           richText("intro", "Texto (cursiva)"),
           richText("closing", "Frase final (sobre los nombres)"),
-          { type: "string", name: "nameLeft", label: "Nombre izquierda" },
-          { type: "string", name: "nameRight", label: "Nombre derecha" },
+          richText("nameLeft", "Nombre izquierda"),
+          richText("nameRight", "Nombre derecha"),
           {
             type: "object",
             name: "gallery",
@@ -245,6 +268,7 @@ export default defineConfig({
             fields: [
               { type: "string", name: "title", label: "Nombre", required: true },
               serviceDescriptionField,
+              serviceDescriptionOnPhonesField,
               photoListField,
               {
                 type: "boolean",
@@ -262,6 +286,7 @@ export default defineConfig({
                 fields: [
                   { type: "string", name: "title", label: "Nombre", required: true },
                   serviceDescriptionField,
+                  serviceDescriptionOnPhonesField,
                   photoListField,
                 ],
               },
@@ -283,9 +308,9 @@ export default defineConfig({
             name: "projects",
             label: "Proyectos (un carrusel cada uno)",
             list: true,
-            ui: { itemProps: (item) => ({ label: item?.title }) },
+            ui: { itemProps: (item) => ({ label: plain(item?.title) }) },
             fields: [
-              { type: "string", name: "title", label: "Nombre (pie del carrusel)" },
+              richText("title", "Nombre (pie del carrusel)"),
               {
                 type: "object",
                 name: "photos",
@@ -310,11 +335,11 @@ export default defineConfig({
         ui: { allowedActions: { create: false, delete: false }, router: () => "contacto" },
         fields: [
           richText("text", "Texto (debajo del formulario, mayúsculas en cursiva)"),
-          { type: "string", name: "submitLabel", label: "Texto del botón" },
-          { type: "string", name: "successMessage", label: "Mensaje al enviar correctamente" },
-          { type: "string", name: "duplicateMessage", label: "Mensaje si se envía otra vez lo mismo" },
-          { type: "string", name: "captchaMessage", label: "Mensaje si no se marca «No soy un robot»" },
-          { type: "string", name: "errorMessage", label: "Mensaje si falla el envío" },
+          richText("submitLabel", "Texto del botón"),
+          richText("successMessage", "Mensaje al enviar correctamente"),
+          richText("duplicateMessage", "Mensaje si se envía otra vez lo mismo"),
+          richText("captchaMessage", "Mensaje si no se marca «No soy un robot»"),
+          richText("errorMessage", "Mensaje si falla el envío"),
           {
             type: "object",
             name: "fields",
@@ -332,9 +357,14 @@ export default defineConfig({
               name,
               label,
               fields: [
-                { type: "string" as const, name: "label", label: "Título" },
-                { type: "string" as const, name: "hint", label: "Aclaración (pequeña, junto al título)" },
-                { type: "string" as const, name: "placeholder", label: "Texto de ejemplo dentro del campo" },
+                richText("label", "Título"),
+                richText("hint", "Aclaración (pequeña, junto al título)"),
+                {
+                  type: "string" as const,
+                  name: "placeholder",
+                  label: "Texto de ejemplo dentro del campo",
+                  description: "Sin formato: el navegador lo muestra siempre como texto simple.",
+                },
               ],
             })),
           },
@@ -350,8 +380,8 @@ export default defineConfig({
           router: ({ document }) => document._sys.filename,
         },
         fields: [
-          { type: "string", name: "title", label: "Título (nombre)", isTitle: true, required: true },
-          { type: "string", name: "subtitle", label: "Subtítulo (cursiva)" },
+          richText("title", "Título"),
+          richText("subtitle", "Subtítulo (cursiva)"),
           richText("body", "Texto", "Lista con viñetas: botón de lista, o empieza la línea con «- ».", { lists: true }),
           { type: "image", name: "image", label: "Imagen", uploadDir: uploadTo("paginas") },
           { type: "string", name: "imageAlt", label: "Descripción de la imagen (accesibilidad)" },

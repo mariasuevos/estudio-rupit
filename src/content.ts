@@ -44,21 +44,33 @@ const withBase = <T,>(data: T): T => {
 /** "/brand/logo.png" → "/estudio-rupit/brand/logo.png" when the site is in a sub-folder. */
 export const asset = (path: string) => import.meta.env.BASE_URL + path.replace(/^\//, "");
 
-export type NavItem = { label: string; href: string };
+export type NavItem = { label: RichTextValue; href: string };
 /** focus: the point of the photo that always stays visible where it is cropped (CSS object-position, "x% y%") */
 export type Photo = { image: string; alt?: string; focus?: string };
-export type PhotoItem = Partial<Photo> & { caption?: string };
+export type PhotoItem = Partial<Photo> & { caption?: RichTextValue };
 /** A video (.mp4) or a photo. */
 export type MediaItem = { file?: string; alt?: string };
-export type ServiceOption = { title: string; description?: RichTextValue; items?: PhotoItem[] };
+/** descriptionOnPhones: false = the text is shown on computers only (missing = also on phones) */
+export type ServiceOption = {
+  title: string;
+  description?: RichTextValue;
+  descriptionOnPhones?: boolean;
+  items?: PhotoItem[];
+};
 
 export type SiteSettings = {
   title: string;
   description?: string;
   nav?: NavItem[];
-  footer?: { instagram?: string; email?: string; tagline?: string; legalLinks?: NavItem[] };
+  footer?: { instagram?: string; email?: string; tagline?: RichTextValue; legalLinks?: NavItem[] };
 };
-export type Page = { title: string; subtitle?: string; body?: RichTextValue; image?: string; imageAlt?: string };
+export type Page = {
+  title: RichTextValue;
+  subtitle?: RichTextValue;
+  body?: RichTextValue;
+  image?: string;
+  imageAlt?: string;
+};
 
 export type Home = {
   heroImage?: string;
@@ -69,11 +81,11 @@ export type Home = {
   heroHoverFocus?: string;
 };
 export type About = {
-  heading?: string;
+  heading?: RichTextValue;
   intro?: RichTextValue;
   closing?: RichTextValue;
-  nameLeft?: string;
-  nameRight?: string;
+  nameLeft?: RichTextValue;
+  nameRight?: RichTextValue;
   gallery?: Photo[];
 };
 export type Services = {
@@ -82,15 +94,15 @@ export type Services = {
   /** optionsInfoOnly: its options are only a list of what it includes (no links, no pages of their own) */
   categories?: (ServiceOption & { subcategories?: ServiceOption[]; optionsInfoOnly?: boolean })[];
 };
-export type Projects = { intro?: RichTextValue; projects?: { title?: string; photos?: Photo[] }[] };
+export type Projects = { intro?: RichTextValue; projects?: { title?: RichTextValue; photos?: Photo[] }[] };
 export type Contact = {
   text?: RichTextValue;
-  submitLabel?: string;
-  successMessage?: string;
-  duplicateMessage?: string;
-  captchaMessage?: string;
-  errorMessage?: string;
-  fields?: Record<string, { label?: string; hint?: string; placeholder?: string } | undefined>;
+  submitLabel?: RichTextValue;
+  successMessage?: RichTextValue;
+  duplicateMessage?: RichTextValue;
+  captchaMessage?: RichTextValue;
+  errorMessage?: RichTextValue;
+  fields?: Record<string, { label?: RichTextValue; hint?: RichTextValue; placeholder?: string } | undefined>;
 };
 
 /** Bundled content, for code outside React components (the live versions are the hooks below). */

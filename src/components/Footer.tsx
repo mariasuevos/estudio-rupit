@@ -1,6 +1,8 @@
 import { Link } from "react-router";
 import { asset, useSiteSettings } from "../content";
+import { isEmptyRich } from "../lib/richText";
 import HorizontalLogo from "./HorizontalLogo";
+import RichText from "./RichText";
 import LegalLinks from "./LegalLinks";
 import styles from "./Footer.module.css";
 
@@ -34,7 +36,11 @@ export default function Footer({ compactOnPhones = false }: { compactOnPhones?: 
           </a>
         )}
         {f.email && <a href={`mailto:${f.email}`}>{f.email}</a>}
-        {f.tagline && <p className={styles.tagline}>{f.tagline}</p>}
+        {!isEmptyRich(f.tagline) && (
+          <p className={styles.tagline}>
+            <RichText inline value={f.tagline} />
+          </p>
+        )}
       </div>
 
       {/* Phones only: horizontal logo, the way home */}

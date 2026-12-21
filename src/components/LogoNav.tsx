@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router";
 import { asset, useSiteSettings } from "../content";
 import moon from "../assets/brand/moon.png";
 import moonVertical from "../assets/brand/moon-vertical.png";
+import RichText from "./RichText";
 import styles from "./LogoNav.module.css";
 
 /*
@@ -80,7 +81,9 @@ export default function LogoNav({ variant }: { variant: Variant }) {
                   aria-current={pathname === item.href || pathname.startsWith(item.href + "/") ? "page" : undefined}
                 >
                   {shape}
-                  <span className={`t-nav ${styles.label}`}>{item.label}</span>
+                  <span className={`t-nav ${styles.label}`}>
+                    <RichText inline value={item.label} />
+                  </span>
                 </Link>
               ) : (
                 shape

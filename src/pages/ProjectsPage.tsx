@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import { useProjects } from "../content";
 import PageIntro from "../components/PageIntro";
+import RichText from "../components/RichText";
+import { isEmptyRich, richToPlain } from "../lib/richText";
 import Carousel from "../components/Carousel";
 import Lightbox from "../components/Lightbox";
 import { projectLayout } from "./projectLayouts";
@@ -43,13 +45,17 @@ export default function ProjectsPage() {
 
       <div className={styles.projects}>
         {list.map((project, p) => (
-          <section key={p} className={styles.project} aria-label={project.title}>
+          <section key={p} className={styles.project} aria-label={richToPlain(project.title)}>
             <Carousel
               photos={project.photos ?? []}
               offset={(p * 0.37) % 1}
               onOpen={(photo) => setOpen({ project: p, photo })}
             />
-            {project.title && <h2 className={`t-caption ${styles.caption}`}>{project.title}</h2>}
+            {!isEmptyRich(project.title) && (
+              <h2 className={`t-caption ${styles.caption}`}>
+                <RichText inline value={project.title} />
+              </h2>
+            )}
           </section>
         ))}
       </div>

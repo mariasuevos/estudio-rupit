@@ -1,5 +1,6 @@
 /*
- * Formatted text edited in TinaCMS ("rich-text" fields: bold, italic, links and three text sizes).
+ * Formatted text edited in TinaCMS ("rich-text" fields: bold, italic, underline, links and three text sizes).
+ * Tina has no underline: its "highlight" button is used for it (saved as <mark>…</mark>, shown underlined).
  *
  * Tina saves it in the JSON files as Markdown ("**bold**", "_italic_", "## big paragraph"…), and inside the
  * visual editor hands it over already parsed, as a tree. The site reads both: the Markdown is turned into
@@ -7,7 +8,8 @@
  * (components/RichText.tsx). Older plain-text values are valid Markdown too.
  */
 
-export type RichLeaf = { type: "text"; text: string; bold?: boolean; italic?: boolean };
+/** In the editor's tree, underline arrives as `highlight` (Tina's highlight button). */
+export type RichLeaf = { type: "text"; text: string; bold?: boolean; italic?: boolean; underline?: boolean; highlight?: boolean };
 export type RichInline = RichLeaf | { type: "break" } | { type: "a"; url: string; children: RichInline[] };
 /** A paragraph ("p", or "h2"–"h4" for the sizes), or a bulleted list ("ul" → "li" → "lic" → inline). */
 export type RichBlock = { type: string; children?: (RichInline | RichBlock)[] };
@@ -42,8 +44,10 @@ export function parseMarkdown(markdown: string): RichRoot {
   return { type: "root", children: blocks };
 }
 
-/** Inline Markdown: \escapes, **bold**, _italic_ / *italic*, [link](url), line breaks. */
-function parseInline(text: string, marks: { bold?: boolean; italic?: boolean } = {}): RichInline[] {
+type Marks = { bold?: boolean; italic?: boolean; underline?: boolean };
+
+/** Inline Markdown: \escapes, **bold**, _italic_ / *italic*, <mark>/<u> underline, [link](url), line breaks. */
+function parseInline(text: string, marks: Marks = {}): RichInline[] {
   const out: RichInline[] = [];
   let buffer = "";
   const flush = () => {
@@ -66,6 +70,14 @@ function parseInline(text: string, marks: { bold?: boolean; italic?: boolean } =
     if (rest[0] === "\\" && rest.length > 1 && /[!-/:-@[-`{-~]/.test(rest[1])) {
       buffer += rest[1];
       i += 2;
+      continue;
+    }
+    // Underline: Tina's highlight (<mark …>…</mark>) or <u>…</u>
+    const underline = /^<(mark|u)\b[^>]*>([\s\S]*?)<\/\1>/.exec(rest);
+    if (underline) {
+      flush();
+      out.push(...parseInline(underline[2], { ...marks, underline: true }));
+      i += underline[0].length;
       continue;
     }
     // Link
@@ -143,4 +155,21 @@ export function isEmptyRich(value?: RichTextValue | null): boolean {
 }
 
 /** The first of several rich-text values that has some text. */
-export const firstRich = (...values: (RichTextValue | null | undefined)[]) => values.find((v) => !isEmptyRich(v));
+export const firstRich = (...values: (RichTextValue | null | undefined)[]): RichTextValue | undefined =>
+  values.find((v) => !isEmptyRich(v)) ?? undefined;
+
+/** The text alone, without formatting (for alt texts, labels in Tina's lists, aria-labels…). */
+export function richToPlain(value?: RichTextValue | null): string {
+  const text = (nodes: unknown[] = []): string =>
+    nodes
+      .map((n) => {
+        const node = n as { type?: string; text?: string; children?: unknown[] };
+        return node.type === "break" ? " " : (node.text ?? "") + text(node.children);
+      })
+      .join("");
+  return toRichRoot(value)
+    .children.map((block) => text(block.children))
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+}

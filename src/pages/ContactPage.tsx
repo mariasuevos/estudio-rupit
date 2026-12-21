@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { useContact, type Contact } from "../content";
-import { isEmptyRich } from "../lib/richText";
+import { firstRich, isEmptyRich, type RichTextValue } from "../lib/richText";
 import RichText from "../components/RichText";
 import { sendContactEmail, type ContactMessage } from "../lib/email";
 import Recaptcha, { RECAPTCHA_SITE_KEY } from "../components/Recaptcha";
@@ -55,11 +55,14 @@ function saveSent(keys: string[]) {
   }
 }
 
-const messages = (contact: Contact): Partial<Record<Status, string>> => ({
-  sent: contact.successMessage || "¡Gracias! Os responderemos muy pronto.",
-  duplicate: contact.duplicateMessage || "Ya hemos recibido esta misma solicitud. Os responderemos muy pronto.",
-  captcha: contact.captchaMessage || "Marca la casilla «No soy un robot» para enviar.",
-  error: contact.errorMessage || "No se ha podido enviar. Inténtalo de nuevo o escríbenos directamente por e-mail.",
+const messages = (contact: Contact): Partial<Record<Status, RichTextValue>> => ({
+  sent: firstRich(contact.successMessage, "¡Gracias! Os responderemos muy pronto."),
+  duplicate: firstRich(contact.duplicateMessage, "Ya hemos recibido esta misma solicitud. Os responderemos muy pronto."),
+  captcha: firstRich(contact.captchaMessage, "Marca la casilla «No soy un robot» para enviar."),
+  error: firstRich(
+    contact.errorMessage,
+    "No se ha podido enviar. Inténtalo de nuevo o escríbenos directamente por e-mail.",
+  ),
 });
 
 /** "contacto": form on the right (sent by e-mail via EmailJS), text on the left under the menu. */
@@ -134,8 +137,13 @@ export default function ContactPage() {
           return (
             <label key={f.name} className={styles.field} data-filled={count > 0 || undefined}>
               <span className={`t-name ${styles.label}`}>
-                {text.label || f.name}
-                {text.hint && <span className={styles.hint}> {text.hint}</span>}
+                {isEmptyRich(text.label) ? f.name : <RichText inline value={text.label} />}
+                {!isEmptyRich(text.hint) && (
+                  <span className={styles.hint}>
+                    {" "}
+                    <RichText inline value={text.hint} />
+                  </span>
+                )}
               </span>
               {f.rows ? (
                 <textarea {...props} rows={f.rows} />
@@ -168,12 +176,12 @@ export default function ContactPage() {
             }}
           />
           <p className={`t-lead ${styles.status}`} role="status" aria-live="polite">
-            {messages(contact)[status]}
+            <RichText inline value={messages(contact)[status]} />
           </p>
         </div>
 
         <button type="submit" className={`t-nav ${styles.submit}`} disabled={status === "sending"}>
-          {status === "sending" ? "Enviando…" : contact.submitLabel || "Enviar"}
+          {status === "sending" ? "Enviando…" : <RichText inline value={firstRich(contact.submitLabel, "Enviar")} />}
         </button>
       </form>
 

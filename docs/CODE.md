@@ -121,7 +121,11 @@ the JSON directly. It also rewrites media paths for the sub-folder (see [Base pa
 Service URLs are generated from the names with `slugify` ([`src/lib/text.ts`](../src/lib/text.ts)):
 "Detalles para invitados" → `/servicios/detalles-para-invitados`. Renaming a category in the CMS changes its URL.
 
-Long texts are **rich-text** fields (bold, italic, links and three paragraph sizes, offered in Tina as "Heading 2/3/4").
+Every text shown on the site is a **rich-text** field (bold, italic, underline, links and three paragraph sizes,
+offered in Tina as "Heading 2/3/4"; Tina has no underline, so its highlighter is used and the site shows it underlined).
+Short texts (menu names, titles, buttons, captions…) are rendered with `<RichText inline>`. Plain-text fields left:
+URLs, Instagram, e-mail, alt texts, form placeholders, the site name/description and the service category names
+(their URLs come from them).
 Tina saves them as Markdown; inside the visual editor it hands them over already parsed. `src/lib/richText.ts` turns
 the Markdown into the same tree (only the subset the editor produces) and `RichText` renders both.
 

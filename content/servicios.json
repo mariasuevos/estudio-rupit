@@ -108,6 +108,7 @@
     {
       "title": "Escenografía",
       "description": "La escenografía o “set design” implica la creación de una atmósfera coherente y cuidada a través de la combinación de diversos elementos [mobiliario, iluminación, flores, textiles, etc.]",
+      "descriptionOnPhones": false,
       "optionsInfoOnly": true,
       "items": [
         {

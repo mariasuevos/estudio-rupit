@@ -5,14 +5,40 @@ import { SIZES, toRichRoot, type RichBlock, type RichInline, type RichTextValue 
  * Formatted text from TinaCMS (see lib/richText.ts). Every block is a <p> (a "size" is only a class:
  * rich-lg / rich-md / rich-sm, styled in typography.css) or a bulleted list; bold → <strong>, italic → <em>.
  * `blockClassName(i)` adds a class to the i-th paragraph (used by layouts that place paragraphs one by one).
+ * `inline`: for short texts inside a heading, a button, a link…: no paragraphs, just the formatted words
+ * (several paragraphs are joined with line breaks; a paragraph's size still applies).
  */
 export default function RichText({
   value,
   blockClassName,
+  inline = false,
 }: {
   value?: RichTextValue | null;
   blockClassName?: (index: number) => string | undefined;
+  inline?: boolean;
 }) {
+  if (inline) {
+    return (
+      <>
+        {toRichRoot(value).children.map((block, i) => {
+          const nodes = block.type === "ul" || block.type === "ol" ? (block.children as RichBlock[]).flatMap(listItemInline) : (block.children ?? []) as RichInline[];
+          const size = SIZES[block.type];
+          return (
+            <Fragment key={i}>
+              {i > 0 && <br />}
+              {size ? (
+                <span className={`rich-${size}`}>
+                  <Inline nodes={nodes} />
+                </span>
+              ) : (
+                <Inline nodes={nodes} />
+              )}
+            </Fragment>
+          );
+        })}
+      </>
+    );
+  }
   return (
     <>
       {toRichRoot(value).children.map((block, i) => {
@@ -68,6 +94,7 @@ function Inline({ nodes }: { nodes: RichInline[] }) {
             {part}
           </Fragment>
         ));
+        if (node.underline || node.highlight) content = <u className="rich-u">{content}</u>;
         if (node.italic) content = <em>{content}</em>;
         if (node.bold) content = <strong>{content}</strong>;
         return <Fragment key={i}>{content}</Fragment>;

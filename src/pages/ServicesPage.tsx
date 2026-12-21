@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router";
-import { asset, useServices } from "../content";
+import { asset, useServices, type ServiceOption } from "../content";
 import { slugify } from "../lib/text";
-import { firstRich, isEmptyRich, type RichTextValue } from "../lib/richText";
+import { firstRich, isEmptyRich } from "../lib/richText";
 import RichText from "../components/RichText";
 import { resolveService } from "../lib/services";
 import PhotoList from "../components/PhotoList";
@@ -136,13 +136,13 @@ export default function ServicesPage() {
         {/* Phones: a category with sub-options shows its own text and photos (desktop: the general videos/photos) */}
         {!notFound && !selected && mobileSource && (
           <div className={`${styles.photos} ${styles.mobileOnly}`}>
-            <Description text={mobileSource.description} />
+            <Description option={mobileSource} />
             <PhotoList key={params.category} items={mobileSource.items ?? []} />
           </div>
         )}
 
         <div className={`${styles.photos} ${mobileSource && !selected ? styles.desktopOnly : ""}`}>
-          <Description text={selected?.description} />
+          <Description option={selected} />
           {notFound ? (
             <p className="t-lead">No encontrado.</p>
           ) : media.length ? (
@@ -158,9 +158,10 @@ export default function ServicesPage() {
   );
 }
 
-/** Uppercase italic text above the photos (phones only). */
-function Description({ text }: { text?: RichTextValue }) {
-  if (isEmptyRich(text)) return null;
+/** Uppercase italic text above the photos (phones only, unless "Mostrar el texto también en móvil" is unticked). */
+function Description({ option }: { option?: ServiceOption }) {
+  const text = option?.description;
+  if (isEmptyRich(text) || option?.descriptionOnPhones === false) return null; // unticked in Tina: computers only
   return (
     <div className={styles.description}>
       <RichText value={text} />

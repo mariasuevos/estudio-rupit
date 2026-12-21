@@ -18,7 +18,11 @@ export default function AboutPage() {
 
       <div className={styles.text}>
         <div className={`t-lead ${styles.intro}`}>
-          {about.heading && <h2 className={styles.heading}>{about.heading}</h2>}
+          {!isEmptyRich(about.heading) && (
+            <h2 className={styles.heading}>
+              <RichText inline value={about.heading} />
+            </h2>
+          )}
           {/* Phones: the 1st and 2nd paragraphs go under the left and right names */}
           <RichText
             value={about.intro}
@@ -28,10 +32,18 @@ export default function AboutPage() {
 
         <div className={styles.bottom}>
           {!isEmptyRich(about.closing) && <RichText value={about.closing} blockClassName={() => styles.closing} />}
-          {(about.nameLeft || about.nameRight) && (
+          {(!isEmptyRich(about.nameLeft) || !isEmptyRich(about.nameRight)) && (
             <div className={styles.names}>
-              {about.nameLeft && <p className={`t-name ${styles.name} ${styles.nameLeft}`}>{about.nameLeft}</p>}
-              {about.nameRight && <p className={`t-name ${styles.name} ${styles.nameRight}`}>{about.nameRight}</p>}
+              {!isEmptyRich(about.nameLeft) && (
+                <p className={`t-name ${styles.name} ${styles.nameLeft}`}>
+                  <RichText inline value={about.nameLeft} />
+                </p>
+              )}
+              {!isEmptyRich(about.nameRight) && (
+                <p className={`t-name ${styles.name} ${styles.nameRight}`}>
+                  <RichText inline value={about.nameRight} />
+                </p>
+              )}
             </div>
           )}
         </div>

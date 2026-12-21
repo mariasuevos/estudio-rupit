@@ -4,7 +4,7 @@
  * and there is free space before the options.
  * Categories, sub-options and photos start below the vertical menu; the general videos/photos start at the top.
  */
-.page { padding-top: var(--page-top); }
+.page { padding: var(--page-top) 0 var(--page-footer-gap); }
 
 /* Computers: always at least one screen tall, so the footer only appears when scrolling
    (and does not jump down when a category's options unfold) */
