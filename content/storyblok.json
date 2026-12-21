@@ -2752,11 +2752,43 @@
         "component": "about",
         "name_left": {
           "type": "doc",
-          "content": []
+          "attrs": {
+            "backgroundColor": null
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              },
+              "content": [
+                {
+                  "text": "MAR DE LUNA",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
         },
         "name_right": {
           "type": "doc",
-          "content": []
+          "attrs": {
+            "backgroundColor": null
+          },
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              },
+              "content": [
+                {
+                  "text": "JIMENA SIERRA",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
         }
       }
     },
