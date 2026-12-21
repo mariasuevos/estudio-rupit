@@ -67,26 +67,39 @@
   inset: 0;
 }
 
-/* The chosen option's or category's photos, zigzagging like the illustrations (no overlap: they have captions) */
-.selected { margin-top: var(--services-illustrations-top); }
-.selectedText { margin: 0 0 var(--services-illustrations-top) var(--services-overview-left); }
+/*
+ * The chosen option's or category's photos: one column, every photo and text on the same left edge as the
+ * columns above. Photos as wide as the columns, but never taller than the screen (so each one is seen whole).
+ */
+.selected {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--photo-list-gap);
+  margin-top: var(--services-illustrations-top);
+  padding: 0 var(--services-overview-right) 0 var(--services-overview-left);
+}
+.selected .selectedText {
+  max-width: var(--text-measure);
+  margin: 0;
+  text-align: left;
+}
 .selectedPhotos {
   display: flex;
   flex-direction: column;
-  gap: var(--services-title-gap);
+  align-items: flex-start;
+  gap: var(--photo-list-gap);
+  width: 100%;
 }
-.selectedPhoto {
-  width: var(--services-illustration-width);
-  margin: 0;
-}
+.selectedPhoto { margin: 0; }
 .selectedPhoto img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  max-height: 88svh;
 }
 .selectedPhoto figcaption { margin-top: var(--photo-caption-gap); }
-.selectedPhoto:nth-child(odd) { margin-left: var(--services-overview-left); }
-.selectedPhoto:nth-child(even) { align-self: flex-end; margin-right: var(--services-overview-right); text-align: right; }
 
 /* Illustrations below, zigzagging: odd ones on the left, even ones on the right and a little lower */
 .illustrations {
