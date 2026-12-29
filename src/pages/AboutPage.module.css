@@ -1,18 +1,20 @@
 /*
- * One column, on computers and phones alike: the square photo on top (level with the top of the menu), the text
- * under it, both on the same left edge and as wide as each other: heading and paragraphs, then the closing line.
+ * Computers: two columns starting just under the vertical menu: the text on the left (heading and paragraphs at
+ * the top, closing line at the bottom, as tall as the photo) and the square photo on the right.
+ * Phones: one column (see the end of the file).
  * --about-leading: the "Interlineado" chosen in Storyblok (set on .text); without it, the usual line height.
  */
 .about {
   display: grid;
-  grid-template-columns: var(--about-width);
-  row-gap: var(--about-photo-gap);
-  padding: var(--page-top) 0 var(--page-footer-gap) var(--about-left);
+  grid-template-columns: var(--about-text-width) var(--about-photo-width);
+  column-gap: calc(var(--about-photo-left) - var(--about-text-left) - var(--about-text-width));
+  padding: var(--content-below-menu) 0 var(--page-footer-gap) var(--about-text-left);
 }
 
 .text {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: var(--space-7);
 }
 .intro {
@@ -35,7 +37,18 @@
   line-height: var(--about-leading, normal);
 }
 
-.photo {
-  order: -1;
-  aspect-ratio: 1;
+.photo { aspect-ratio: 1; }
+
+/*
+ * ---- Phones: one column: the square photo on top (level with the top of the menu, which stays on the left),
+ * the text under it, both on the same left edge and as wide as each other ----
+ */
+@media (max-width: 47.99rem) {
+  .about {
+    grid-template-columns: var(--about-width);
+    row-gap: var(--about-photo-gap);
+    padding: var(--page-top) 0 var(--page-footer-gap) var(--about-left);
+  }
+  .text { justify-content: flex-start; }
+  .photo { order: -1; }
 }

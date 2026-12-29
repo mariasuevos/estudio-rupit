@@ -67,7 +67,13 @@
   --content-right: 4.2vw;                   /* right margin of photos, text and footer block */
 
   /* ---- Sobre rupit ---- */
-  --about-left: 19.8vw;                     /* sobre rupit: left edge of the photo and the text */
+  /* sobre rupit, computers: text column on the left, square photo on the right */
+  --about-text-left: 20.6vw;
+  --about-text-width: 31vw;
+  --about-photo-left: 58.2vw;
+  --about-photo-width: 30.6vw;
+  /* sobre rupit, phones: one column (photo, then text) */
+  --about-left: 19.8vw;                     /* left edge of the photo and the text */
   --about-width: 65vw;                      /* width of the square photo and of the text under it */
   --about-photo-gap: clamp(2rem, 5.5vw, 4.5rem); /* photo → text */
   --text-about: clamp(0.875rem, 0.3rem + 0.8vw, 1.1875rem); /* italic text */
