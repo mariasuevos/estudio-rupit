@@ -122,7 +122,8 @@
   --contact-line: color-mix(in srgb, var(--brand-plum) 14%, var(--brand-beige));
   --contact-submit-top: clamp(0.75rem, 2.2svh, 3rem);
   --contact-submit-height: clamp(2.5rem, 5.2svh, 4.25rem);
-  --contact-text-width: 40vw;
+  --contact-text-width: 44vw;
+  --contact-text-gap: clamp(2rem, 7vw, 5.5rem);   /* computers: end of the form → text on the left */
   --text-form: clamp(0.875rem, 0.4rem + 0.6vw, 1.125rem);
 
   /* ---- Legal pages (Storyblok "Página" stories): plum, logo and links at the top ---- */
