@@ -1,19 +1,18 @@
 /*
- * Two columns aligned top and bottom: the text column is as tall as the square photo,
- * with the intro at the top and the closing line at the bottom.
+ * One column: the square photo on top (level with the top of the menu), the text under it, both on the same
+ * left edge and as wide as each other: heading and paragraphs, then the closing line.
  * --about-leading: the "Interlineado" chosen in Storyblok (set on .text); without it, the usual line height.
  */
 .about {
   display: grid;
-  grid-template-columns: var(--about-text-width) var(--about-photo-width);
-  column-gap: calc(var(--about-photo-left) - var(--about-text-left) - var(--about-text-width));
-  padding: var(--content-below-menu) 0 var(--page-footer-gap) var(--about-text-left); /* starts under the menu */
+  grid-template-columns: var(--about-width);
+  row-gap: var(--about-photo-gap);
+  padding: var(--page-top) 0 var(--page-footer-gap) var(--about-left);
 }
 
 .text {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: var(--space-7);
 }
 .intro {
@@ -36,7 +35,10 @@
   line-height: var(--about-leading, normal);
 }
 
-.photo { aspect-ratio: 1; }
+.photo {
+  order: -1;
+  aspect-ratio: 1;
+}
 
 /* ---- Phones: photo edge to edge on top; below, the text in one column, left-aligned ---- */
 @media (max-width: 47.99rem) {
