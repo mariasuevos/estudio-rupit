@@ -122,6 +122,14 @@ em { font-style: var(--rich-em, italic); }
 .rich-size-48 { font-size: calc(48px * var(--rich-size-scale)); }
 .rich-size-60 { font-size: calc(60px * var(--rich-size-scale)); }
 .rich-size-72 { font-size: calc(72px * var(--rich-size-scale)); }
+/*
+ * A blank line typed in Storyblok (Enter twice): exactly one empty line between the paragraphs around it,
+ * instead of the usual space between paragraphs (which would otherwise be added on both sides).
+ */
+.rich-blank,
+.rich-blank + * { margin-top: 0 !important; }
+.rich-blank + .rich-blank { margin-top: 0 !important; }
+
 .rich-list {
   list-style: none;
   padding: 0;

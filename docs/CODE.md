@@ -123,7 +123,8 @@ Every text shown on the site is a **rich-text** field: bold, italic, underline, 
 size in numbers for any selected words (the editor's *Style* menu, which applies the classes `rich-size-8` …
 `rich-size-72` from `typography.css`: pixels on a computer, ×0.75 on phones; the list is `FONT_SIZES` in
 `src/lib/richText.ts` and `scripts/storyblok/schema.mjs`). **No CSS changes upper/lower case**: texts show exactly as
-written in Storyblok (what looks like capitals is typed in capitals). Short texts (menu names, titles, buttons, captions…) are rendered with `<RichText inline>`.
+written in Storyblok (what looks like capitals is typed in capitals). An empty paragraph (Enter twice) is shown as one blank line
+(`.rich-blank`); text pasted from other programs may arrive inside tables, whose paragraphs are shown one by one. Short texts (menu names, titles, buttons, captions…) are rendered with `<RichText inline>`.
 Plain-text fields left: links, Instagram, e-mail, form placeholders, the site name/description and the service names
 (their URLs come from them). [`src/lib/richText.ts`](../src/lib/richText.ts) turns Storyblok's JSON (or Markdown, the
 old format, used by the migration) into one tree that `RichText` renders.
