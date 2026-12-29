@@ -158,6 +158,10 @@
   --hero-symbol-width: max(11rem, 25.6vw);  /* moon + 3 dots */
   --hero-logo-gap: 6.7vw;                     /* space between them */
   --hero-logo-top: 53%;                     /* vertical position: 50% = centred, higher % = lower */
+  /* Home: colours of the photo's top (sky) and bottom edges. Painted around the photo wherever the phone doesn't
+     let it reach (status bar, behind the browser bars), so it looks like more sky. Update them if the photo changes. */
+  --hero-sky-top: #87b2c7;
+  --hero-sky-bottom: #afc8d6;
   --hero-label-size: clamp(0.8125rem, 0.6rem + 0.45vw, 1rem); /* section name under a mark */
   --nav-fade-opacity: 0.5;      /* other marks, inner pages */
   --nav-fade-opacity-hero: 0;   /* other marks on hover, home (they disappear) */

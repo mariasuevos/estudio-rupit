@@ -2907,7 +2907,7 @@
             {
               "type": "paragraph",
               "attrs": {
-                "textAlign": "right"
+                "textAlign": "left"
               },
               "content": [
                 {
@@ -2932,12 +2932,6 @@
             "backgroundColor": null
           },
           "content": [
-            {
-              "type": "paragraph",
-              "attrs": {
-                "textAlign": null
-              }
-            },
             {
               "type": "paragraph",
               "attrs": {
