@@ -66,7 +66,7 @@ export default function RichText({
         }
         const classes = ["rich", SIZES[block.type] && `rich-${SIZES[block.type]}`, blockClassName?.(n)];
         return (
-          <p key={i} className={classes.filter(Boolean).join(" ")}>
+          <p key={i} className={classes.filter(Boolean).join(" ")} style={block.align ? { textAlign: block.align } : undefined}>
             <Inline nodes={(block.children ?? []) as RichInline[]} />
           </p>
         );

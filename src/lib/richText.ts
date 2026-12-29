@@ -29,8 +29,13 @@ export type RichLeaf = {
   size?: Size;
 };
 export type RichInline = RichLeaf | { type: "break" } | { type: "a"; url: string; children: RichInline[] };
-/** A paragraph ("p", or "h2"–"h4" for a whole paragraph's size), or a bulleted list ("ul" → "li" → "lic" → inline). */
-export type RichBlock = { type: string; children?: (RichInline | RichBlock)[] };
+/**
+ * A paragraph ("p", or "h2"–"h4" for a whole paragraph's size), or a bulleted list ("ul" → "li" → "lic" → inline).
+ * align: the alignment chosen in the editor for that paragraph (undefined = the page's usual one).
+ */
+export type Align = "left" | "center" | "right" | "justify";
+export type RichBlock = { type: string; align?: Align; children?: (RichInline | RichBlock)[] };
+const ALIGNS = new Set(["left", "center", "right", "justify"]);
 export type RichRoot = { type: "root"; children: RichBlock[] };
 
 /** Storyblok's rich-text JSON (only what the site reads). */
@@ -223,7 +228,8 @@ export function fromStoryblok(doc: SbRichDoc): RichRoot {
       }
       const level = Number(n.attrs?.level);
       const type = n.type === "heading" && SIZES[`h${level}`] ? `h${level}` : "p";
-      return [{ type, children: inline(n.content) }];
+      const align = String(n.attrs?.textAlign ?? "");
+      return [{ type, ...(ALIGNS.has(align) ? { align: align as Align } : {}), children: inline(n.content) }];
     });
   // Empty paragraphs are blank lines (Enter twice), except at the very start or end, where they show nothing
   const blocks = toBlocks(doc.content);

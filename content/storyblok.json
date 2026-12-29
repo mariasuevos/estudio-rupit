@@ -2660,287 +2660,17 @@
               "type": "paragraph",
               "attrs": {
                 "textAlign": "left"
-              }
-            },
-            {
-              "type": "table",
+              },
               "content": [
                 {
-                  "type": "tableRow",
-                  "content": [
+                  "text": "Integramos diseño gráfico y escenográfico para construir proyectos de dirección artística para bodas y eventos. Apostamos por un lenguaje sencillo, orgánico y cotidiano. Partiendo de su base como artistas y diseñadoras, Mar de Luna y Jimena Sierra abordan cada proyecto desde una mirada propia, buscando maneras de crear alejadas de soluciones estandarizadas.",
+                  "type": "text",
+                  "marks": [
                     {
-                      "type": "tableCell",
+                      "type": "styled",
                       "attrs": {
-                        "align": null,
-                        "colspan": 1,
-                        "rowspan": 1,
-                        "colwidth": null,
-                        "backgroundColor": null
-                      },
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "attrs": {
-                            "textAlign": null
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "tableCell",
-                      "attrs": {
-                        "align": null,
-                        "colspan": 1,
-                        "rowspan": 1,
-                        "colwidth": [
-                          325
-                        ],
-                        "backgroundColor": null
-                      },
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "attrs": {
-                            "textAlign": null
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "tableCell",
-                      "attrs": {
-                        "align": null,
-                        "colspan": 1,
-                        "rowspan": 1,
-                        "colwidth": null,
-                        "backgroundColor": null
-                      },
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "attrs": {
-                            "textAlign": null
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "tableRow",
-                  "content": [
-                    {
-                      "type": "tableCell",
-                      "attrs": {
-                        "align": null,
-                        "colspan": 1,
-                        "rowspan": 1,
-                        "colwidth": null,
-                        "backgroundColor": null
-                      },
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "attrs": {
-                            "textAlign": null
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "tableCell",
-                      "attrs": {
-                        "align": null,
-                        "colspan": 1,
-                        "rowspan": 1,
-                        "colwidth": [
-                          325
-                        ],
-                        "backgroundColor": null
-                      },
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "attrs": {
-                            "textAlign": null
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "tableCell",
-                      "attrs": {
-                        "align": null,
-                        "colspan": 1,
-                        "rowspan": 1,
-                        "colwidth": null,
-                        "backgroundColor": null
-                      },
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "attrs": {
-                            "textAlign": null
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "tableRow",
-                  "content": [
-                    {
-                      "type": "tableCell",
-                      "attrs": {
-                        "align": null,
-                        "colspan": 1,
-                        "rowspan": 1,
-                        "colwidth": null,
-                        "backgroundColor": null
-                      },
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "attrs": {
-                            "textAlign": null
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "tableCell",
-                      "attrs": {
-                        "align": null,
-                        "colspan": 1,
-                        "rowspan": 1,
-                        "colwidth": [
-                          325
-                        ],
-                        "backgroundColor": null
-                      },
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "attrs": {
-                            "textAlign": null
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "tableCell",
-                      "attrs": {
-                        "align": null,
-                        "colspan": 1,
-                        "rowspan": 1,
-                        "colwidth": null,
-                        "backgroundColor": null
-                      },
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "attrs": {
-                            "textAlign": null
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "table",
-              "content": [
-                {
-                  "type": "tableRow",
-                  "content": [
-                    {
-                      "type": "tableCell",
-                      "attrs": {
-                        "align": null,
-                        "colspan": 1,
-                        "rowspan": 1,
-                        "colwidth": [
-                          286
-                        ],
-                        "backgroundColor": null
-                      },
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "attrs": {
-                            "textAlign": "left"
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "tableCell",
-                      "attrs": {
-                        "align": null,
-                        "colspan": 1,
-                        "rowspan": 1,
-                        "colwidth": null,
-                        "backgroundColor": null
-                      },
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "attrs": {
-                            "textAlign": "left"
-                          },
-                          "content": [
-                            {
-                              "text": "Integramos diseño gráfico y escenográfico para construir proyectos de dirección artística para bodas y eventos.",
-                              "type": "text"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "paragraph",
-                          "attrs": {
-                            "textAlign": "left"
-                          },
-                          "content": [
-                            {
-                              "text": "Apostamos por un lenguaje sencillo, orgánico y cotidiano.",
-                              "type": "text"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "paragraph",
-                          "attrs": {
-                            "textAlign": "left"
-                          },
-                          "content": [
-                            {
-                              "text": "Partiendo de su base como artistas y diseñadoras, Mar de Luna y Jimena Sierra abordan cada proyecto desde una mirada propia, buscando maneras de crear alejadas de soluciones estandarizadas.",
-                              "type": "text"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "tableCell",
-                      "attrs": {
-                        "align": null,
-                        "colspan": 1,
-                        "rowspan": 1,
-                        "colwidth": null,
-                        "backgroundColor": null
-                      },
-                      "content": [
-                        {
-                          "type": "paragraph",
-                          "attrs": {
-                            "textAlign": null
-                          }
-                        }
-                      ]
+                        "class": "rich-size-14"
+                      }
                     }
                   ]
                 }
@@ -2968,7 +2698,15 @@
               "content": [
                 {
                   "text": "Abiertas siempre a cualquier proyecto o idea.",
-                  "type": "text"
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "styled",
+                      "attrs": {
+                        "class": "rich-size-12"
+                      }
+                    }
+                  ]
                 }
               ]
             }
@@ -2980,6 +2718,7 @@
             "alt": "",
             "name": "",
             "focus": "2644x1256:2645x1257",
+            "index": 0,
             "title": "",
             "filename": "//a.storyblok.com/f/297394123910794/5184x2920/4803f6ccbc/estudiorupit_pruebasmallorca-98.PNG",
             "copyright": "",
@@ -3012,6 +2751,12 @@
             "backgroundColor": null
           },
           "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              }
+            },
             {
               "type": "paragraph",
               "attrs": {

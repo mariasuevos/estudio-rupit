@@ -15,14 +15,27 @@ const FONT_SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 60, 72
 const STYLE_OPTIONS = FONT_SIZES.map((n) => ({ _uid: `size-${n}`, name: String(n), value: `rich-size-${n}` }));
 
 const RICH_HELP =
-  "Se ve tal cual lo escribes: mayúsculas y minúsculas incluidas. Selecciona palabras para ponerlas en negrita, cursiva, subrayado o enlace. Tamaño de letra: selecciona las palabras y elige el número en el menú de estilos (sin elegir nada, el tamaño de siempre). Intro = párrafo nuevo; Mayús + Intro = salto de línea.";
+  "Se ve tal cual lo escribes: mayúsculas y minúsculas incluidas. Selecciona palabras para ponerlas en negrita, cursiva, subrayado o enlace. Tamaño de letra: selecciona las palabras y elige el número en el menú de estilos (sin elegir nada, el tamaño de siempre). Alineación (izquierda, centro, derecha, justificado): por párrafo, con los botones de la barra; sin elegir, la de siempre. Intro = párrafo nuevo; Mayús + Intro = salto de línea.";
 
 const rich = (display_name, description = "", { lists = false } = {}) => ({
   type: "richtext",
   display_name,
   description: [description, RICH_HELP].filter(Boolean).join(" "),
   customize_toolbar: true,
-  toolbar: ["bold", "italic", "underline", "link", ...(lists ? ["list"] : []), "unset", "undo", "redo"],
+  toolbar: [
+    "bold",
+    "italic",
+    "underline",
+    "link",
+    ...(lists ? ["list"] : []),
+    "align-left",
+    "align-center",
+    "align-right",
+    "align-justify",
+    "unset",
+    "undo",
+    "redo",
+  ],
   style_options: STYLE_OPTIONS,
 });
 const text = (display_name, description = "", extra = {}) => ({ type: "text", display_name, description, ...extra });
