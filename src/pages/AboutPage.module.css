@@ -86,6 +86,8 @@
   .names { display: contents; }
   .text p,
   .text h2 { grid-column: 1 / -1; margin: 0; }
+  /* Blank lines typed in Storyblok: the paragraphs are placed one by one here, so they would only leave holes */
+  .text :global(.rich-blank) { display: none; }
   .about .intro > * + * { margin-top: 0; }
 
   .heading {
