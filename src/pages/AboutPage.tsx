@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { sb, useAbout } from "../content";
 import Slideshow from "../components/Slideshow";
 import { isEmptyRich } from "../lib/richText";
@@ -15,7 +16,10 @@ export default function AboutPage() {
     <article className={styles.about} {...sb(about)}>
       <h1 className="visually-hidden">sobre rupit</h1>
 
-      <div className={styles.text}>
+      <div
+        className={styles.text}
+        style={about.lineHeight ? ({ "--about-leading": about.lineHeight } as CSSProperties) : undefined}
+      >
         <div className={`t-lead ${styles.intro}`}>
           {!isEmptyRich(about.heading) && (
             <h2 className={styles.heading}>

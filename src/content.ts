@@ -72,6 +72,8 @@ export type About = Editable & {
   heading?: RichTextValue;
   intro?: RichTextValue;
   closing?: RichTextValue;
+  /** Interlineado chosen in Storyblok for the whole text (undefined = the usual one) */
+  lineHeight?: number;
   gallery?: Photo[];
 };
 export type Services = Editable & {

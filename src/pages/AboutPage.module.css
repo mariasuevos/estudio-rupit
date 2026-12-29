@@ -1,6 +1,7 @@
 /*
  * Two columns aligned top and bottom: the text column is as tall as the square photo,
- * with the intro at the top and the closing line + names at the bottom.
+ * with the intro at the top and the closing line at the bottom.
+ * --about-leading: the "Interlineado" chosen in Storyblok (set on .text); without it, the usual line height.
  */
 .about {
   display: grid;
@@ -17,7 +18,7 @@
 }
 .intro {
   font-size: var(--text-about);
-  line-height: 1.05;
+  line-height: var(--about-leading, 1.05);
 }
 .about .intro > * + * { margin-top: 1.05em; }
 
@@ -32,6 +33,7 @@
   --rich-em: normal;
   font-weight: var(--weight-regular);
   font-size: var(--text-about);
+  line-height: var(--about-leading, normal);
 }
 
 .photo { aspect-ratio: 1; }
@@ -71,7 +73,7 @@
     font-size: var(--text-mobile-legal);
     letter-spacing: 0.04em;
   }
-  .intro p { font-size: var(--text-mobile-body); line-height: 1.15; }
+  .intro p { font-size: var(--text-mobile-body); line-height: var(--about-leading, 1.15); }
   .closing {
     font-weight: var(--weight-semibold);
     font-size: var(--text-mobile-body);

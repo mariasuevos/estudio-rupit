@@ -109,6 +109,7 @@ export function toAbout(c: SbBlok) {
     heading: rich(c.heading),
     intro: rich(c.intro),
     closing: rich(c.closing),
+    lineHeight: Number(c.line_height) > 0 ? Number(c.line_height) : undefined,
     gallery: assets(c.gallery).map(photo),
   };
 }

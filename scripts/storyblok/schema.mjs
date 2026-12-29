@@ -176,6 +176,16 @@ export const components = [
       heading: rich("Titular (cursiva)"),
       intro: rich("Texto (cursiva)"),
       closing: rich("Frase final (abajo)"),
+      line_height: {
+        type: "option",
+        display_name: "Interlineado del texto",
+        description:
+          "Espacio entre las líneas de todo el texto de la página. Más bajo = líneas más juntas. Vacío = el de siempre (1,05 en ordenador; 1,15 en móvil).",
+        options: ["0.8", "0.85", "0.9", "0.95", "1", "1.05", "1.1", "1.15", "1.2", "1.3", "1.4", "1.5"].map((v) => ({
+          name: v.replace(".", ","),
+          value: v,
+        })),
+      },
       gallery: images("Fotos (van pasando solas)", "Se muestran en este orden, una tras otra, cada pocos segundos."),
     }),
   },
