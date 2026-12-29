@@ -140,8 +140,6 @@
   --footer-top: var(--space-6);    /* space between the page and the footer */
   --footer-left: 3.8vw;
   --footer-logo-width: 4.25rem;       /* phones: "estudio rupit" in the horizontal footer logo */
-  --footer-wordmark-height: clamp(7rem, 9.5vw, 12rem); /* vertical "estudio rupit" */
-  --footer-gap-wordmark: var(--space-5); /* wordmark → contact */
   --footer-gap-legal: var(--space-6);    /* contact → legal links */
   --footer-bottom: 7.2svh;         /* space under the legal links */
   --text-contact: clamp(0.75rem, 0.55rem + 0.35vw, 0.875rem);
@@ -149,6 +147,8 @@
   --text-legal: clamp(0.625rem, 0.55rem + 0.2vw, 0.8125rem);
 
   /* ---- Logo menu ---- */
+  --home-link-width: clamp(6.5rem, 9.5vw, 11rem); /* inner pages, computers: "estudio rupit" top-right (link home) */
+  --home-link-right: 8.7vw;                       /* its right margin */
   --nav-vertical-width: clamp(0.625rem, 0.9vw, 1.0625rem);           /* inner pages: dot size (menu height = this × 13.43) */
   --nav-vertical-label-size: clamp(0.9375rem, 0.4rem + 0.75vw, 1.25rem); /* inner pages: section name */
   /* Home hero logo: wordmark and dots are sized separately */

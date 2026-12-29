@@ -1,6 +1,6 @@
 import { useRef } from "react";
-import { Outlet, useLocation } from "react-router";
-import { useServices } from "../content";
+import { Link, Outlet, useLocation } from "react-router";
+import { asset, useServices, useSiteSettings } from "../content";
 import { serviceViewFromPath } from "../lib/services";
 import { useFitScreen } from "../lib/useFitScreen";
 import { useFitContent } from "../lib/useFitContent";
@@ -21,6 +21,7 @@ const FIT_PAGES: string[] = [];
 
 /**
  * Layout for inner pages: vertical menu + page + footer (the home page has none of them).
+ * Computers: "estudio rupit" top-right is the link home.
  * Phones: the way home is the logo in the footer; contacto (beige) keeps the contact details in its footer.
  * The services list is beige on phones.
  */
@@ -32,6 +33,8 @@ export default function Layout() {
   const beigeOnPhones = serviceViewFromPath(path, useServices()) === "list";
   useFitScreen(pathname);
   const main = useRef<HTMLElement>(null);
+  const { title } = useSiteSettings();
+  const wordmark = `url(${asset("/brand/logo-texto-blanco.png")})`; // used as a mask, painted in the text colour
   useFitContent(main, fit);
 
   return (
@@ -41,6 +44,11 @@ export default function Layout() {
       <header className={styles.menu}>
         <LogoNav variant="vertical" />
       </header>
+
+      {/* Computers only: "estudio rupit", top-right, the way home */}
+      <Link to="/" className={styles.homeLink} aria-label={`${title} — inicio`}>
+        <span style={{ maskImage: wordmark, WebkitMaskImage: wordmark }} />
+      </Link>
 
       <main ref={main} className={styles.main}>
         <Outlet />

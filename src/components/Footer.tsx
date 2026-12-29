@@ -1,5 +1,4 @@
-import { Link } from "react-router";
-import { asset, sb, useSiteSettings } from "../content";
+import { sb, useSiteSettings } from "../content";
 import { isEmptyRich } from "../lib/richText";
 import HorizontalLogo from "./HorizontalLogo";
 import RichText from "./RichText";
@@ -8,7 +7,7 @@ import styles from "./Footer.module.css";
 
 /**
  * Footer for every page except the home page.
- * Computers: vertical wordmark, contact and legal links, stacked on the left.
+ * Computers: contact and legal links, stacked on the left (the link home is "estudio rupit" top-right, in Layout).
  * Phones: centred; the horizontal logo ("estudio rupit" + moon and dots, the link home) and the legal links.
  * `compactOnPhones` = false (contacto): the contact details above the logo too.
  */
@@ -20,16 +19,6 @@ export default function Footer({ compactOnPhones = false }: { compactOnPhones?: 
 
   return (
     <footer className={`${styles.footer} ${compactOnPhones ? styles.compact : ""}`} {...sb(siteSettings)}>
-      <Link to="/" className={styles.wordmarkLink} aria-label={`${siteSettings.title} — inicio`}>
-        <img
-          className={styles.wordmark}
-          src={asset("/brand/logo-texto-morado-vertical.png")}
-          alt=""
-          width={119}
-          height={800}
-        />
-      </Link>
-
       <div className={`${styles.contact} t-contact`}>
         {handle && (
           <a href={`https://www.instagram.com/${handle.toLowerCase()}/`} target="_blank" rel="noreferrer">

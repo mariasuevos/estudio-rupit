@@ -14,6 +14,26 @@
   z-index: 10;
 }
 
+/* "estudio rupit" top-right, the link home (computers only), level with the first menu dot */
+.homeLink {
+  position: absolute;
+  top: calc(var(--page-top) + (var(--nav-vertical-width) - var(--home-link-width) * 117 / 800) / 2);
+  right: var(--home-link-right);
+  z-index: 10;
+  color: var(--color-text);
+  line-height: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+.homeLink:hover { opacity: 0.7; }
+.homeLink span {
+  display: block;
+  width: var(--home-link-width);
+  aspect-ratio: 800 / 117; /* logo-texto-blanco.png */
+  background: currentColor;
+  mask: center / contain no-repeat;
+  -webkit-mask: center / contain no-repeat;
+}
+
 /* Short pages: keep the footer below the menu (menu height = dot size × 3518/262) */
 .main {
   min-height: calc(var(--page-top) + var(--nav-vertical-width) * 13.43 + var(--space-8));
@@ -30,6 +50,8 @@
 
 /* ---- Phones ---- */
 @media (max-width: 47.99rem) {
+  .homeLink { display: none; } /* phones: the logo in the footer is the way home */
+
   /* contacto: <main> fills the screen above the footer, so the page can share that height out */
   /* Pages that never scroll (FIT_PAGES in Layout): exactly one screen, the page fills what the footer leaves */
   .fit {
