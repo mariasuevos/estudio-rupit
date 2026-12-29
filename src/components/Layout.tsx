@@ -15,7 +15,7 @@ const BEIGE_PAGES = ["/contacto"];
  * Phones: pages that never scroll. Exactly one screen tall with their footer; their <main> fills the space
  * above it and, if needed, the page is scaled down to fit (useFitContent).
  */
-const FIT_PAGES = ["/sobre-rupit", "/contacto"];
+const FIT_PAGES = ["/contacto"];
 
 /**
  * Layout for inner pages: vertical menu + page + footer (the home page has none of them).

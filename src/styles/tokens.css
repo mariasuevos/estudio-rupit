@@ -61,7 +61,7 @@
   --page-left: 4.7vw;                       /* left edge of the menu, intro text and footer */
   --page-top: clamp(1.75rem, 5vh, 4rem);    /* top of the menu */
   /* Computers: where the content starts, just under the vertical menu (menu height = dot size × 13.43);
-     same as proyectos and servicios (sobre rupit, contacto) */
+     same as proyectos and servicios (contacto) */
   --content-below-menu: calc(var(--page-top) + var(--nav-vertical-width) * 13.43 + var(--services-grid-top));
   --content-left: 29.3vw;                   /* content column on inner pages (photo, names, text) */
   --content-right: 4.2vw;                   /* right margin of photos, text and footer block */
