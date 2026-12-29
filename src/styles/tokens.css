@@ -200,7 +200,7 @@
     --text-mobile-home: 0.875rem;            /* "INICIO", top-right */
     --text-mobile-legal: 0.5rem;             /* footer legal links (one line) */
     --hero-symbol-width-mobile: 74vw;        /* home: moon + 3 dots */
-    --hero-logo-top-mobile: 50%;             /* home: moon + dots centred */
+    --hero-logo-top-mobile: 50svh;           /* home: moon + dots centred between the browser bars */
     --contact-side-mobile: 18vw;             /* contacto: margin at each side of the form and its text */
     --services-mobile-pivot: 52%;            /* vertical line the categories zigzag around */
     --text-services-mobile-title: 0.8125rem;

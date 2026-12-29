@@ -8,7 +8,9 @@
   inset: 0; /* whole screen, also behind the phone's bottom bar (viewport-fit=cover in index.html) */
   overflow: visible; /* the photo may reach below the screen's edge (behind the browser's bottom bar) */
   /* Around the photo (if a phone leaves any gap): the photo's own sky colours, never plum */
-  background: linear-gradient(var(--hero-sky-top), var(--hero-sky-bottom));
+  /* iPhone Safari paints its top/bottom bars with the background-color of a fixed element touching the edge
+     (it ignores <meta name="theme-color">), so it needs a plain colour here, not only the gradient */
+  background: var(--hero-sky-top) linear-gradient(var(--hero-sky-top), var(--hero-sky-bottom));
 }
 .image {
   position: absolute;
@@ -63,4 +65,26 @@
 :global(body):has(.hero) {
   overflow: hidden;
   overscroll-behavior: none;
+}
+
+/*
+ * Phones: only the photo, also behind the browser's bars. iPhone Safari (iOS 26+) cuts position: fixed elements at its
+ * bars and paints a plain strip there; normal page content does show behind them. So here nothing is fixed, and the
+ * photo reaches past both edges of the screen. touch-action (not overflow: hidden) is what stops the page from moving.
+ */
+@media (max-width: 47.99rem) {
+  .hero {
+    --bleed-top: 4rem;
+    --bleed-bottom: 6rem;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100lvh;
+    touch-action: pinch-zoom;
+  }
+  .image {
+    inset: calc(-1 * var(--bleed-top)) 0 auto;
+    height: calc(100% + var(--bleed-top) + var(--bleed-bottom));
+  }
+  :global(html):has(.hero),
+  :global(body):has(.hero) { overflow: visible; }
 }

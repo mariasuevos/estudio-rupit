@@ -1,13 +1,11 @@
 import { useEffect } from "react";
 import { sb, useHome, useSiteSettings } from "../content";
 import LogoNav from "../components/LogoNav";
-import { useFitScreen } from "../lib/useFitScreen";
 import styles from "./Home.module.css";
 
 export default function Home() {
   const home = useHome();
   const siteSettings = useSiteSettings();
-  useFitScreen("home"); // exact screen height, no scrolling
   useSkyThemeColor();
   return (
     <main className={styles.hero} {...sb(home)}>
