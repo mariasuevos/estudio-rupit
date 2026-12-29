@@ -1,18 +1,13 @@
 .carousel {
   overflow: hidden;
   width: 100%;
+  touch-action: pan-y; /* vertical swipes scroll the page, sideways ones move the carousel */
 }
 
 .track {
   display: flex;
   width: max-content;
-}
-.running {
-  animation: drift var(--duration) linear infinite;
-  animation-delay: var(--delay);
-}
-@keyframes drift {
-  to { transform: translateX(calc(-1 * var(--set-width))); }
+  will-change: transform;
 }
 
 /* Each set ends with the same gap as between photos, so the loop has no seam */
@@ -34,10 +29,6 @@
   height: var(--carousel-height);
   width: auto;
   user-select: none;
-}
-
-/* Reduced motion: no drifting, scroll sideways instead */
-@media (prefers-reduced-motion: reduce) {
-  .carousel { overflow-x: auto; }
-  .running { animation: none; }
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }

@@ -370,15 +370,15 @@
         },
         "lugar_hint": {
           "type": "doc",
+          "attrs": {
+            "backgroundColor": null
+          },
           "content": [
             {
               "type": "paragraph",
-              "content": [
-                {
-                  "text": "(si se sabe ya finca especificar)",
-                  "type": "text"
-                }
-              ]
+              "attrs": {
+                "textAlign": null
+              }
             }
           ]
         },
@@ -426,12 +426,18 @@
         },
         "lugar_label": {
           "type": "doc",
+          "attrs": {
+            "backgroundColor": null
+          },
           "content": [
             {
               "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              },
               "content": [
                 {
-                  "text": "LUGAR",
+                  "text": "LUGAR PREVISTO",
                   "type": "text"
                 }
               ]
@@ -504,12 +510,18 @@
         },
         "necesidad_label": {
           "type": "doc",
+          "attrs": {
+            "backgroundColor": null
+          },
           "content": [
             {
               "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              },
               "content": [
                 {
-                  "text": "¿PARA QUÉ NOS NECESITÁIS?",
+                  "text": "¿QUÉ NECESITÁIS?",
                   "type": "text"
                 }
               ]
@@ -530,7 +542,7 @@
             }
           ]
         },
-        "dudas_placeholder": "Cualquier duda u otra cuestión que queráis comentarnos.",
+        "dudas_placeholder": "",
         "duplicate_message": {
           "type": "doc",
           "content": [
@@ -545,11 +557,11 @@
             }
           ]
         },
-        "email_placeholder": "example@gmail.com",
-        "fecha_placeholder": "octubre 2027",
-        "lugar_placeholder": "Castellón, Valencia",
-        "nombres_placeholder": "Mar y Oskar",
-        "necesidad_placeholder": "Contadnos para qué nos necesitáis para preparar vuestro día."
+        "email_placeholder": "",
+        "fecha_placeholder": "",
+        "lugar_placeholder": "",
+        "nombres_placeholder": "",
+        "necesidad_placeholder": ""
       }
     },
     {

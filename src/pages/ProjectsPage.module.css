@@ -16,12 +16,11 @@
 @media (max-width: 47.99rem) {
   .page { padding-top: var(--mobile-content-top); }
   .intro { display: none; }
-  /* Sizes: set by the chosen layout (projectLayouts/option*.module.css) */
+  /* One project per screen: tall photos, lots of space between projects */
   .projects {
     margin-top: 0;
-    gap: var(--projects-gap);
-    --carousel-height: var(--projects-carousel-height);
-    --carousel-gap: var(--projects-photo-gap);
+    gap: var(--space-9);
+    --carousel-height: 56svh;
   }
   .caption {
     padding: 0 var(--content-right) 0 var(--page-left);
@@ -29,8 +28,8 @@
     font-style: italic;
     font-size: var(--text-mobile-body);
     line-height: 1.15;
-    margin-top: var(--projects-title-gap);
-    font-weight: var(--projects-title-weight);
+    margin-top: var(--space-6);
+    font-weight: var(--weight-semibold);
     letter-spacing: 0.04em;
-    }
+  }
 }
