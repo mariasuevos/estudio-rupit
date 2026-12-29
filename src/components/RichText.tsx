@@ -1,11 +1,12 @@
 import { Fragment, type ReactNode } from "react";
-import { SIZES, toRichRoot, type RichBlock, type RichInline, type RichTextValue } from "../lib/richText";
+import { SIZES, isBlankBlock, toRichRoot, type RichBlock, type RichInline, type RichTextValue } from "../lib/richText";
 
 /**
  * Formatted text from Storyblok (see lib/richText.ts). Every block is a <p> or a bulleted list; bold → <strong>,
  * italic → <em>. A size is only a class, styled in typography.css: rich-size-14… (Storyblok's Style menu, for
  * any words) or rich-lg / rich-md / rich-sm (a whole paragraph).
- * `blockClassName(i)` adds a class to the i-th paragraph (used by layouts that place paragraphs one by one).
+ * `blockClassName(i)` adds a class to the i-th paragraph (used by layouts that place paragraphs one by one; blank
+ * lines are not counted). An empty paragraph (Enter twice in the editor) is a blank line: <p class="rich-blank">.
  * `inline`: for short texts inside a heading, a button, a link…: no paragraphs, just the formatted words
  * (several paragraphs are joined with line breaks; a paragraph's size still applies).
  */
@@ -40,12 +41,21 @@ export default function RichText({
       </>
     );
   }
+  let n = -1; // index among the paragraphs with text
   return (
     <>
       {toRichRoot(value).children.map((block, i) => {
+        if (isBlankBlock(block)) {
+          return (
+            <p key={i} className="rich rich-blank" aria-hidden="true">
+              <br />
+            </p>
+          );
+        }
+        n += 1;
         if (block.type === "ul" || block.type === "ol") {
           return (
-            <ul key={i} className={["rich", "rich-list", blockClassName?.(i)].filter(Boolean).join(" ")}>
+            <ul key={i} className={["rich", "rich-list", blockClassName?.(n)].filter(Boolean).join(" ")}>
               {(block.children as RichBlock[]).map((item, j) => (
                 <li key={j}>
                   <Inline nodes={listItemInline(item)} />
@@ -54,7 +64,7 @@ export default function RichText({
             </ul>
           );
         }
-        const classes = ["rich", SIZES[block.type] && `rich-${SIZES[block.type]}`, blockClassName?.(i)];
+        const classes = ["rich", SIZES[block.type] && `rich-${SIZES[block.type]}`, blockClassName?.(n)];
         return (
           <p key={i} className={classes.filter(Boolean).join(" ")}>
             <Inline nodes={(block.children ?? []) as RichInline[]} />

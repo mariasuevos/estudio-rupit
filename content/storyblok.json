@@ -2652,31 +2652,309 @@
         "_uid": "7ffe2867-cab9-4995-858f-6471959c336c",
         "intro": {
           "type": "doc",
+          "attrs": {
+            "backgroundColor": null
+          },
           "content": [
             {
               "type": "paragraph",
+              "attrs": {
+                "textAlign": "left"
+              }
+            },
+            {
+              "type": "table",
               "content": [
                 {
-                  "text": "Integramos diseño gráfico y escenográfico para construir proyectos de dirección artística para bodas y eventos.",
-                  "type": "text"
+                  "type": "tableRow",
+                  "content": [
+                    {
+                      "type": "tableCell",
+                      "attrs": {
+                        "align": null,
+                        "colspan": 1,
+                        "rowspan": 1,
+                        "colwidth": null,
+                        "backgroundColor": null
+                      },
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "attrs": {
+                            "textAlign": null
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "tableCell",
+                      "attrs": {
+                        "align": null,
+                        "colspan": 1,
+                        "rowspan": 1,
+                        "colwidth": [
+                          325
+                        ],
+                        "backgroundColor": null
+                      },
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "attrs": {
+                            "textAlign": null
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "tableCell",
+                      "attrs": {
+                        "align": null,
+                        "colspan": 1,
+                        "rowspan": 1,
+                        "colwidth": null,
+                        "backgroundColor": null
+                      },
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "attrs": {
+                            "textAlign": null
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "content": [
+                    {
+                      "type": "tableCell",
+                      "attrs": {
+                        "align": null,
+                        "colspan": 1,
+                        "rowspan": 1,
+                        "colwidth": null,
+                        "backgroundColor": null
+                      },
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "attrs": {
+                            "textAlign": null
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "tableCell",
+                      "attrs": {
+                        "align": null,
+                        "colspan": 1,
+                        "rowspan": 1,
+                        "colwidth": [
+                          325
+                        ],
+                        "backgroundColor": null
+                      },
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "attrs": {
+                            "textAlign": null
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "tableCell",
+                      "attrs": {
+                        "align": null,
+                        "colspan": 1,
+                        "rowspan": 1,
+                        "colwidth": null,
+                        "backgroundColor": null
+                      },
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "attrs": {
+                            "textAlign": null
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "tableRow",
+                  "content": [
+                    {
+                      "type": "tableCell",
+                      "attrs": {
+                        "align": null,
+                        "colspan": 1,
+                        "rowspan": 1,
+                        "colwidth": null,
+                        "backgroundColor": null
+                      },
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "attrs": {
+                            "textAlign": null
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "tableCell",
+                      "attrs": {
+                        "align": null,
+                        "colspan": 1,
+                        "rowspan": 1,
+                        "colwidth": [
+                          325
+                        ],
+                        "backgroundColor": null
+                      },
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "attrs": {
+                            "textAlign": null
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "tableCell",
+                      "attrs": {
+                        "align": null,
+                        "colspan": 1,
+                        "rowspan": 1,
+                        "colwidth": null,
+                        "backgroundColor": null
+                      },
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "attrs": {
+                            "textAlign": null
+                          }
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
             {
-              "type": "paragraph",
+              "type": "table",
               "content": [
                 {
-                  "text": "Apostamos por un lenguaje sencillo, orgánico y cotidiano.",
-                  "type": "text"
-                }
-              ]
-            },
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "text": "Partiendo de su base como artistas y diseñadoras, Mar de Luna y Jimena Sierra abordan cada proyecto desde una mirada propia, buscando maneras de crear alejadas de soluciones estandarizadas.",
-                  "type": "text"
+                  "type": "tableRow",
+                  "content": [
+                    {
+                      "type": "tableCell",
+                      "attrs": {
+                        "align": null,
+                        "colspan": 1,
+                        "rowspan": 1,
+                        "colwidth": [
+                          286
+                        ],
+                        "backgroundColor": null
+                      },
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "attrs": {
+                            "textAlign": "left"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "tableCell",
+                      "attrs": {
+                        "align": null,
+                        "colspan": 1,
+                        "rowspan": 1,
+                        "colwidth": null,
+                        "backgroundColor": null
+                      },
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "attrs": {
+                            "textAlign": "left"
+                          },
+                          "content": [
+                            {
+                              "text": "Integramos diseño gráfico y escenográfico para construir proyectos de dirección artística para bodas y eventos.",
+                              "type": "text"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "paragraph",
+                          "attrs": {
+                            "textAlign": "left"
+                          }
+                        },
+                        {
+                          "type": "paragraph",
+                          "attrs": {
+                            "textAlign": "left"
+                          },
+                          "content": [
+                            {
+                              "text": "Apostamos por un lenguaje sencillo, orgánico y cotidiano.",
+                              "type": "text"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "paragraph",
+                          "attrs": {
+                            "textAlign": "left"
+                          }
+                        },
+                        {
+                          "type": "paragraph",
+                          "attrs": {
+                            "textAlign": "left"
+                          },
+                          "content": [
+                            {
+                              "text": "Partiendo de su base como artistas y diseñadoras, Mar de Luna y Jimena Sierra abordan cada proyecto desde una mirada propia, buscando maneras de crear alejadas de soluciones estandarizadas.",
+                              "type": "text"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "tableCell",
+                      "attrs": {
+                        "align": null,
+                        "colspan": 1,
+                        "rowspan": 1,
+                        "colwidth": null,
+                        "backgroundColor": null
+                      },
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "attrs": {
+                            "textAlign": null
+                          }
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -2684,9 +2962,21 @@
         },
         "closing": {
           "type": "doc",
+          "attrs": {
+            "backgroundColor": null
+          },
           "content": [
             {
               "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              }
+            },
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              },
               "content": [
                 {
                   "text": "Abiertas siempre a cualquier proyecto o idea.",
@@ -2730,20 +3020,50 @@
         ],
         "heading": {
           "type": "doc",
+          "attrs": {
+            "backgroundColor": null
+          },
           "content": [
             {
               "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              },
               "content": [
                 {
                   "text": "RUPIT ES UN ESTUDIO CREATIVO ",
-                  "type": "text"
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "styled",
+                      "attrs": {
+                        "class": "rich-md"
+                      }
+                    }
+                  ]
                 },
                 {
-                  "type": "hard_break"
+                  "type": "hard_break",
+                  "marks": [
+                    {
+                      "type": "styled",
+                      "attrs": {
+                        "class": "rich-md"
+                      }
+                    }
+                  ]
                 },
                 {
                   "text": "QUE BUSCA MANERAS PERSONALIZADAS DE CONTAR HISTORIAS",
-                  "type": "text"
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "styled",
+                      "attrs": {
+                        "class": "rich-md"
+                      }
+                    }
+                  ]
                 }
               ]
             }
@@ -2760,13 +3080,7 @@
               "type": "paragraph",
               "attrs": {
                 "textAlign": null
-              },
-              "content": [
-                {
-                  "text": "MAR DE LUNA",
-                  "type": "text"
-                }
-              ]
+              }
             }
           ]
         },
@@ -2780,13 +3094,7 @@
               "type": "paragraph",
               "attrs": {
                 "textAlign": null
-              },
-              "content": [
-                {
-                  "text": "JIMENA SIERRA",
-                  "type": "text"
-                }
-              ]
+              }
             }
           ]
         }

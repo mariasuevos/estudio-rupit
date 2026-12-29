@@ -208,20 +208,37 @@ export function fromStoryblok(doc: SbRichDoc): RichRoot {
         ? (child.content ?? []).flatMap((sub, j) => [...(j > 0 ? [{ type: "break" } as RichInline] : []), ...itemInline(sub)])
         : inline(child.content)),
     ]);
-  const blocks = (doc.content ?? []).flatMap((n): RichBlock[] => {
-    if (n.type === "bullet_list" || n.type === "ordered_list") {
-      return [
-        {
-          type: "ul",
-          children: (n.content ?? []).map((item) => ({ type: "li", children: [{ type: "lic", children: itemInline(item) }] })),
-        },
-      ];
-    }
-    const level = Number(n.attrs?.level);
-    const type = n.type === "heading" && SIZES[`h${level}`] ? `h${level}` : "p";
-    return [{ type, children: inline(n.content) }];
-  });
+  // Text pasted from other programs can arrive inside tables or quotes: their paragraphs are shown one by one
+  const CONTAINERS = new Set(["table", "tableRow", "tableCell", "tableHeader", "blockquote"]);
+  const toBlocks = (nodes: SbRichNode[] = []): RichBlock[] =>
+    nodes.flatMap((n): RichBlock[] => {
+      if (CONTAINERS.has(n.type)) return toBlocks(n.content);
+      if (n.type === "bullet_list" || n.type === "ordered_list") {
+        return [
+          {
+            type: "ul",
+            children: (n.content ?? []).map((item) => ({ type: "li", children: [{ type: "lic", children: itemInline(item) }] })),
+          },
+        ];
+      }
+      const level = Number(n.attrs?.level);
+      const type = n.type === "heading" && SIZES[`h${level}`] ? `h${level}` : "p";
+      return [{ type, children: inline(n.content) }];
+    });
+  // Empty paragraphs are blank lines (Enter twice), except at the very start or end, where they show nothing
+  const blocks = toBlocks(doc.content);
+  while (blocks.length && isBlankBlock(blocks[0])) blocks.shift();
+  while (blocks.length && isBlankBlock(blocks[blocks.length - 1])) blocks.pop();
   return { type: "root", children: blocks };
+}
+
+/** A paragraph with no visible text: shown as a blank line. */
+export function isBlankBlock(block: RichBlock): boolean {
+  if (block.type === "ul" || block.type === "ol") return false;
+  return !(block.children ?? []).some((n) => {
+    const node = n as RichInline;
+    return node.type === "break" ? false : node.type === "a" || (node.type === "text" && node.text.trim() !== "");
+  });
 }
 
 /** Where a link in Storyblok's editor goes: a web address, an e-mail or a page of the site. */
