@@ -115,7 +115,8 @@
 
   /* ---- Contacto ---- */
   /* The form starts level with the menu and its spacing follows the screen height, so it fits one screen */
-  --contact-form-left: 52.1vw;                     /* form occupies the right half */
+  --contact-form-left: 52.1vw;                     /* form starts in the middle of the screen */
+  --contact-form-width: 33vw;                      /* computers: width of the form */
   --contact-field-gap: clamp(0.5rem, 1.2svh, 1.3rem);      /* line → next label */
   --contact-label-gap: clamp(0.2rem, 0.58svh, 0.58rem);    /* label → input → line */
   --contact-input-indent: clamp(0.5rem, 1.1vw, 1rem);
