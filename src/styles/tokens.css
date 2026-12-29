@@ -116,15 +116,16 @@
   /* ---- Contacto ---- */
   /* The form starts level with the menu and its spacing follows the screen height, so it fits one screen */
   --contact-form-left: 52.1vw;                     /* form occupies the right half */
-  --contact-field-gap: clamp(0.75rem, 1.8svh, 2rem);    /* line → next label */
-  --contact-label-gap: clamp(0.3rem, 0.85svh, 0.9rem);  /* label → input → line */
+  --contact-field-gap: clamp(0.625rem, 1.45svh, 1.6rem);   /* line → next label */
+  --contact-label-gap: clamp(0.25rem, 0.7svh, 0.7rem);     /* label → input → line */
   --contact-input-indent: clamp(0.5rem, 1.1vw, 1rem);
   --contact-line: color-mix(in srgb, var(--brand-plum) 14%, var(--brand-beige));
   --contact-submit-top: clamp(0.75rem, 2.2svh, 3rem);
-  --contact-submit-height: clamp(2.5rem, 5.2svh, 4.25rem);
+  --contact-submit-height: clamp(2.25rem, 4.3svh, 3.5rem);
   --contact-text-width: 44vw;
   --contact-text-gap: clamp(2rem, 7vw, 5.5rem);   /* computers: end of the form → text on the left */
-  --text-form: clamp(0.875rem, 0.4rem + 0.6vw, 1.125rem);
+  --text-form: clamp(0.75rem, 0.35rem + 0.5vw, 0.9375rem);          /* what is typed in the form */
+  --text-form-label: clamp(0.75rem, 0.3rem + 0.65vw, 1rem);         /* field titles (NOMBRES…) */
 
   /* ---- Legal pages (Storyblok "Página" stories): plum, logo and links at the top ---- */
   --legal-top: clamp(3rem, 9vw, 8rem);              /* page top → logo */
