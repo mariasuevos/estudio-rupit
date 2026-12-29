@@ -115,7 +115,13 @@
 
   /* ---- Contacto ---- */
   /* The form starts level with the menu and its spacing follows the screen height, so it fits one screen */
-  --contact-form-left: 52.1vw;                     /* form occupies the right half */
+  --contact-left: 12.6vw;                          /* computers: left edge of the tagline, form, text and legal links */
+  --contact-form-width: 43.6vw;
+  --contact-form-top: 5vw;                         /* contact details → form */
+  --contact-flower-width: 40.6vw;                  /* the picture (petals ≈ 88% of it) */
+  --contact-flower-top: 2.8vw;
+  --contact-flower-right: 3vw;                     /* right edge of the picture (its transparent margin), from the window edge */
+  --contact-intro-size: clamp(0.875rem, 0.4rem + 1.1vw, 1.3rem); /* tagline and contact details */
   --contact-field-gap: clamp(0.5rem, 1.2svh, 1.3rem);      /* line → next label */
   --contact-label-gap: clamp(0.2rem, 0.58svh, 0.58rem);    /* label → input → line */
   --contact-input-indent: clamp(0.5rem, 1.1vw, 1rem);
@@ -203,6 +209,8 @@
     --hero-symbol-width-mobile: 74vw;        /* home: moon + 3 dots */
     --hero-logo-top-mobile: 50%;             /* home: moon + dots centred */
     --contact-side-mobile: 18vw;             /* contacto: margin at each side of the form and its text */
+    --contact-flower-width-mobile: 30vw;     /* contacto: the flower, top-right */
+    --contact-flower-right-mobile: 11vw;     /* its right edge, inside the text's right edge */
     --services-mobile-pivot: 52%;            /* vertical line the categories zigzag around */
     --text-services-mobile-title: 0.8125rem;
     --text-services-mobile-option: 0.8125rem;

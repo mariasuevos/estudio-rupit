@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
-import { sb, useContact, type Contact } from "../content";
+import { sb, useContact, useSiteSettings, type Contact } from "../content";
+import flower from "../assets/brand/flor-contacto.png";
 import { firstRich, isEmptyRich, type RichTextValue } from "../lib/richText";
 import RichText from "../components/RichText";
 import { sendContactEmail, type ContactMessage } from "../lib/email";
@@ -65,9 +66,16 @@ const messages = (contact: Contact): Partial<Record<Status, RichTextValue>> => (
   ),
 });
 
-/** "contacto": form on the right (sent by e-mail via EmailJS), text on the left under the menu. */
+/**
+ * "contacto": the flower top-right with the contact details under it; the form (sent by e-mail via EmailJS)
+ * and its text below. Computers: tagline on the left, level with the flower; form on the left.
+ * Phones: tagline under the contact details (right-aligned); form centred.
+ */
 export default function ContactPage() {
   const contact = useContact();
+  const siteSettings = useSiteSettings();
+  const details = siteSettings.footer ?? {};
+  const handle = details.instagram?.replace(/^@/, "");
   const [status, setStatus] = useState<Status>("idle");
   const sending = useRef(false); // blocks fast repeated clicks before React re-renders
   const sent = useRef(readSent());
@@ -117,6 +125,24 @@ export default function ContactPage() {
   return (
     <article className={styles.page} {...sb(contact)}>
       <h1 className="visually-hidden">contacto</h1>
+
+      {/* Shown as written in Storyblok (Ajustes → footer); links always lower case */}
+      <header className={styles.intro} {...sb(siteSettings)}>
+        <img className={styles.flower} src={flower} alt="" width={900} height={841} />
+        {!isEmptyRich(details.tagline) && (
+          <p className={`t-contact ${styles.tagline}`}>
+            <RichText inline value={details.tagline} />
+          </p>
+        )}
+        <p className={`t-contact ${styles.details}`}>
+          {handle && (
+            <a href={`https://www.instagram.com/${handle.toLowerCase()}/`} target="_blank" rel="noreferrer">
+              @{handle}
+            </a>
+          )}
+          {details.email && <a href={`mailto:${details.email.toLowerCase()}`}>{details.email}</a>}
+        </p>
+      </header>
 
       <form className={styles.form} onSubmit={onSubmit}>
         {FIELDS.map((f) => {

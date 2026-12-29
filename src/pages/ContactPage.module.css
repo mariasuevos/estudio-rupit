@@ -1,19 +1,57 @@
 /*
- * Figma "contacto": the form in the right half, starting just under the vertical menu (like proyectos); the
- * italic text below it, in the left half. The footer comes after the page (scrolling if needed).
- * Beige page (see Layout).
+ * Figma "contacto": the flower top-right (under "estudio rupit") with the contact details under it, right-aligned;
+ * the tagline on the left, level with the bottom of the flower. Below: the form and its italic text, on the left.
+ * The footer comes after the page (scrolling if needed). Beige page (see Layout).
  */
 .page {
-  display: grid;
-  grid-template-columns: var(--contact-form-left) 1fr;
-  align-items: start;
-  padding: var(--content-below-menu) 0 var(--page-footer-gap);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 0 var(--page-footer-gap);
 }
 
-.form {
+/* Flower + contact details + tagline */
+.intro {
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--space-6);
+  padding: 0 var(--home-link-right) 0 var(--contact-left);
+}
+.flower {
   grid-column: 2;
   grid-row: 1;
-  margin-right: var(--home-link-right); /* right half, ending where "estudio rupit" (top-right) ends */
+  width: var(--contact-flower-width);
+  height: auto;
+  margin: var(--contact-flower-top) calc(var(--contact-flower-right) - var(--home-link-right)) 0 0; /* past the padding */
+  pointer-events: none;
+  user-select: none;
+}
+.tagline,
+.details { font-size: var(--contact-intro-size); line-height: 1.05; }
+.tagline {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+  margin-bottom: 1.5vw; /* level with the bottom of the petals (the picture has a transparent margin) */
+  white-space: pre-line; /* line breaks typed in the CMS are kept */
+}
+.details {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  margin-top: 3.5vw;
+}
+.details a { color: inherit; text-decoration: none; }
+.details a:hover { font-weight: var(--weight-semibold); }
+
+.form {
+  width: var(--contact-form-width);
+  margin: var(--contact-form-top) 0 0 var(--contact-left);
   display: flex;
   flex-direction: column;
 }
@@ -120,9 +158,7 @@
 .status:empty { display: none; }
 
 .text {
-  grid-column: 1;
-  grid-row: 2; /* under the form */
-  margin: var(--contact-text-gap) 0 0 var(--page-left);
+  margin: var(--contact-text-gap) 0 0 var(--contact-left);
   width: var(--contact-text-width);
 }
 .text p + p { margin-top: 1.05em; }
@@ -133,14 +169,30 @@
  * What is typed stays at 16px (smaller makes the iPhone zoom in on the field); the example texts are smaller.
  */
 @media (max-width: 47.99rem) {
-  /* Starts under the vertical menu; the page scrolls if it is taller than the screen */
+  /* The page scrolls if it is taller than the screen */
   .page {
+    align-items: stretch;
+    padding: 0 0 var(--mobile-gap-l);
+  }
+  /* Flower top-right, beside the menu; the contact details and the tagline under it, right-aligned.
+     At least as tall as the menu, so the form always starts below it. */
+  .intro {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    padding: var(--mobile-content-top) 0 var(--mobile-gap-l);
+    align-items: flex-end;
+    min-height: calc(var(--mobile-content-top) - var(--mobile-gap-l));
+    padding: 0 var(--content-right) 0 var(--content-left);
+    text-align: right;
   }
-  .form { margin: 0 var(--contact-side-mobile); }
+  .flower {
+    width: var(--contact-flower-width-mobile);
+    margin: max(0.5rem, calc(var(--page-top) - 1rem)) var(--contact-flower-right-mobile) 0 0;
+  }
+  .tagline,
+  .details { font-size: var(--text-mobile-small); line-height: 1.15; }
+  .details { order: 1; margin-top: -0.25rem; } /* the picture has a transparent margin at the bottom */
+  .tagline { order: 2; margin: 0.75em 0 0; }
+  .form { width: auto; margin: var(--mobile-gap-l) var(--contact-side-mobile) 0; }
   .field { padding-top: clamp(0.375rem, 1.4svh, 1rem); gap: 0.125rem; }
   .field:first-child { padding-top: 0; }
   .input {

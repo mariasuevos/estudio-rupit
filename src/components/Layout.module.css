@@ -47,6 +47,10 @@
 /* The whole window beige too (Android Chrome paints the area under the navigation bar with it) */
 :global(html):has(.beige),
 :global(body):has(.beige) { background: var(--color-accent); }
+/* contacto, computers: the legal links line up with the form */
+@media (min-width: 48rem) {
+  .beige > footer { padding-left: var(--contact-left); }
+}
 
 /* ---- Phones ---- */
 @media (max-width: 47.99rem) {

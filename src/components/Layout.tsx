@@ -22,7 +22,8 @@ const FIT_PAGES: string[] = [];
 /**
  * Layout for inner pages: vertical menu + page + footer (the home page has none of them).
  * Computers: "estudio rupit" top-right is the link home.
- * Phones: the way home is the logo in the footer; contacto (beige) keeps the contact details in its footer.
+ * Phones: the way home is the logo in the footer.
+ * contacto (beige) shows the contact details on the page itself (under the flower), not in the footer.
  * The services list is beige on phones.
  */
 export default function Layout() {
@@ -53,7 +54,7 @@ export default function Layout() {
       <main ref={main} className={styles.main}>
         <Outlet />
       </main>
-      <Footer compactOnPhones={!beige} />
+      <Footer compactOnPhones showContact={!beige} />
     </div>
   );
 }
