@@ -208,8 +208,7 @@
     --hero-symbol-width-mobile: 74vw;        /* home: moon + 3 dots */
     --hero-logo-top-mobile: 50%;             /* home: moon + dots centred */
     --contact-side-mobile: 18vw;             /* contacto: margin at each side of the form and its text */
-    --contact-flower-width-mobile: 30vw;     /* contacto: the flower, top-right */
-    --contact-flower-right-mobile: 11vw;     /* its right edge, inside the text's right edge */
+    --contact-flower-right-mobile: 16vw;     /* contacto: the flower's right edge, inside the text's right edge */
     --services-mobile-pivot: 52%;            /* vertical line the categories zigzag around */
     --text-services-mobile-title: 0.8125rem;
     --text-services-mobile-option: 0.8125rem;
