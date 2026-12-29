@@ -1,13 +1,13 @@
 /*
- * Figma "contacto": form in the right half, from the top of the page; uppercase italic text on the left, under the
- * menu. The footer comes after the page (scrolling if needed).
+ * Figma "contacto": form in the right half and italic text on the left, both starting just under the vertical
+ * menu (like proyectos). The footer comes after the page (scrolling if needed).
  * Beige page (see Layout).
  */
 .page {
   display: grid;
   grid-template-columns: var(--contact-form-left) 1fr;
   align-items: start;
-  padding: var(--page-top) 0 var(--page-footer-gap);
+  padding: var(--content-below-menu) 0 var(--page-footer-gap);
 }
 
 .form {
@@ -120,8 +120,7 @@
 .text {
   grid-column: 1;
   grid-row: 1;
-  /* just under the menu (menu height = dot size × 3518/262) */
-  margin: calc(var(--nav-vertical-width) * 13.43 + var(--contact-text-top)) 0 0 var(--page-left);
+  margin: 0 0 0 var(--page-left); /* level with the form */
   width: var(--contact-text-width);
 }
 .text p + p { margin-top: 1.05em; }

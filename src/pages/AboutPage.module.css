@@ -7,7 +7,7 @@
   display: grid;
   grid-template-columns: var(--about-text-width) var(--about-photo-width);
   column-gap: calc(var(--about-photo-left) - var(--about-text-left) - var(--about-text-width));
-  padding: var(--about-top) 0 var(--page-footer-gap) var(--about-text-left);
+  padding: var(--content-below-menu) 0 var(--page-footer-gap) var(--about-text-left); /* starts under the menu */
 }
 
 .text {
@@ -38,7 +38,7 @@
 
 .photo { aspect-ratio: 1; }
 
-/* ---- Phones: photo edge to edge on top; below, the text in one centred column ---- */
+/* ---- Phones: photo edge to edge on top; below, the text in one column, left-aligned ---- */
 @media (max-width: 47.99rem) {
   .about {
     display: flex;
@@ -57,12 +57,11 @@
     max-height: 60vw;
   }
 
-  /* One column, centred: heading, paragraphs, closing line */
+  /* One column, left-aligned: heading, paragraphs, closing line */
   .text {
     justify-content: flex-start;
     gap: var(--mobile-gap-m);
     padding: var(--mobile-gap-m) var(--content-right) 0 var(--page-left);
-    text-align: center;
     font-size: var(--text-mobile-body);
   }
   .text p,
@@ -70,8 +69,8 @@
   .about .intro > * + * { margin-top: 1.15em; }
 
   .heading {
-    font-size: var(--text-mobile-legal);
-    letter-spacing: 0.04em;
+    font-size: var(--text-mobile-body);
+    line-height: var(--about-leading, 1.15);
   }
   .intro p { font-size: var(--text-mobile-body); line-height: var(--about-leading, 1.15); }
   .closing {

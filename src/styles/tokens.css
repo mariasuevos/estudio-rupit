@@ -60,11 +60,13 @@
   --text-measure: 34rem; /* max width of a text column */
   --page-left: 4.7vw;                       /* left edge of the menu, intro text and footer */
   --page-top: clamp(1.75rem, 5vh, 4rem);    /* top of the menu */
+  /* Computers: where the content starts, just under the vertical menu (menu height = dot size × 13.43);
+     same as proyectos and servicios (sobre rupit, contacto) */
+  --content-below-menu: calc(var(--page-top) + var(--nav-vertical-width) * 13.43 + var(--services-grid-top));
   --content-left: 29.3vw;                   /* content column on inner pages (photo, names, text) */
   --content-right: 4.2vw;                   /* right margin of photos, text and footer block */
 
   /* ---- Sobre rupit ---- */
-  --about-top: 8vw;                         /* page top → text and photo */
   --about-photo-width: 30.6vw;              /* square photo */
   --about-text-left: 20.6vw;                /* text column */
   --about-text-width: 31vw;
@@ -115,7 +117,6 @@
   --contact-line: color-mix(in srgb, var(--brand-plum) 14%, var(--brand-beige));
   --contact-submit-top: clamp(0.75rem, 2.2svh, 3rem);
   --contact-submit-height: clamp(2.5rem, 5.2svh, 4.25rem);
-  --contact-text-top: var(--space-7);              /* menu → text on the left */
   --contact-text-width: 40vw;
   --text-form: clamp(0.875rem, 0.4rem + 0.6vw, 1.125rem);
 

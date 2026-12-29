@@ -2659,17 +2659,57 @@
             {
               "type": "paragraph",
               "attrs": {
-                "textAlign": "left"
+                "textAlign": "center"
               },
               "content": [
                 {
-                  "text": "Integramos diseño gráfico y escenográfico para construir proyectos de dirección artística para bodas y eventos. Apostamos por un lenguaje sencillo, orgánico y cotidiano. Partiendo de su base como artistas y diseñadoras, Mar de Luna y Jimena Sierra abordan cada proyecto desde una mirada propia, buscando maneras de crear alejadas de soluciones estandarizadas.",
+                  "text": "Integramos diseño gráfico y escenográfico para construir proyectos de dirección artística para bodas y eventos. ",
                   "type": "text",
                   "marks": [
                     {
                       "type": "styled",
                       "attrs": {
-                        "class": "rich-size-14"
+                        "class": "rich-size-18"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "center"
+              },
+              "content": [
+                {
+                  "text": "Apostamos por un lenguaje sencillo, orgánico y cotidiano. ",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "styled",
+                      "attrs": {
+                        "class": "rich-size-18"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": "center"
+              },
+              "content": [
+                {
+                  "text": "Partiendo de su base como artistas y diseñadoras, Mar de Luna y Jimena Sierra abordan cada proyecto desde una mirada propia, buscando maneras de crear alejadas de soluciones estandarizadas.",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "styled",
+                      "attrs": {
+                        "class": "rich-size-18"
                       }
                     }
                   ]
@@ -2761,6 +2801,12 @@
               "type": "paragraph",
               "attrs": {
                 "textAlign": null
+              }
+            },
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null
               },
               "content": [
                 {
@@ -2770,7 +2816,7 @@
                     {
                       "type": "styled",
                       "attrs": {
-                        "class": "rich-md"
+                        "class": "rich-size-14"
                       }
                     }
                   ]
@@ -2781,7 +2827,7 @@
                     {
                       "type": "styled",
                       "attrs": {
-                        "class": "rich-md"
+                        "class": "rich-size-14"
                       }
                     }
                   ]
@@ -2793,7 +2839,7 @@
                     {
                       "type": "styled",
                       "attrs": {
-                        "class": "rich-md"
+                        "class": "rich-size-14"
                       }
                     }
                   ]
