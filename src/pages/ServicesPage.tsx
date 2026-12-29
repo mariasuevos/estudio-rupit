@@ -4,12 +4,14 @@ import { isEmptyRich } from "../lib/richText";
 import RichText from "../components/RichText";
 import { resolveService } from "../lib/services";
 import PhotoList from "../components/PhotoList";
+import flowerVideo from "../assets/video/flor-servicios.mp4";
 import styles from "./ServicesPage.module.css";
 
 /*
  * Computers: one overview page, nothing to click. Every category in a column (its name, its options and,
  * if it has one, its text, small and right-aligned); below, the general illustrations (Storyblok → Servicios →
- * "Vídeos y fotos de la página general"), zigzagging. Every /servicios/… URL shows this same overview.
+ * "Vídeos y fotos de la página general"), zigzagging; at the bottom, the flower animation across the whole width
+ * (in the code, not in Storyblok). Every /servicios/… URL shows this same overview.
  *
  * Phones:
  *   /servicios                  → every category with all its options, zigzagging around a vertical line
@@ -59,6 +61,11 @@ export default function ServicesPage() {
             ))}
           </div>
         )}
+
+        {/* media: phones never download it (the overview is hidden there) */}
+        <video className={styles.flower} autoPlay muted loop playsInline aria-hidden="true">
+          <source src={flowerVideo} type="video/mp4" media="(min-width: 48rem)" />
+        </video>
       </section>
 
       {/* Phones: every category and option (plain text, nothing to click) */}

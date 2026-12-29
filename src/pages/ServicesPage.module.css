@@ -68,6 +68,21 @@
 .illustration:nth-child(even) { align-self: flex-end; margin-right: var(--services-overview-right); }
 .illustration + .illustration { margin-top: calc(-1 * var(--services-illustration-overlap)); }
 
+/*
+ * The flower animation: horizontal, the whole width of the window, at the bottom.
+ * It is pulled up so its top 35% overlaps the text above (a margin in % is a share of the width: 35% × 9/16 of it).
+ * multiply makes its white background see-through, so the text shows through it.
+ */
+.flower {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-top: calc(-25% * 9 / 16);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
 /* ---- Phones ---- */
 @media (max-width: 47.99rem) {
   .page { padding-top: var(--mobile-content-top); }

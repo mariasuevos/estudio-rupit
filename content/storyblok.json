@@ -2748,18 +2748,27 @@
             "component": "service_category",
             "description": {
               "type": "doc",
+              "attrs": {
+                "backgroundColor": null
+              },
               "content": [
                 {
                   "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
                   "content": [
                     {
-                      "text": "La guía de todo proyecto creativo.",
+                      "text": "[La guía de todo proyecto creativo.]",
                       "type": "text"
                     }
                   ]
                 },
                 {
                   "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
                   "content": [
                     {
                       "text": "La dirección artística permite diseñar propuestas coherentes tanto narrativa como visualmente, donde todos los elementos están relacionados entre sí con el fin de compartir un mensaje o historia.",
