@@ -13,7 +13,7 @@
 .form {
   grid-column: 2;
   grid-row: 1;
-  margin-right: var(--content-right); /* the whole right half */
+  margin-right: var(--home-link-right); /* right half, ending where "estudio rupit" (top-right) ends */
   display: flex;
   flex-direction: column;
 }

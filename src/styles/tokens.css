@@ -148,7 +148,9 @@
 
   /* ---- Logo menu ---- */
   --home-link-width: clamp(6.5rem, 9.5vw, 11rem); /* inner pages, computers: "estudio rupit" top-right (link home) */
-  --home-link-right: 8.7vw;                       /* its right margin */
+  /* Its right margin: the gap between "estudio" and "rupit" (61% of the wordmark) falls on the right edge of the
+     sobre rupit photo, so "estudio" sits over the photo and "rupit" beyond it. For a fixed margin, e.g. 5vw. */
+  --home-link-right: calc(100vw - var(--about-photo-left) - var(--about-photo-width) - var(--home-link-width) * 0.50);
   --nav-vertical-width: clamp(0.625rem, 0.9vw, 1.0625rem);           /* inner pages: dot size (menu height = this × 13.43) */
   --nav-vertical-label-size: clamp(0.9375rem, 0.4rem + 0.75vw, 1.25rem); /* inner pages: section name */
   /* Home hero logo: wordmark and dots are sized separately */

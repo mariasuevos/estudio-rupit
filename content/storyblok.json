@@ -320,7 +320,7 @@
               },
               "content": [
                 {
-                  "text": "PRIMER CONTACTO ESCRITO / ",
+                  "text": "PRIMER CONTACTO ESCRITO/ ",
                   "type": "text",
                   "marks": [
                     {
@@ -1172,13 +1172,39 @@
             "_uid": "19fd7488-f0db-4a1f-a13c-6058a07f02b3",
             "title": {
               "type": "doc",
+              "attrs": {
+                "backgroundColor": null
+              },
               "content": [
                 {
                   "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
                   "content": [
                     {
-                      "text": "M&A [JULIO 2026 - FINCA PRIVADA] · ETÉREO · ÍNTIMO · ATREVIDO SAVE THE DATE · INVITACIONES · MISALES · DISEÑO Y CONFECCIÓN DEL VESTIDO DE LA NOVIA · DIRECCIÓN DE ARTE · FOTOGRAFÍA PROPIA",
+                      "text": "M&A [JULIO 2026 - FINCA PRIVADA] · ETÉREO · ÍNTIMO · ATREVIDO ",
                       "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "SAVE THE DATE · INVITACIONES · MISALES · DISEÑO Y CONFECCIÓN DEL VESTIDO DE LA NOVIA · DIRECCIÓN DE ARTE · FOTOGRAFÍA PROPIA",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "styled",
+                          "attrs": {
+                            "class": "rich-size-8"
+                          }
+                        }
+                      ]
                     }
                   ]
                 }
@@ -1302,13 +1328,39 @@
             "_uid": "e59154af-04ee-4cac-a150-95501b59ce27",
             "title": {
               "type": "doc",
+              "attrs": {
+                "backgroundColor": null
+              },
               "content": [
                 {
                   "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
                   "content": [
                     {
-                      "text": "D&G [MAYO 2026 - MALLORCA] · MINIMAL · PERSONAL · MAR DIRECCIÓN DE ARTE · DISEÑO Y CREACIÓN DE LA VAJILLA DE LOS NOVIOS · DISEÑO Y CONFECCIÓN DEL VESTIDO DE LA NOVIA · FOTOGRAFÍA PROPIA",
+                      "text": "D&G [MAYO 2026 - MALLORCA] · MINIMAL · PERSONAL · MAR ",
                       "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "DIRECCIÓN DE ARTE · DISEÑO Y CREACIÓN DE LA VAJILLA DE LOS NOVIOS · DISEÑO Y CONFECCIÓN DEL VESTIDO DE LA NOVIA · FOTOGRAFÍA PROPIA",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "styled",
+                          "attrs": {
+                            "class": "rich-size-8"
+                          }
+                        }
+                      ]
                     }
                   ]
                 }
@@ -1452,13 +1504,39 @@
             "_uid": "67b5daad-edfe-4c0b-a142-47a5f8b3d588",
             "title": {
               "type": "doc",
+              "attrs": {
+                "backgroundColor": null
+              },
               "content": [
                 {
                   "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
                   "content": [
                     {
-                      "text": "J&S [ABRIL 2026 - MENORCA] · RURAL · RÚSTICO · TRADICIONAL  DIRECCIÓN DE ARTE · DISEÑO ESCÉNICO Y DISPLAY DE MESA, SEATINGPLAN Y PHOTOCALL · MINUTAS · MESEROS · MARCASITIOS · FOTOGRAFÍA PROPIAS",
+                      "text": "J&S [ABRIL 2026 - MENORCA] · RURAL · RÚSTICO · TRADICIONAL  ",
                       "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "DIRECCIÓN DE ARTE · DISEÑO ESCÉNICO Y DISPLAY DE MESA, SEATINGPLAN Y PHOTOCALL · MINUTAS · MESEROS · MARCASITIOS · FOTOGRAFÍA PROPIAS",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "styled",
+                          "attrs": {
+                            "class": "rich-size-8"
+                          }
+                        }
+                      ]
                     }
                   ]
                 }
@@ -1486,14 +1564,18 @@
                 "fieldtype": "asset"
               },
               {
-                "id": 254709804285277,
+                "id": 255080363898689,
                 "alt": "",
                 "name": "",
                 "focus": "",
                 "title": "",
-                "filename": "//a.storyblok.com/f/297394123910794/1280x861/32ccf40869/mar-de-luna-3-24.jpg",
+                "source": "",
+                "filename": "https://a.storyblok.com/f/297394123910794/1280x861/3538c1d069/mockup_campo_2.jpg",
                 "copyright": "",
-                "fieldtype": "asset"
+                "fieldtype": "asset",
+                "meta_data": {
+                  "size": "1280x861"
+                }
               },
               {
                 "id": 254709810167135,
@@ -1582,13 +1664,39 @@
             "_uid": "cbc698a0-234d-4351-9883-7725a08bba8b",
             "title": {
               "type": "doc",
+              "attrs": {
+                "backgroundColor": null
+              },
               "content": [
                 {
                   "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
                   "content": [
                     {
-                      "text": "L&N [OCTUBRE 2026 - GRANADA] · ANDALUCÍA · VIBRANTE · CLÁSICO  INVITACIONES · MESEROS · MINUTAS · MARCASITIOS · DISEÑO DE MESAS · DISEÑO PHOTOCALL Y FONDO ·  FOTOGRAFÍA PROPIA",
+                      "text": "L&N [OCTUBRE 2026 - GRANADA] · ANDALUCÍA · VIBRANTE · CLÁSICO  ",
                       "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "INVITACIONES · MESEROS · MINUTAS · MARCASITIOS · DISEÑO DE MESAS · DISEÑO PHOTOCALL Y FONDO ·  FOTOGRAFÍA PROPIA",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "styled",
+                          "attrs": {
+                            "class": "rich-size-8"
+                          }
+                        }
+                      ]
                     }
                   ]
                 }
@@ -1702,13 +1810,39 @@
             "_uid": "a477e37d-858a-4243-98f2-8318b499ea7e",
             "title": {
               "type": "doc",
+              "attrs": {
+                "backgroundColor": null
+              },
               "content": [
                 {
                   "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
                   "content": [
                     {
-                      "text": "EVENTO PRIVADO [SEPTIEMBRE 2026 - MADRID] · CAMPESTRE · SOBREMESA · VIDRERÍA DISEÑO DE MESA · DIRECCIÓN DE ARTE · MINUTAS · MARCASITIOS · FOTOGRAFÍA PROPIA",
+                      "text": "EVENTO PRIVADO [SEPTIEMBRE 2026 - MADRID] · CAMPESTRE · SOBREMESA · VIDRERÍA ",
                       "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "attrs": {
+                    "textAlign": null
+                  },
+                  "content": [
+                    {
+                      "text": "DISEÑO DE MESA · DIRECCIÓN DE ARTE · MINUTAS · MARCASITIOS · FOTOGRAFÍA PROPIA",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "styled",
+                          "attrs": {
+                            "class": "rich-size-8"
+                          }
+                        }
+                      ]
                     }
                   ]
                 }
@@ -2733,7 +2867,7 @@
             {
               "type": "paragraph",
               "attrs": {
-                "textAlign": null
+                "textAlign": "left"
               },
               "content": [
                 {
@@ -2743,7 +2877,7 @@
                     {
                       "type": "styled",
                       "attrs": {
-                        "class": "rich-size-18"
+                        "class": "rich-size-16"
                       }
                     }
                   ]
@@ -2753,7 +2887,7 @@
             {
               "type": "paragraph",
               "attrs": {
-                "textAlign": null
+                "textAlign": "left"
               },
               "content": [
                 {
@@ -2763,7 +2897,7 @@
                     {
                       "type": "styled",
                       "attrs": {
-                        "class": "rich-size-18"
+                        "class": "rich-size-16"
                       }
                     }
                   ]
@@ -2773,7 +2907,7 @@
             {
               "type": "paragraph",
               "attrs": {
-                "textAlign": null
+                "textAlign": "left"
               },
               "content": [
                 {
@@ -2783,7 +2917,7 @@
                     {
                       "type": "styled",
                       "attrs": {
-                        "class": "rich-size-18"
+                        "class": "rich-size-16"
                       }
                     }
                   ]
@@ -2817,7 +2951,7 @@
                     {
                       "type": "styled",
                       "attrs": {
-                        "class": "rich-size-12"
+                        "class": "rich-size-16"
                       }
                     }
                   ]
@@ -2884,30 +3018,7 @@
               },
               "content": [
                 {
-                  "text": "RUPIT ES UN ESTUDIO CREATIVO ",
-                  "type": "text",
-                  "marks": [
-                    {
-                      "type": "styled",
-                      "attrs": {
-                        "class": "rich-size-14"
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "hard_break",
-                  "marks": [
-                    {
-                      "type": "styled",
-                      "attrs": {
-                        "class": "rich-size-14"
-                      }
-                    }
-                  ]
-                },
-                {
-                  "text": "QUE BUSCA MANERAS PERSONALIZADAS DE CONTAR HISTORIAS",
+                  "text": "RUPIT ES UN ESTUDIO CREATIVO BASADO EN MADRID QUE BUSCA MANERAS PERSONALIZADAS DE CONTAR HISTORIAS",
                   "type": "text",
                   "marks": [
                     {
@@ -2950,7 +3061,8 @@
               }
             }
           ]
-        }
+        },
+        "line_height": ""
       }
     },
     {
