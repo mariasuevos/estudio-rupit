@@ -7,7 +7,7 @@
 /* ---- Computers: overview ---- */
 @media (min-width: 48rem) {
   /* At least one screen tall, so the footer only appears when scrolling */
-  .page { min-height: var(--screen-height); }
+  .page { min-height: var(--screen-height); padding-bottom: 0; } /* the flower video takes the footer gap's place */
 }
 
 /* Starts just under the vertical menu (menu height = dot size × 3518/262) */
@@ -79,6 +79,8 @@
   height: auto;
   aspect-ratio: 16 / 9;
   margin-top: calc(-25% * 9 / 16);
+  /* the footer's text starts 10% above the video's bottom edge (its own top padding included) */
+  margin-bottom: calc(-10% * 9 / 16 - var(--footer-top));
   mix-blend-mode: multiply;
   pointer-events: none;
 }
