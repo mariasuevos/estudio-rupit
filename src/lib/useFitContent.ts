@@ -3,7 +3,7 @@ import { useLayoutEffect, type RefObject } from "react";
 const PHONES = "(max-width: 47.99rem)";
 
 /**
- * Phones: keeps a page that must not scroll (contacto) inside the screen. Its <main> has a fixed
+ * Phones: keeps a page that must not scroll (FIT_PAGES in Layout; none at the moment) inside the screen. Its <main> has a fixed
  * height (see Layout.module.css); if the page is still taller than that (short phones, the iPhone's bottom bar…),
  * the whole page is scaled down (transform: scale, from its top centre) just enough to fit, instead of being cut
  * or scrolling. The page keeps its box; only what is drawn shrinks.

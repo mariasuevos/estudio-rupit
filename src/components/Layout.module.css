@@ -31,7 +31,7 @@
 /* ---- Phones ---- */
 @media (max-width: 47.99rem) {
   /* contacto: <main> fills the screen above the footer, so the page can share that height out */
-  /* Pages that never scroll (contacto): exactly one screen, the page fills what the footer leaves */
+  /* Pages that never scroll (FIT_PAGES in Layout): exactly one screen, the page fills what the footer leaves */
   .fit {
     height: var(--app-height, 100svh);
     min-height: 0;

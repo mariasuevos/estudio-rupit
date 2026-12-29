@@ -14,8 +14,10 @@ const BEIGE_PAGES = ["/contacto"];
 /**
  * Phones: pages that never scroll. Exactly one screen tall with their footer; their <main> fills the space
  * above it and, if needed, the page is scaled down to fit (useFitContent).
+ * None at the moment: contacto scrolls, so its form keeps its size under the menu (and the reCAPTCHA box stays
+ * see-through: iPhone Safari stops blending it with the page when the page is scaled).
  */
-const FIT_PAGES = ["/contacto"];
+const FIT_PAGES: string[] = [];
 
 /**
  * Layout for inner pages: vertical menu + page + footer (the home page has none of them).
