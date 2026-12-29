@@ -257,7 +257,27 @@
               },
               "content": [
                 {
-                  "text": "MAIL SIEMPRE ABIERTO A CUALQUIER PROPUESTA/ FORMULARIO PARA RECIBIR NUESTRO DOSSIER DE BODAS Y EVENTOS",
+                  "text": "MAIL SIEMPRE ABIERTO A CUALQUIER PROPUESTA/ ",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "styled",
+                      "attrs": {
+                        "class": "rich-size-18"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              },
+              "content": [
+                {
+                  "text": "FORMULARIO PARA RECIBIR NUESTRO DOSSIER DE BODAS Y EVENTOS",
                   "type": "text",
                   "marks": [
                     {
@@ -300,7 +320,27 @@
               },
               "content": [
                 {
-                  "text": "PRIMER CONTACTO ESCRITO / SEGUIMIENTO PRESENCIAL O POR VIDEOLLAMADA",
+                  "text": "PRIMER CONTACTO ESCRITO / ",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "styled",
+                      "attrs": {
+                        "class": "rich-size-18"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              },
+              "content": [
+                {
+                  "text": "SEGUIMIENTO PRESENCIAL O POR VIDEOLLAMADA",
                   "type": "text",
                   "marks": [
                     {

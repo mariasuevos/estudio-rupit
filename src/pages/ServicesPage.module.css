@@ -7,7 +7,7 @@
 /* ---- Computers: overview ---- */
 @media (min-width: 48rem) {
   /* At least one screen tall, so the footer only appears when scrolling */
-  .page { min-height: var(--app-height, 100svh); }
+  .page { min-height: var(--screen-height); }
 }
 
 /* Starts just under the vertical menu (menu height = dot size × 3518/262) */

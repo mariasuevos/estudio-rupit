@@ -3,6 +3,13 @@
 @import "./tokens.css";
 @import "./typography.css";
 
+/*
+ * Height of one screen: the measured visible height (--app-height, lib/useFitScreen), but never more than 100svh
+ * (the height with the browser bars showing). iPhone Safari's bottom bar hides and comes back: if the page were
+ * sized while it was hidden, the footer would end up under it when it reappears (and a page that fits can't scroll).
+ */
+:root { --screen-height: min(var(--app-height, 100svh), 100svh); }
+
 /* Phones: no "bounce"/stretch when dragging past the top or bottom, so short pages stay still */
 @media (max-width: 47.99rem) {
   html,
