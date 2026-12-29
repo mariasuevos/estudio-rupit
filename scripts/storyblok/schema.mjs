@@ -175,9 +175,7 @@ export const components = [
     schema: fields({
       heading: rich("Titular (cursiva)"),
       intro: rich("Texto (cursiva)"),
-      closing: rich("Frase final (sobre los nombres)"),
-      name_left: rich("Nombre izquierda"),
-      name_right: rich("Nombre derecha"),
+      closing: rich("Frase final (abajo)"),
       gallery: images("Fotos (van pasando solas)", "Se muestran en este orden, una tras otra, cada pocos segundos."),
     }),
   },

@@ -72,8 +72,6 @@ export type About = Editable & {
   heading?: RichTextValue;
   intro?: RichTextValue;
   closing?: RichTextValue;
-  nameLeft?: RichTextValue;
-  nameRight?: RichTextValue;
   gallery?: Photo[];
 };
 export type Services = Editable & {

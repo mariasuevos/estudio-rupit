@@ -34,19 +34,9 @@
   font-size: var(--text-about);
 }
 
-.names {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--about-names-gap);
-  row-gap: var(--space-2);
-  margin-top: var(--space-6);
-}
-.name { font-size: var(--text-about-name); }
-.names > .name { margin: 0; }
-
 .photo { aspect-ratio: 1; }
 
-/* ---- Phones: photo edge to edge on top; below, centred text with the names in two columns ---- */
+/* ---- Phones: photo edge to edge on top; below, the text in one centred column ---- */
 @media (max-width: 47.99rem) {
   .about {
     display: flex;
@@ -65,51 +55,23 @@
     max-height: 60vw;
   }
 
-  /*
-   *  heading (full width)
-   *  name left  | name right
-   *  1st para   | 2nd para
-   *  other paragraphs and the closing line (full width)
-   */
+  /* One column, centred: heading, paragraphs, closing line */
   .text {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: var(--space-5);
-    row-gap: var(--mobile-gap-m);
-    justify-content: normal;
+    justify-content: flex-start;
+    gap: var(--mobile-gap-m);
     padding: var(--mobile-gap-m) var(--content-right) 0 var(--page-left);
     text-align: center;
     font-size: var(--text-mobile-body);
   }
-  .intro,
-  .bottom,
-  .names { display: contents; }
   .text p,
-  .text h2 { grid-column: 1 / -1; margin: 0; }
-  /* Blank lines typed in Storyblok: the paragraphs are placed one by one here, so they would only leave holes */
-  .text :global(.rich-blank) { display: none; }
-  .about .intro > * + * { margin-top: 0; }
+  .text h2 { margin: 0; }
+  .about .intro > * + * { margin-top: 1.15em; }
 
   .heading {
-    grid-row: 1;
     font-size: var(--text-mobile-legal);
     letter-spacing: 0.04em;
-    margin-bottom: var(--mobile-gap-m);
   }
-  .text .nameLeft { grid-row: 2; grid-column: 1; }
-  .text .nameRight { grid-row: 2; grid-column: 2; }
-  .text .underLeft { grid-row: 3; grid-column: 1; }
-  .text .underRight { grid-row: 3; grid-column: 2; }
-  /* Without names, the 1st and 2nd paragraphs take their row (or the next paragraphs would fill it, above them) */
-  .text:not(:has(.nameLeft, .nameRight)) .underLeft,
-  .text:not(:has(.nameLeft, .nameRight)) .underRight { grid-row: 2; }
-
   .intro p { font-size: var(--text-mobile-body); line-height: 1.15; }
-  .name {
-    font-size: var(--text-about-name-mobile);
-    line-height: 1.1;
-    padding: 0 var(--space-4);
-  }
   .closing {
     font-weight: var(--weight-semibold);
     font-size: var(--text-mobile-body);

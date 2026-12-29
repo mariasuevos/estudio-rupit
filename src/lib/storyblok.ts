@@ -109,8 +109,6 @@ export function toAbout(c: SbBlok) {
     heading: rich(c.heading),
     intro: rich(c.intro),
     closing: rich(c.closing),
-    nameLeft: rich(c.name_left),
-    nameRight: rich(c.name_right),
     gallery: assets(c.gallery).map(photo),
   };
 }

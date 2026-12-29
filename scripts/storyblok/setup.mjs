@@ -178,8 +178,6 @@ async function buildStories() {
         heading: rich(about.heading),
         intro: rich(about.intro),
         closing: rich(about.closing),
-        name_left: rich(about.nameLeft),
-        name_right: rich(about.nameRight),
         gallery: await assetList(about.gallery, (p) => ({ path: p.image, alt: p.alt, focus: p.focus })),
       },
     },
