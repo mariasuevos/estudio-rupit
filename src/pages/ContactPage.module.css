@@ -10,8 +10,14 @@
   padding: 0 0 var(--page-footer-gap);
 }
 
-/* Flower + contact details + tagline */
+/*
+ * Flower + contact details + tagline.
+ * Computers: top-right, a little inside the right margin (where "estudio rupit" is on the other pages).
+ * The picture has transparent margins (petals from 11% to 93% of its height), so it is sized and placed by its petals.
+ */
 .intro {
+  --petals-top: calc(var(--page-top) + var(--home-link-width) * 117 / 800 + var(--space-4));
+  --flower-height: calc(var(--contact-flower-width) * 841 / 900);
   align-self: stretch;
   display: grid;
   grid-template-columns: 1fr auto;
@@ -21,9 +27,15 @@
 .flower {
   grid-column: 2;
   grid-row: 1;
-  width: var(--contact-flower-width);
-  height: auto;
-  margin: var(--contact-flower-top) calc(var(--contact-flower-right) - var(--home-link-right)) 0 0; /* past the padding */
+  justify-self: end;
+  width: auto;
+  height: var(--flower-height);
+  aspect-ratio: 900 / 841;
+  /* the transparent bottom margin takes no space */
+  margin: calc(var(--petals-top) - var(--flower-height) * 0.11) 0 calc(var(--flower-height) * -0.07) 0;
+  position: relative;
+  /* the petals (not the transparent margin) end --contact-flower-inset inside the right margin */
+  right: calc(var(--contact-flower-inset) - var(--flower-height) * 0.08);
   pointer-events: none;
   user-select: none;
 }
@@ -33,7 +45,7 @@
   grid-column: 1;
   grid-row: 1;
   align-self: end;
-  margin-bottom: 1.5vw; /* level with the bottom of the petals (the picture has a transparent margin) */
+  /* level with the bottom of the petals */
   white-space: pre-line; /* line breaks typed in the CMS are kept */
 }
 .details {
@@ -186,6 +198,8 @@
   }
   .flower {
     width: var(--contact-flower-width-mobile);
+    height: auto;
+    right: 0;
     margin: max(0.5rem, calc(var(--page-top) - 1rem)) var(--contact-flower-right-mobile) 0 0;
   }
   .tagline,

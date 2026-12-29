@@ -46,10 +46,12 @@ export default function Layout() {
         <LogoNav variant="vertical" />
       </header>
 
-      {/* Computers only: "estudio rupit", top-right, the way home */}
-      <Link to="/" className={styles.homeLink} aria-label={`${title} — inicio`}>
-        <span style={{ maskImage: wordmark, WebkitMaskImage: wordmark }} />
-      </Link>
+      {/* Computers only: "estudio rupit", top-right, the way home (not on contacto: the flower goes there) */}
+      {!beige && (
+        <Link to="/" className={styles.homeLink} aria-label={`${title} — inicio`}>
+          <span style={{ maskImage: wordmark, WebkitMaskImage: wordmark }} />
+        </Link>
+      )}
 
       <main ref={main} className={styles.main}>
         <Outlet />

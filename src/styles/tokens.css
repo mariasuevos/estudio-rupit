@@ -117,10 +117,9 @@
   /* The form starts level with the menu and its spacing follows the screen height, so it fits one screen */
   --contact-left: 12.6vw;                          /* computers: left edge of the tagline, form, text and legal links */
   --contact-form-width: 43.6vw;
+  --contact-flower-width: 34vw;                    /* the flower picture (petals ≈ 88% of it) */
+  --contact-flower-inset: 3vw;                     /* how far left of the right margin the petals end */
   --contact-form-top: 5vw;                         /* contact details → form */
-  --contact-flower-width: 40.6vw;                  /* the picture (petals ≈ 88% of it) */
-  --contact-flower-top: 2.8vw;
-  --contact-flower-right: 3vw;                     /* right edge of the picture (its transparent margin), from the window edge */
   --contact-intro-size: clamp(0.875rem, 0.4rem + 1.1vw, 1.3rem); /* tagline and contact details */
   --contact-field-gap: clamp(0.5rem, 1.2svh, 1.3rem);      /* line → next label */
   --contact-label-gap: clamp(0.2rem, 0.58svh, 0.58rem);    /* label → input → line */
