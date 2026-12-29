@@ -1183,7 +1183,7 @@
                   },
                   "content": [
                     {
-                      "text": "M&A [JULIO 2026 - FINCA PRIVADA] · ETÉREO · ÍNTIMO · ATREVIDO ",
+                      "text": "M&A [JULIO 2026 - FINCA PRIVADA] / ETÉREO · ÍNTIMO · ATREVIDO ",
                       "type": "text"
                     }
                   ]
@@ -1339,7 +1339,7 @@
                   },
                   "content": [
                     {
-                      "text": "D&G [MAYO 2026 - MALLORCA] · MINIMAL · PERSONAL · MAR ",
+                      "text": "D&G [MAYO 2026 - MALLORCA] / MINIMAL · PERSONAL · MAR ",
                       "type": "text"
                     }
                   ]
@@ -1515,7 +1515,7 @@
                   },
                   "content": [
                     {
-                      "text": "J&S [ABRIL 2026 - MENORCA] · RURAL · RÚSTICO · TRADICIONAL  ",
+                      "text": "J&S [ABRIL 2026 - MENORCA] / RURAL · RÚSTICO · TRADICIONAL  ",
                       "type": "text"
                     }
                   ]
@@ -1675,7 +1675,7 @@
                   },
                   "content": [
                     {
-                      "text": "L&N [OCTUBRE 2026 - GRANADA] · ANDALUCÍA · VIBRANTE · CLÁSICO  ",
+                      "text": "L&N [OCTUBRE 2026 - GRANADA] / ANDALUCÍA · VIBRANTE · CLÁSICO  ",
                       "type": "text"
                     }
                   ]
@@ -1821,7 +1821,7 @@
                   },
                   "content": [
                     {
-                      "text": "EVENTO PRIVADO [SEPTIEMBRE 2026 - MADRID] · CAMPESTRE · SOBREMESA · VIDRERÍA ",
+                      "text": "EVENTO PRIVADO [SEPTIEMBRE 2026 - MADRID] / CAMPESTRE · SOBREMESA · VIDRERÍA ",
                       "type": "text"
                     }
                   ]
@@ -2907,7 +2907,7 @@
             {
               "type": "paragraph",
               "attrs": {
-                "textAlign": "left"
+                "textAlign": "right"
               },
               "content": [
                 {

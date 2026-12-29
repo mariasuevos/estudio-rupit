@@ -67,7 +67,7 @@
   .fit > .main > * { min-height: 0; } /* the page fills <main> and is never taller (useFitContent shrinks it) */
   .fit > footer { flex: none; }
 
-  /* The services list is beige on phones; its <main> fills the screen above the footer (the list is centred in it) */
+  /* The services list is beige on phones; its <main> fills the screen above the footer (footer at the bottom) */
   .beigeMobile > .main { display: flex; flex-direction: column; }
   .beigeMobile {
     --color-bg: var(--color-accent);

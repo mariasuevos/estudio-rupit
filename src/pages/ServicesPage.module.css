@@ -73,13 +73,12 @@
   .page { padding-top: var(--mobile-content-top); }
   .overview { display: none; }
 
-  /* List page (/servicios): every category and option, centred vertically above the footer (beige, see Layout) */
+  /* List page (/servicios): every category and option, starting just under the menu like every page (beige, see Layout) */
   .listView {
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: var(--page-top) 0 var(--mobile-gap-m);
+    padding: var(--mobile-content-top) 0 var(--mobile-gap-l);
   }
   .listView .mobileList { display: block; }
 

@@ -40,14 +40,14 @@
 .photo { aspect-ratio: 1; }
 
 /*
- * ---- Phones: one column: the square photo on top (level with the top of the menu, which stays on the left),
+ * ---- Phones: one column starting just under the vertical menu (like every page): the square photo on top,
  * the text under it, both on the same left edge and as wide as each other ----
  */
 @media (max-width: 47.99rem) {
   .about {
     grid-template-columns: var(--about-width);
     row-gap: var(--about-photo-gap);
-    padding: var(--page-top) 0 var(--page-footer-gap) var(--about-left);
+    padding: var(--mobile-content-top) 0 var(--page-footer-gap) var(--about-left);
   }
   .text { justify-content: flex-start; }
   .photo { order: -1; }
