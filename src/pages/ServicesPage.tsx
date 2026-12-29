@@ -1,6 +1,5 @@
-import { Link, useParams } from "react-router";
+import { useParams } from "react-router";
 import { sb, useServices, type MediaItem, type ServiceOption } from "../content";
-import { slugify } from "../lib/text";
 import { isEmptyRich } from "../lib/richText";
 import RichText from "../components/RichText";
 import { resolveService } from "../lib/services";
@@ -14,8 +13,7 @@ import styles from "./ServicesPage.module.css";
  *
  * Phones:
  *   /servicios                  → every category with all its options, zigzagging around a vertical line
- *                                 (beige page, see Layout); a category with real options is only a heading
- *                                 (its options are the links; informative options all go to the category)
+ *                                 (beige page, see Layout); plain text, nothing to click
  *   /servicios/:category[/:sub] → that category's or option's text and photos
  */
 export default function ServicesPage() {
@@ -26,7 +24,6 @@ export default function ServicesPage() {
     params.sub,
     services,
   );
-  const catPath = (title: string) => `/servicios/${slugify(title)}`;
   const media = (services.media ?? []).filter((m) => m.file);
 
   return (
@@ -64,28 +61,17 @@ export default function ServicesPage() {
         )}
       </section>
 
-      {/* Phones: every category and option */}
-      <nav aria-label="Servicios" className={styles.mobileList}>
+      {/* Phones: every category and option (plain text, nothing to click) */}
+      <section aria-label="Servicios" className={styles.mobileList}>
         <ul role="list">
           {categories.map((c) => (
             <li key={c.title} className={styles.mobileCategory} {...sb(c)}>
-              {(c.subcategories?.length ?? 0) > 0 && !c.optionsInfoOnly ? (
-                <h2 className={`t-name ${styles.mobileTitle}`}>{c.title}</h2>
-              ) : (
-                <Link to={catPath(c.title)} className={`t-name ${styles.mobileTitle}`}>
-                  {c.title}
-                </Link>
-              )}
+              <h2 className={`t-name ${styles.mobileTitle}`}>{c.title}</h2>
               {(c.subcategories?.length ?? 0) > 0 && (
                 <ul role="list" className={styles.mobileSubs}>
                   {c.subcategories!.map((s) => (
                     <li key={s.title} {...sb(s)}>
-                      <Link
-                        to={c.optionsInfoOnly ? catPath(c.title) : `${catPath(c.title)}/${slugify(s.title)}`}
-                        className="t-lead"
-                      >
-                        {s.title}
-                      </Link>
+                      <span className="t-lead">{s.title}</span>
                     </li>
                   ))}
                 </ul>
@@ -93,7 +79,7 @@ export default function ServicesPage() {
             </li>
           ))}
         </ul>
-      </nav>
+      </section>
 
       {/* Phones: the chosen category's or option's text and photos */}
       {view === "detail" && (

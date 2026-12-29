@@ -133,9 +133,5 @@
     font-size: var(--text-services-mobile-option);
     line-height: 1.15;
   }
-  .mobileSubs a { font-size: inherit; }
-  .mobileList a {
-    color: var(--color-text);
-    text-decoration: none;
-  }
+  .mobileSubs span { font-size: inherit; }
 }
