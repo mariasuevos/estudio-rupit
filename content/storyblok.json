@@ -246,36 +246,70 @@
         "_uid": "5a1f68b6-050d-4feb-b9d8-a6891034a977",
         "text": {
           "type": "doc",
+          "attrs": {
+            "backgroundColor": null
+          },
           "content": [
             {
               "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              },
               "content": [
                 {
-                  "text": "MAIL SIEMPRE ABIERTO A CUALQUIER PROPUESTA/",
-                  "type": "text"
-                },
-                {
-                  "type": "hard_break"
-                },
-                {
-                  "text": "FORMULARIO PARA RECIBIR NUESTRO DOSSIER DE BODAS Y EVENTOS",
-                  "type": "text"
+                  "text": "MAIL SIEMPRE ABIERTO A CUALQUIER PROPUESTA/ FORMULARIO PARA RECIBIR NUESTRO DOSSIER DE BODAS Y EVENTOS",
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "styled",
+                      "attrs": {
+                        "class": "rich-size-18"
+                      }
+                    }
+                  ]
                 }
               ]
             },
             {
               "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              },
               "content": [
                 {
                   "text": "TRABAJAMOS SIEMPRE CONOCIENDO AL CLIENTE",
-                  "type": "text"
-                },
-                {
-                  "type": "hard_break"
-                },
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "bold"
+                    },
+                    {
+                      "type": "styled",
+                      "attrs": {
+                        "class": "rich-size-18"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "attrs": {
+                "textAlign": null
+              },
+              "content": [
                 {
                   "text": "PRIMER CONTACTO ESCRITO / SEGUIMIENTO PRESENCIAL O POR VIDEOLLAMADA",
-                  "type": "text"
+                  "type": "text",
+                  "marks": [
+                    {
+                      "type": "styled",
+                      "attrs": {
+                        "class": "rich-size-18"
+                      }
+                    }
+                  ]
                 }
               ]
             }
