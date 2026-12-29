@@ -68,23 +68,39 @@
 }
 
 /*
- * Phones: only the photo, also behind the browser's bars. iPhone Safari (iOS 26+) cuts position: fixed elements at its
- * bars and paints a plain strip there; normal page content does show behind them. So here nothing is fixed, and the
- * photo reaches past both edges of the screen. touch-action (not overflow: hidden) is what stops the page from moving.
+ * Phones and tablets: around the page the browser leaves strips (notch, home indicator, its own bars) that some, like
+ * Chrome on iPhone, only let us paint with one plain colour: the background of <html>. So the photo fades into that
+ * same colour (--hero-edge) at its edges and no strip shows. Nothing is position: fixed, because iPhone Safari would
+ * take that element's colour for its bars. touch-action (not overflow: hidden) is what stops the page from moving.
  */
-@media (max-width: 47.99rem) {
+@media (max-width: 47.99rem), (hover: none) {
   .hero {
-    --bleed-top: 4rem;
-    --bleed-bottom: 6rem;
+    --fade: linear-gradient(var(--hero-edge), transparent 6rem, transparent calc(100% - 9rem), var(--hero-edge));
     position: absolute;
     inset: 0 0 auto;
-    height: 100lvh;
+    height: 100vh; /* older browsers */
+    height: 100dvh;
+    background: var(--hero-edge);
     touch-action: pinch-zoom;
   }
-  .image {
-    inset: calc(-1 * var(--bleed-top)) 0 auto;
-    height: calc(100% + var(--bleed-top) + var(--bleed-bottom));
+  .image { min-height: 0; }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--fade);
+    pointer-events: none;
   }
+  .logo { z-index: 1; } /* above the fade */
+  :global(html):has(.hero) { background: var(--hero-edge); }
   :global(html):has(.hero),
   :global(body):has(.hero) { overflow: visible; }
+}
+/* On its side, the strips are at the left and right too */
+@media (hover: none) and (orientation: landscape) {
+  .hero {
+    --fade:
+      linear-gradient(to right, var(--hero-edge), transparent 7rem, transparent calc(100% - 7rem), var(--hero-edge)),
+      linear-gradient(transparent calc(100% - 4rem), var(--hero-edge));
+  }
 }

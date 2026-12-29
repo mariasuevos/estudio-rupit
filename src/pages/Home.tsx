@@ -35,14 +35,14 @@ export default function Home() {
 
 /**
  * Phones: the browser paints its bars (status bar, address bar) with <meta name="theme-color">, plum on the rest
- * of the site. On the home page they take the photo's sky colour (--hero-sky-top), so the photo seems to go on.
+ * of the site. On the home page they take the photo's sky colour (--hero-edge), so the photo seems to go on.
  */
 function useSkyThemeColor() {
   useEffect(() => {
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (!meta) return;
     const previous = meta.content;
-    const sky = getComputedStyle(document.documentElement).getPropertyValue("--hero-sky-top").trim();
+    const sky = getComputedStyle(document.documentElement).getPropertyValue("--hero-edge").trim();
     if (sky) meta.content = sky;
     return () => {
       meta.content = previous;

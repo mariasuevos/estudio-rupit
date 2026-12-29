@@ -162,6 +162,7 @@
      let it reach (status bar, behind the browser bars), so it looks like more sky. Update them if the photo changes. */
   --hero-sky-top: #87b2c7;
   --hero-sky-bottom: #afc8d6;
+  --hero-edge: #9bbdcf; /* phones: halfway between both; the photo fades into it and the browser strips are painted with it */
   --hero-label-size: clamp(0.8125rem, 0.6rem + 0.45vw, 1rem); /* section name under a mark */
   --nav-fade-opacity: 0.5;      /* other marks, inner pages */
   --nav-fade-opacity-hero: 0;   /* other marks on hover, home (they disappear) */
@@ -200,7 +201,7 @@
     --text-mobile-home: 0.875rem;            /* "INICIO", top-right */
     --text-mobile-legal: 0.5rem;             /* footer legal links (one line) */
     --hero-symbol-width-mobile: 74vw;        /* home: moon + 3 dots */
-    --hero-logo-top-mobile: 50svh;           /* home: moon + dots centred between the browser bars */
+    --hero-logo-top-mobile: 50%;             /* home: moon + dots centred */
     --contact-side-mobile: 18vw;             /* contacto: margin at each side of the form and its text */
     --services-mobile-pivot: 52%;            /* vertical line the categories zigzag around */
     --text-services-mobile-title: 0.8125rem;
