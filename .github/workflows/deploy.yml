@@ -38,7 +38,7 @@ jobs:
           VITE_STORYBLOK_REGION: ${{ vars.VITE_STORYBLOK_REGION }}
           # Site address: mariasuevos.github.io/estudio-rupit/ → "/estudio-rupit/".
           # With a custom domain (estudiorupit.com) change it to "/".
-          BASE_PATH: /estudio-rupit/
+          BASE_PATH: /
           VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
           VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
           VITE_EMAILJS_TEMPLATE_ID_NO_COPY: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID_NO_COPY }}
